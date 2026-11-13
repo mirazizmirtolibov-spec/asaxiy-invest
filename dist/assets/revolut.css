@@ -257,3 +257,77 @@
  .calc-yield{font-size:11px}.calc-result .btn{width:100%;justify-content:space-between}
  .calc-disclaimer{font-size:11px;line-height:1.8;margin-top:22px}
 }
+
+/* Matte glass, echoing the photographic goal cards. */
+.investment-calculator{
+ position:relative;isolation:isolate;overflow:hidden;border:1px solid #ffffff45;border-radius:34px;
+ padding:44px;margin-bottom:60px;
+ background:linear-gradient(125deg,#182a245c,#1729208c),url('/assets/goal-travel.jpg') center 52%/cover;
+ color:#fff;box-shadow:0 24px 70px #0000001c;
+}
+.calc-heading{gap:30px;margin-bottom:30px}
+.calc-heading h2{font-size:clamp(36px,4.1vw,57px);font-weight:500;letter-spacing:-.055em}
+.calc-heading .rv-kicker,.calc-heading>p{color:#f4f3eae6}
+.calc-grid{gap:24px}
+.calc-form,.calc-result{
+ border:1px solid #ffffff88;border-radius:27px;background:#73746755;
+ -webkit-backdrop-filter:blur(22px) saturate(75%);backdrop-filter:blur(22px) saturate(75%);
+ box-shadow:inset 0 1px 0 #ffffff10,0 12px 40px #0c1b1512;
+}
+.calc-form{padding:30px;gap:24px}
+.calc-result{padding:32px;color:#fff;background:#74776b66}
+.calc-field label,.calc-period>label{color:#fff}
+.calc-field label>span,.calc-month-input,.calc-range-labels,.calc-reinvest small{color:#f3f2e4d9}
+.calc-field>input{border-bottom-color:#ffffff70;color:#fff;font-size:29px}
+.calc-field>input:focus{border-bottom-color:#fff}
+.calc-presets{gap:6px}
+.calc-presets button{color:#fff;border-color:#ffffff5c;background:#ffffff08;min-height:36px;font-size:10px;padding:7px 10px}
+.calc-presets button:hover,.calc-presets button:focus-visible{background:#ffffff24;border-color:#fff;color:#fff}
+.calc-month-input input{background:#ffffff0f;border-color:#ffffff66;color:#fff}
+.calc-period>input[type=range]{accent-color:#f5f3e7}
+.calc-switch{background:#ffffff45}
+.calc-reinvest input:checked+.calc-switch{background:#b6d1c2}
+.calc-reinvest input:checked+.calc-switch:after{background:#27453a}
+.calc-reinvest input:focus-visible+.calc-switch{outline-color:#fff}
+.calc-result-label,.calc-status,.calc-total>span,.calc-chart-labels,.calc-breakdown>div>span,.calc-yield{color:#f5f4e8de}
+.calc-total output{font-weight:500;font-size:clamp(29px,3.2vw,45px)}
+.calc-chart{gap:6px}
+.calc-bar{background:#f1f0df55;border-radius:5px 5px 0 0}
+.calc-bar>span{background:#cee7d4}
+.calc-breakdown{border-color:#ffffff4a}
+.calc-breakdown strong,.calc-yield strong{color:#fff}
+.calc-dot-capital{background:#f1f0df88}.calc-dot-profit{background:#cee7d4}
+.calc-form .calc-submit,.calc-result .btn{background:#fffef5;color:#25362f;box-shadow:none}
+.calc-form .calc-submit:hover,.calc-result .btn:hover{background:#fff}
+.calc-disclaimer{color:#f1f1e2e6;background:#10251b52;border:1px solid #ffffff20;border-radius:16px;padding:16px 20px;margin-top:24px;max-width:none;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.calc-disclaimer a{color:#fff;text-decoration-color:#ffffff80}
+.calc-error{color:#ffe7cc}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.calc-form,.calc-result{background:#49554af2}.calc-disclaimer{background:#233d2ef2}}
+@media(max-width:800px){
+ .investment-calculator{padding:28px;border-radius:29px}
+ .calc-form,.calc-result{padding:24px;border-radius:23px}
+ .calc-grid{gap:18px}
+ .calc-heading>p{padding-top:28px;max-width:220px}
+ .calc-presets button{min-height:40px}
+}
+@media(max-width:560px){
+ .investment-calculator{padding:25px 16px 17px;border-radius:27px;margin-bottom:44px;background-position:45% center}
+ .calc-heading{padding:0 6px;margin-bottom:25px}
+ .calc-heading h2{font-size:34px;line-height:1.1;margin-top:16px}
+ .calc-heading>p{font-size:13px;padding:0;max-width:280px;line-height:1.7;margin-top:17px}
+ .calc-grid{gap:18px}
+ .calc-form,.calc-result{padding:24px 20px;border-radius:23px}
+ .calc-form{gap:25px}
+ .calc-field>input{font-size:27px}
+ .calc-presets{gap:6px}
+ .calc-presets button{min-height:44px;padding:8px 10px;font-size:10px}
+ .calc-field label,.calc-period>label{font-size:12px}
+ .calc-reinvest strong{font-size:13px}
+ .calc-reinvest small{font-size:10px;max-width:175px}
+ .calc-form .calc-submit,.calc-result .btn{font-size:12px;gap:12px}
+ .calc-total output{font-size:clamp(27px,8vw,35px)}
+ .calc-breakdown>div{font-size:11px;gap:7px}
+ .calc-breakdown strong{font-size:14px}
+ .calc-yield{font-size:10px}
+ .calc-disclaimer{font-size:10px;padding:14px 16px;border-radius:16px;margin-top:18px;line-height:1.8}
+}
