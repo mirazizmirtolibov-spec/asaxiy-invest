@@ -11,3 +11,18 @@
 .footer-wordmark-window .footer-wordmark{font-size:inherit;font-weight:500;line-height:1;letter-spacing:-.085em;margin:0;white-space:nowrap;transform:translate3d(0,var(--wordmark-rise),0);will-change:transform}
 @media(max-width:560px){.footer-wordmark-window{margin-top:38px}}
 @media(prefers-reduced-motion:reduce){.footer-wordmark-window .footer-wordmark{transform:none;will-change:auto}}
+/* Supplied vector brand asset, with light/dark treatments. */
+.brand{display:inline-flex;align-items:center;line-height:1;letter-spacing:0;flex:none}
+.brand .brand-logo{display:block;width:185px;height:auto;max-width:none;flex:none}
+.brand .brand-logo-dark{display:none}
+.site-header.scrolled .brand-logo-light,.site-header.menu-open .brand-logo-light,.inner-page .site-header .brand-logo-light,.rv-phone-head .brand-logo-light{display:none}
+.site-header.scrolled .brand-logo-dark,.site-header.menu-open .brand-logo-dark,.inner-page .site-header .brand-logo-dark,.rv-phone-head .brand-logo-dark{display:block}
+.site-footer .brand .brand-logo{width:205px}
+.rv-mini-card .brand .brand-logo{width:105px}
+.rv-mini-card .brand-logo-light{display:block}.rv-mini-card .brand-logo-dark{display:none}
+.rv-phone-head .brand .brand-logo{width:125px}
+.wallet-card .brand .brand-logo{width:130px}
+.phone .brand .brand-logo{width:120px}
+@media(max-width:800px){.brand .brand-logo{width:165px}.site-footer .brand .brand-logo{width:190px}}
+@media(max-width:560px){.brand .brand-logo{width:145px}.site-footer .brand .brand-logo{width:185px}.rv-mini-card .brand .brand-logo{width:105px}.rv-phone-head .brand .brand-logo{width:115px}}
+@media(min-width:801px){.nav-inner{position:relative}.nav-links{position:absolute;left:50%;transform:translateX(-50%);margin:0;white-space:nowrap}.nav-actions{margin-left:auto}}

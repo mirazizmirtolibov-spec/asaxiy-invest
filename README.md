@@ -18,7 +18,7 @@ Run `python build.py` after changing content. The CSS and JS are edited directly
 
 - Stories about a workshop, bakery and commerce are illustrative scenarios, explicitly labelled as examples.
 - Every displayed photograph is downloaded stock photography from Unsplash. The previous AI-generated hero was removed. Exact stock sources are in `asset-notes.md`; all image files are bundled locally.
-- The logomark and application UI are temporary concept assets.
+- The logo uses the supplied `Asaxiy Invest logo White.svg` vector paths. A dark treatment and matching icon are derived from that file. The application UI remains a concept.
 - The contact form validates name, Uzbek phone number and consent, then stores a draft only in browser localStorage. It does not submit to the company's team or CRM. The page says this before and after submission. Local drafts can be removed on `/maxfiylik/`.
 - App Store and Google Play buttons link to verified official app listings.
 - Company founding year and Shariah oversight information are based on the company's official website; source links appear on the corresponding detail pages.
