@@ -1,10 +1,13 @@
 # Asaxiy Invest — Birga o‘sadigan kelajak
 
-A private Uzbek marketing website concept. Buildless static HTML, CSS and JavaScript, 16 pages.
+A private Uzbek marketing website concept, redesigned around Revolut-inspired full-bleed photography, large headlines, transparent UI frames and clear pill buttons. Buildless static HTML, CSS and JavaScript, 16 pages.
 
 ## Source
 
 - `build.py` generates all HTML pages, shared navigation, footer, content and metadata.
+- `revolut_home.py` holds the new home page.
+- `dist/assets/revolut.css` provides the new visual system across all pages.
+- `dist/assets/revolut.js` handles accessible goal image tabs and hero scroll movement.
 - `dist/assets/style.css` holds the responsive design and motion.
 - `dist/assets/app.js` handles scroll storytelling, tabs, mobile navigation, FAQ and demo contact forms.
 - `.openai/hosting.json` stores the Site identity and static hosting directory.
@@ -14,7 +17,7 @@ Run `python build.py` after changing content. The CSS and JS are edited directly
 ## Current boundaries
 
 - Stories about a workshop, bakery and commerce are illustrative scenarios, explicitly labelled as examples.
-- The hero image is AI-generated; the bread, warehouse and craft photos are downloaded reference photography from Unsplash. Their local WebP files are packaged so imagery does not depend on third-party runtime URLs.
+- Every displayed photograph is downloaded stock photography from Unsplash. The previous AI-generated hero was removed. Exact stock sources are in `asset-notes.md`; all image files are bundled locally.
 - The logomark and application UI are temporary concept assets.
 - The contact form validates name, Uzbek phone number and consent, then stores a draft only in browser localStorage. It does not submit to the company's team or CRM. The page says this before and after submission. Local drafts can be removed on `/maxfiylik/`.
 - App Store and Google Play buttons link to verified official app listings.
@@ -25,7 +28,7 @@ Run `python build.py` after changing content. The CSS and JS are edited directly
 
 ## Verified
 
-All internal links and packaged asset targets checked, exactly one h1 per page and unique element IDs. Browser QA covered desktop layout, 390px embedded mobile viewport without horizontal overflow, menu navigation, story routing, FAQ expansion, scroll tabs and the complete demo form submission.
+All internal links and packaged asset targets checked, exactly one h1 per page and unique element IDs. Browser QA covered desktop layout, 390px mobile viewport without horizontal overflow, menu navigation, story routing, FAQ expansion, goal image tabs and the complete demo form submission.
 
 ## Next production integrations
 

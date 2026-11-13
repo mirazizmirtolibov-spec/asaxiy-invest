@@ -1,18 +1,22 @@
-# Asset sources
+# Stock photography — Revolut-inspired redesign
 
-Hero: generated using the built-in image generation tool. Final asset: `dist/assets/workshop.webp`.
+All photos used in the deployed website are existing stock photographs. No AI-generated photographs remain in the deployed assets. Subjects shown in stock images are not represented as customers or partners.
 
-Prompt: A wide cinematic realistic editorial photograph for a premium Uzbek investment storytelling website. A modern small furniture workshop in Tashkent; Uzbek craftsman in a dark teal work shirt working on a walnut table, colleague in the background. Craftsman and table on right half, dark atmospheric negative space on left for HTML headlines. Warm afternoon sunlight, authentic textures, restrained forest teal and amber. No text, logos, money, coins or charts.
+- Hero: Jakob Rosen / Unsplash. https://unsplash.com/photos/man-in-black-jacket-and-beige-pants-standing-on-gray-concrete-wall-during-daytime-kGIUVkXeHuY
+  File: `dist/assets/city-life.jpg`
+  Download: https://images.unsplash.com/photo-1619391474873-c1d927870911?auto=format&fit=crop&w=2200&q=90
+- Travel: Unsplash. https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2000&q=85
+  File: `dist/assets/goal-travel.jpg`
+- Home: Unsplash. https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=85
+  File: `dist/assets/goal-home.jpg`
+- Family: Unsplash. https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1600&q=85
+  File: `dist/assets/goal-family.jpg`
+- Workshop: Unsplash. https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1600&q=85
+  File: `dist/assets/craft-stock.jpg`
+- Bread: Unsplash. https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200&q=85&fit=crop
+  File: `dist/assets/bread.webp`
+- Warehouse: Unsplash. https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&q=85&fit=crop
+  File: `dist/assets/warehouse.webp`
 
-Downloaded reference photographs:
-
-- Bread: https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200&q=85&fit=crop
-- Warehouse: https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&q=85&fit=crop
-- Craft: https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=85&fit=crop (not displayed in final pages)
-
-Official sources:
-
-- https://asaxiyinvest.com/uz/about-us
-- https://asaxiyinvest.com/uz/blog/shartnomadan-tranzaksiyagacha-asaxiy-invest-dagi-islomiy-nazorat-tizimi-85f67b
-- https://apps.apple.com/uz/app/asaxiy-invest/id6741020869
-- https://play.google.com/store/apps/details?id=uz.asaxiy.invest
+Visual reference: https://www.revolut.com/
+No Revolut brand assets or photographs were reused. The interface, copy and SVG elements are created for the Asaxiy Invest concept.
