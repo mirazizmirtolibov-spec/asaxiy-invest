@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const motion=matchMedia('(prefers-reduced-motion:reduce)'),opening=document.querySelector('.rv-opening'),stage=document.querySelector('.rv-opening-stage'),hero=document.querySelector('.rv-hero'),goals=document.querySelector('.rv-goals'),slides=[...document.querySelectorAll('[data-story]')],tabs=[...document.querySelectorAll('[data-goal]')];
 if(!opening)return;
-let order=[2,0,1],selected=0,busy=false,pending=null,ticking=false,progress=0,metrics=null;
+let order=[2,0,1],selected=0,busy=false,pending=null,ticking=false,progress=0,metrics=null,sceneAnimation=null,lastScroll=scrollY;
 const clamp=n=>Math.max(0,Math.min(1,n)),smooth=n=>{n=clamp(n);return n*n*(3-2*n)},out=n=>1-Math.pow(1-clamp(n),3);
 function layout(){slides.forEach((slide,i)=>{const slot=order.indexOf(i)-1;slide.dataset.slot=String(slot);slide.classList.toggle('is-active',i===selected);slide.style.setProperty('--slot',slot);slide.style.setProperty('--slot-scale',slot===0?1:(413/451));slide.style.setProperty('--slot-opacity',1);slide.style.setProperty('--slot-scale-y',slot===0?1:(583/643));slide.setAttribute('aria-hidden',String(progress<.65&&i!==0));slide.querySelector('.rv-slide-copy').inert=progress<.72||i!==selected;slide.querySelector('.rv-slide-select').tabIndex=-1;});tabs.forEach((t,i)=>{t.setAttribute('aria-selected',String(i===selected));t.tabIndex=i===selected?0:-1});document.querySelectorAll('[data-goal-photo]').forEach(photo=>photo.classList.toggle('active',Number(photo.dataset.goalPhoto)===selected));const current=slides[selected];goals.querySelector('[data-goal-description]').textContent=current.querySelector('.rv-slide-copy p').textContent;goals.querySelector('[data-goal-title]').textContent=current.querySelector('.rv-slide-copy h3').textContent;}
 function choose(i){if(i===selected)return;if(busy){pending=i;return;}const from=order.indexOf(i),direction=from===2?-1:1,wrapping=slides[direction===-1?order[0]:order[2]];busy=true;
@@ -25,11 +25,43 @@ function geometry(p){
  css('--paper-radius',(16+32*smooth(reveal/.8))*(1-smooth((reveal-.85)/.15)));
  css('--paper-opacity',String(smooth(p/.04)));css('--cards-opacity',String(smooth(p/.12)));css('--cards-copy-opacity',String(smooth((p-.08)/.35)));css('--gallery-opacity',String(smooth((p-.12)/.5)));css('--hero-opacity',String(1-smooth(p/.7)));css('--frame-opacity',String(1-smooth(p/.18)));css('--hero-shift',-h*.4*smooth(p));css('--gallery-shift',h*.035*(1-q));css('--hero-bottom-opacity',String(1-smooth(p/.12)));
 }
-function update(){ticking=false;const enabled=opening.classList.contains('is-motion');if(!enabled){progress=1;layout();hero.inert=false;goals.inert=false;return;}const rect=opening.getBoundingClientRect(),distance=opening.offsetHeight-stage.offsetHeight;progress=clamp(-rect.top/Math.max(1,distance));geometry(progress);hero.inert=progress>.45;goals.inert=progress<.72;opening.classList.toggle('is-gallery',progress>.72);layout();}
+// Scroll is a trigger, not a scrubber: once started, the scene finishes on its own clock.
+function renderScene(p){progress=clamp(p);geometry(progress);hero.inert=progress>.45;goals.inert=progress<.72;opening.classList.toggle('is-gallery',progress>.72);layout();}
+function sceneBounds(){const start=scrollY+opening.getBoundingClientRect().top;return {start,end:start+opening.offsetHeight-stage.offsetHeight};}
+function transitionScene(target){
+ if(sceneAnimation||!opening.classList.contains('is-motion'))return;
+ const bounds=sceneBounds(),from=progress,startY=scrollY,endY=target?bounds.end:bounds.start;
+ sceneAnimation={target,start:null};opening.classList.add('is-transitioning');
+ function frame(now){if(!sceneAnimation)return;if(sceneAnimation.start===null)sceneAnimation.start=now;
+  const t=clamp((now-sceneAnimation.start)/600),e=out(t);
+  renderScene(from+(target-from)*e);scrollTo({top:startY+(endY-startY)*e,behavior:'instant'});lastScroll=scrollY;
+  if(t<1)requestAnimationFrame(frame);else{sceneAnimation=null;opening.classList.remove('is-transitioning');lastScroll=scrollY;}
+ }
+ requestAnimationFrame(frame);
+}
+function update(){ticking=false;const enabled=opening.classList.contains('is-motion');if(!enabled){progress=1;layout();hero.inert=false;goals.inert=false;lastScroll=scrollY;return;}if(sceneAnimation)return;
+ const {start,end}=sceneBounds(),y=scrollY,delta=y-lastScroll;lastScroll=y;
+ if(y<=start){renderScene(0);return;}if(y>=end){renderScene(1);return;}
+ if(delta>0&&progress<1)transitionScene(1);else if(delta<0&&progress>0)transitionScene(0);else renderScene(progress>=.5?1:0);
+}
+// Trigger immediately on wheel/touch, then suppress momentum until the scene settles.
+function triggerDirection(direction){
+ if(!opening.classList.contains('is-motion')||sceneAnimation)return false;
+ const {start,end}=sceneBounds(),y=scrollY;
+ if(y<start-1||y>end+1)return false;
+ if(direction>0&&progress<1){transitionScene(1);return true;}
+ if(direction<0&&progress>0){transitionScene(0);return true;}
+ return false;
+}
+addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;if(sceneAnimation||triggerDirection(e.deltaY))e.preventDefault();},{passive:false});
+let touchY=null;
+addEventListener('touchstart',e=>{touchY=e.touches.length===1?e.touches[0].clientY:null;},{passive:true});
+addEventListener('touchmove',e=>{if(e.touches.length!==1||touchY===null)return;const dy=touchY-e.touches[0].clientY;if(sceneAnimation||(Math.abs(dy)>8&&triggerDirection(dy)))e.preventDefault();},{passive:false});
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,[contenteditable]')||e.metaKey||e.ctrlKey||e.altKey)return;const d=['ArrowDown','PageDown',' '].includes(e.key)?(e.shiftKey?-1:1):['ArrowUp','PageUp'].includes(e.key)?-1:0;if(d&&(sceneAnimation||triggerDirection(d)))e.preventDefault();});
 function schedule(){if(!ticking){ticking=true;requestAnimationFrame(update)}}
 function configure(){metrics=null;opening.classList.toggle('is-motion',!motion.matches);update();}
 addEventListener('scroll',schedule,{passive:true});addEventListener('resize',()=>{metrics=null;schedule()});addEventListener('pageshow',schedule);motion.addEventListener('change',configure);configure();
-function endScene(){scrollTo({top:scrollY+opening.getBoundingClientRect().top+opening.offsetHeight-stage.offsetHeight,behavior:'smooth'})}
+function endScene(){transitionScene(1)}
 hero.querySelector('a[href="#maqsadlar"]')?.addEventListener('click',e=>{if(!opening.classList.contains('is-motion'))return;e.preventDefault();endScene()});
 function anchor(){if(location.hash==='#maqsadlar'&&opening.classList.contains('is-motion'))requestAnimationFrame(()=>scrollTo({top:scrollY+opening.getBoundingClientRect().top+opening.offsetHeight-stage.offsetHeight,behavior:'instant'}));}addEventListener('hashchange',anchor);anchor();
 })();
