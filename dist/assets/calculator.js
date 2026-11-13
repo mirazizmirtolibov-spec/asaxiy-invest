@@ -1,0 +1,39 @@
+(()=>{'use strict';
+// Effective annual scenario observed on the official calculator, paid quarterly.
+function projectInvestment(initial,monthly,months,reinvest){
+ const quarterlyRate=Math.pow(1.21,1/4)-1;
+ let capital=initial,paidProfit=0;const points=[{invested:initial,total:initial}];
+ for(let month=1;month<=months;month++){
+  if(month%3===0){const profit=capital*quarterlyRate;if(reinvest)capital+=profit;else paidProfit+=profit;}
+  capital+=monthly;points.push({invested:initial+monthly*month,total:capital+paidProfit});
+ }
+ const invested=initial+monthly*months,total=capital+paidProfit;
+ return {invested,total,profit:total-invested,percentage:invested?(total-invested)/invested*100:0,points};
+}
+if(typeof module!=='undefined'&&module.exports)module.exports={projectInvestment};
+if(typeof document==='undefined')return;
+const form=document.querySelector('#investment-form');if(!form)return;
+const $=s=>document.querySelector(s),money=n=>Math.round(n).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ');
+const initial=$('#calc-initial'),monthly=$('#calc-monthly'),range=$('#calc-months'),number=$('#calc-months-number'),reinvest=$('#calc-reinvest'),error=$('#calc-error');
+const amount=el=>Number(el.value.replace(/\s/g,''));
+function invalid(el,message){el.setCustomValidity(message);el.setAttribute('aria-invalid','true');error.textContent=message;error.hidden=false;return false;}
+function render(){
+ error.hidden=true;[initial,monthly,number].forEach(e=>{e.setCustomValidity('');e.removeAttribute('aria-invalid')});
+ const start=amount(initial),extra=amount(monthly),months=Number(number.value);
+ if(!/^\d[\d\s]*$/.test(initial.value)||!Number.isSafeInteger(start)||start<200000||start>50000000000)return invalid(initial,'Boshlang‘ich sarmoyani 200 mingdan 50 milliard so‘mgacha kiriting.');
+ if(!/^\d[\d\s]*$/.test(monthly.value)||!Number.isSafeInteger(extra)||extra<0||extra>50000000000)return invalid(monthly,'Oylik qo‘shimchani 0 dan 50 milliard so‘mgacha kiriting.');
+ if(!Number.isInteger(months)||months<1||months>60)return invalid(number,'Muddatni 1 dan 60 oygacha kiriting.');
+ const result=projectInvestment(start,extra,months,reinvest.checked);
+ $('#calc-total').value=money(result.total);$('#calc-invested').textContent=money(result.invested)+' so‘m';$('#calc-profit').textContent='+'+money(result.profit)+' so‘m';$('#calc-yield').textContent=result.percentage.toLocaleString('uz-UZ',{maximumFractionDigits:2})+'%';
+ $('#calc-status').textContent=months+' oy davomida · '+(reinvest.checked?'reinvestitsiya bilan':'foydani qayta kiritmasdan');$('#calc-chart-end').textContent=months+' oy';
+ const chart=$('#calc-chart');chart.replaceChildren();
+ const count=Math.min(months+1,18);for(let i=0;i<count;i++){const point=result.points[Math.round(i*months/(count-1))];const bar=document.createElement('div');bar.className='calc-bar';bar.style.height=(point.total/result.total*100)+'%';bar.title=money(point.total)+' so‘m';const profit=document.createElement('span');profit.style.height=((point.total-point.invested)/point.total*100)+'%';bar.append(profit);chart.append(bar)}
+ chart.setAttribute('aria-label',months+' oyda kiritilgan mablag‘ '+money(result.invested)+' so‘m, taxminiy foyda '+money(result.profit)+' so‘m.');
+ return true;
+}
+[initial,monthly].forEach(el=>{el.addEventListener('input',()=>{el.setCustomValidity('');el.removeAttribute('aria-invalid')});el.addEventListener('blur',()=>{if(/^\d[\d\s]*$/.test(el.value)&&Number.isSafeInteger(amount(el)))el.value=money(amount(el));render()})});
+range.addEventListener('input',()=>{number.value=range.value;render()});number.addEventListener('input',()=>{if(Number(number.value)>=1&&Number(number.value)<=60)range.value=number.value;render()});reinvest.addEventListener('change',render);
+document.querySelectorAll('[data-calc-preset]').forEach(b=>b.addEventListener('click',()=>{$('#'+b.dataset.calcTarget).value=money(Number(b.dataset.calcPreset));render()}));
+form.addEventListener('submit',e=>{e.preventDefault();if(!render())form.reportValidity()});
+render();
+})();

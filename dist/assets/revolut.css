@@ -170,3 +170,90 @@
   .rv-trust-caption strong{font-size:19px}
 }
 @media(max-width:560px){.rv-principles span br{display:block}}
+
+/* Download destinations and mobile storytelling. */
+#ilovani-yuklash,#kalkulyator{scroll-margin-top:0}
+@media(max-width:560px){
+ .home-page .site-header:not(.scrolled):not(.menu-open) .nav-actions>.btn{display:none}
+ .home-page .nav-actions{margin-left:auto}
+ .rv-impact-content{height:100%;display:flex;flex-direction:column;align-items:flex-start;padding-bottom:32px}
+ .rv-impact-content>.btn{margin-top:auto;flex:none}
+ .rv-hero-bottom{opacity:var(--hero-bottom-opacity,1);will-change:opacity}
+}
+/* Footer calculator: a quiet planning tool in the site's visual language. */
+.investment-calculator{padding:0 0 64px;margin-bottom:60px;border-bottom:1px solid #ffffff26;color:#f4f6f5}
+.calc-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:38px}
+.calc-heading .rv-kicker{color:#a5b9b3}
+.calc-heading h2{font-size:clamp(38px,4.5vw,64px);line-height:1.05;letter-spacing:-.06em;font-weight:550;margin-top:20px}
+.calc-heading>p{font-size:14px;color:#a8b1b0;line-height:1.7;max-width:340px;margin-bottom:4px}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:stretch}
+.calc-form{display:flex;flex-direction:column;gap:25px;min-width:0;padding:6px 0}
+.calc-field label,.calc-period>label{font-size:13px;font-weight:500;display:flex;justify-content:space-between;color:#d6dedb}
+.calc-field label>span{color:#87958f;font-size:12px}
+.calc-field>input{width:100%;background:none;border:0;border-bottom:1px solid #52605c;border-radius:0;padding:10px 0 13px;color:#fff;font:500 30px 'Manrope',sans-serif;letter-spacing:-.045em;outline-offset:4px}
+.calc-field>input:focus{border-bottom-color:#8cd4bd}
+.calc-presets{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.calc-presets button{border:1px solid #4a5551;color:#c4cec9;background:transparent;font:inherit;font-size:11px;min-height:34px;padding:7px 11px;border-radius:20px;cursor:pointer;transition:background .2s,border-color .2s}
+.calc-presets button:hover,.calc-presets button:focus-visible{background:#33433e;border-color:#87baa7;color:white}
+.calc-period{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px}
+.calc-month-input{display:flex;gap:6px;align-items:center;font-size:13px;color:#aebdb5}
+.calc-month-input input{width:61px;padding:6px;background:#28322e;border:1px solid #4c5a53;border-radius:9px;font:500 20px 'Manrope',sans-serif;color:white;text-align:center}
+.calc-period>input[type=range]{grid-column:1/-1;width:100%;height:24px;margin:3px 0 0;cursor:pointer;accent-color:#9bd8bf}
+.calc-range-labels{grid-column:1/-1;display:flex;justify-content:space-between;color:#93a29a;font-size:11px;margin-top:-6px}
+.calc-reinvest{display:flex;align-items:center;gap:14px;cursor:pointer;position:relative;min-height:48px}
+.calc-reinvest>span:first-child{flex:1}
+.calc-reinvest strong{font-size:13px;font-weight:500;display:block}
+.calc-reinvest small{font-size:11px;color:#96a79f;display:block;margin-top:5px}
+.calc-reinvest input{position:absolute;right:0;opacity:0;width:48px;height:30px;cursor:pointer}
+.calc-switch{width:48px;height:28px;border-radius:20px;background:#525b56;position:relative;flex:none;pointer-events:none}
+.calc-switch:after{content:'';position:absolute;left:4px;top:4px;width:20px;height:20px;border-radius:50%;background:white;transition:transform .2s}
+.calc-reinvest input:checked+.calc-switch{background:#007c7c}
+.calc-reinvest input:checked+.calc-switch:after{transform:translateX(20px)}
+.calc-reinvest input:focus-visible+.calc-switch{outline:2px solid #9bd8bf;outline-offset:4px}
+.calc-form .calc-submit{background:white;color:#172321;align-self:flex-start;min-height:48px;gap:35px;margin-top:1px;font-size:12px}
+.calc-error{color:#ffb0a1;font-size:12px;line-height:1.6}
+.calc-result{background:#d7e7df;color:#153e37;border-radius:28px;padding:37px;display:flex;flex-direction:column;min-width:0}
+.calc-result-label{font-size:12px;color:#53746a}
+.calc-total{margin:17px 0 7px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;line-height:1.05}
+.calc-total output{font:550 clamp(30px,3.3vw,48px)/1.15 'Manrope',sans-serif;letter-spacing:-.06em;overflow-wrap:anywhere}
+.calc-total>span{font-size:14px;color:#53746a}
+.calc-status{font-size:11px;color:#53746a;min-height:18px}
+.calc-chart{display:flex;align-items:flex-end;gap:5px;height:125px;margin-top:33px}
+.calc-bar{flex:1;min-width:0;min-height:2px;background:#9bbfb0;border-radius:4px 4px 0 0;overflow:hidden;position:relative}
+.calc-bar>span{display:block;position:absolute;top:0;left:0;right:0;background:#007c7c;min-height:0}
+.calc-chart-labels{display:flex;justify-content:space-between;font-size:10px;color:#69877c;margin-top:10px;margin-bottom:26px}
+.calc-breakdown{display:grid;gap:17px;padding:21px 0;border-top:1px solid #abc8b9;border-bottom:1px solid #abc8b9}
+.calc-breakdown>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;font-size:12px}
+.calc-breakdown strong{font-size:16px;font-weight:550;letter-spacing:-.025em}
+.calc-breakdown>div>span{display:flex;gap:7px;align-items:center;color:#53746a}
+.calc-dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:none}
+.calc-dot-capital{background:#86b19d}.calc-dot-profit{background:#007c7c}
+.calc-yield{display:flex;justify-content:space-between;gap:15px;align-items:center;margin:18px 0 26px;font-size:11px;color:#53746a}
+.calc-yield strong{font-size:20px;font-weight:500;color:#153e37}
+.calc-result .btn{align-self:flex-start;font-size:12px;min-height:46px;margin-top:auto;gap:30px}
+.calc-disclaimer{font-size:11px;line-height:1.8;color:#93a29c;max-width:1030px;margin-top:26px}
+.calc-disclaimer a{text-decoration:underline;text-underline-offset:3px;color:#b6c9c0}
+@media(max-width:800px){
+ .calc-heading{gap:24px;align-items:flex-start}.calc-heading>p{max-width:250px;font-size:13px;padding-top:35px}
+ .calc-grid{gap:25px}.calc-result{padding:27px 24px}.calc-total output{font-size:33px}
+ .calc-presets{gap:6px}.calc-presets button{min-height:40px}
+}
+@media(max-width:560px){
+ .investment-calculator{padding-bottom:40px;margin-bottom:44px}
+ .calc-heading{display:block;margin-bottom:30px}
+ .calc-heading h2{font-size:40px;margin-top:17px}
+ .calc-heading>p{max-width:320px;padding:0;margin-top:20px;font-size:14px}
+ .calc-grid{grid-template-columns:1fr;gap:30px}
+ .calc-form{gap:27px}.calc-field>input{font-size:30px;min-height:55px}
+ .calc-presets button{font-size:11px;min-height:44px;padding:9px 12px}
+ .calc-month-input input{min-height:44px;font-size:20px}
+ .calc-period>input[type=range]{height:32px}.calc-reinvest{min-height:48px}
+ .calc-reinvest strong{font-size:14px}.calc-reinvest small{font-size:11px;line-height:1.6;max-width:220px}
+ .calc-form .calc-submit{width:100%;justify-content:space-between;font-size:13px}
+ .calc-result{border-radius:23px;padding:27px 24px}
+ .calc-total output{font-size:clamp(29px,9vw,39px)}
+ .calc-chart{height:110px;margin-top:28px}
+ .calc-breakdown>div{font-size:11px;gap:6px}.calc-breakdown strong{font-size:15px}
+ .calc-yield{font-size:11px}.calc-result .btn{width:100%;justify-content:space-between}
+ .calc-disclaimer{font-size:11px;line-height:1.8;margin-top:22px}
+}
