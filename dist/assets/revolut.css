@@ -28,3 +28,145 @@
 @media(min-width:801px){.nav-inner{position:relative}.nav-links{position:absolute;left:50%;transform:translateX(-50%);margin:0;white-space:nowrap}.nav-actions{margin-left:auto}}
 
 .rv-frame-top svg{width:18px;height:21px}.rv-trade-logo svg{width:25px;height:28px}
+
+/* Responsive refinements: the desktop presentation remains unchanged. */
+@media(max-width:800px){
+  .nav-inner,.scrolled .nav-inner,.inner-page .nav-inner{height:64px}
+  .inner-page .inner-main{padding-top:64px}
+  .menu-toggle{width:44px;height:44px;flex:none}
+  .nav-actions .btn{min-height:44px;display:inline-flex;align-items:center}
+  .menu-open .nav-links{top:64px;padding:12px 28px 24px}
+  .menu-open .nav-links a{min-height:48px;display:flex;align-items:center}
+  .btn{min-height:46px}
+  .field input,.field textarea{font-size:16px;min-height:48px}
+  .field label{font-size:12px}
+  .consent{font-size:12px;line-height:1.6;align-items:flex-start}
+  .consent input{width:18px;height:18px;min-width:18px;margin-top:1px}
+  .form-note{font-size:11px;line-height:1.6}
+  .rv-goal-tabs button{min-height:44px}
+  .rv-stories{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .footer-col a{min-height:32px;display:flex;align-items:center;margin:5px 0;font-size:12px}
+  .footer-col:last-child a{display:inline-flex;margin-right:20px}
+}
+@media(max-width:560px){
+  .nav-inner{gap:8px}
+  .nav-actions{gap:4px}
+  .nav-actions .btn{padding:10px 14px;font-size:11px}
+  .menu-open .nav-links{padding-left:22px;padding-right:22px}
+  .rv-hero{height:100svh;min-height:740px;max-height:900px}
+  .rv-hero-content{padding-top:108px}
+  .rv-hero h1{font-size:clamp(43px,12.3vw,54px);max-width:360px;line-height:1.04}
+  .rv-hero-copy{margin-top:22px;max-width:300px}
+  .rv-hero-copy p{font-size:14px;line-height:1.6}
+  .rv-hero-copy .btn{margin-top:20px;min-height:46px}
+  .rv-hero-photo{top:265px;height:calc(100% - 165px);object-position:50% 20%;mask-image:linear-gradient(180deg,transparent,black 115px);-webkit-mask-image:linear-gradient(180deg,transparent,black 115px)}
+  .rv-glass-frame{top:auto;left:22px;right:22px;bottom:58px;width:auto;height:128px;transform:none;border:1px solid #ffffff80;border-radius:20px;background:#153f43a6;backdrop-filter:blur(12px);justify-content:center}
+  .rv-frame-top,.rv-frame-foot{display:none}
+  .rv-frame-center{align-items:flex-start;text-align:left;padding:17px 20px;position:relative}
+  .rv-frame-center small{font-size:11px}
+  .rv-frame-center strong{font-size:31px;margin-top:2px}
+  .rv-frame-center>span{font-size:11px}
+  .rv-frame-center a{position:absolute;right:16px;top:50%;transform:translateY(-50%);margin:0;font-size:10px;padding:12px;gap:7px;min-height:44px}
+  .rv-frame-center a .arrow{width:15px;height:15px}
+  .rv-hero-bottom{bottom:19px;font-size:10px;gap:18px;align-items:center}
+  .rv-hero-bottom>span{font-size:9px;line-height:1.4;max-width:145px}
+  .rv-statement{padding:60px 0 40px}
+  .rv-statement h2{font-size:clamp(32px,9.6vw,42px);line-height:1.1}
+  .rv-kicker{font-size:10px;line-height:1.5}
+  .rv-principles{margin-top:30px}
+  .rv-principles a{padding:18px 0;gap:14px}
+  .rv-principles span{font-size:13px;line-height:1.5}
+  .rv-goals{height:650px}
+  .rv-goal-content{padding-top:46px}
+  .rv-goal-content h2{font-size:44px;line-height:1.06}
+  .rv-goal-content p{font-size:14px;line-height:1.6;min-height:68px;margin:20px auto}
+  .rv-goal-detail{top:auto;bottom:112px;transform:translateX(-50%);width:calc(100% - 64px);max-width:310px;height:136px;padding:18px}
+  .rv-goal-detail>span,.rv-goal-detail small{font-size:10px}
+  .rv-goal-detail strong{font-size:26px;margin:8px 0}
+  .rv-goal-tabs{bottom:28px;width:calc(100% - 44px);justify-content:stretch}
+  .rv-goal-tabs button{flex:1;padding:11px 12px;font-size:12px}
+  .rv-how{padding:60px 0}
+  .rv-center-heading h2,.rv-business-top h2{font-size:39px;line-height:1.1}
+  .rv-center-heading p,.rv-business-top p{font-size:14px;line-height:1.65}
+  .rv-process{gap:28px;margin-top:32px}
+  .rv-process-item{display:grid;grid-template-columns:106px minmax(0,1fr);column-gap:19px;align-content:center;padding:0}
+  .rv-process-number{position:static;grid-column:2;font-size:10px;color:var(--teal);margin-bottom:7px}
+  .rv-process-art{grid-column:1;grid-row:1/4;height:145px;margin:0;border-radius:18px}
+  .rv-process-item h3{grid-column:2;font-size:19px;line-height:1.25;margin-bottom:8px}
+  .rv-process-item>p{grid-column:2;font-size:12px;line-height:1.6;max-width:none}
+  .rv-mini-card{width:92px;height:92px;padding:12px;border-radius:10px;transform:rotate(-10deg)}
+  .rv-mini-card .brand .brand-logo{width:57px}
+  .rv-mini-card>span{font-size:13px}
+  .rv-mini-card small{display:none}
+  .rv-trade-logo{width:38px;height:38px;border-radius:10px;margin-top:0}
+  .rv-trade-logo svg{width:18px;height:21px}
+  .rv-trade-line{height:20px}
+  .rv-trade-icons{gap:4px}
+  .rv-trade-icons svg{width:28px;height:28px;padding:5px;border-radius:7px}
+  .rv-trade-icons:before{left:14px;right:14px;top:-7px}
+  .rv-art-result{gap:12px}
+  .rv-art-result svg{width:53px;height:53px}
+  .rv-art-result span{font-size:15px;line-height:1.2}
+  .rv-center-action{margin-top:30px}
+  .rv-business{padding:55px 0 45px}
+  .rv-stories{margin-top:28px}
+  .rv-story{height:420px;border-radius:20px}
+  .rv-story-copy h3{font-size:31px;line-height:1.1}
+  .rv-story-type{font-size:10px;line-height:1.5}
+  .rv-story-copy>span{font-size:12px;min-height:44px;margin-top:16px}
+  .rv-demo-caption{font-size:10px;line-height:1.6}
+  .rv-impact{height:560px}
+  .rv-impact-content{padding-top:70px}
+  .rv-impact-content h2{font-size:49px;line-height:1.04}
+  .rv-impact-content p{font-size:14px;line-height:1.65;max-width:290px}
+  .rv-sharia{padding:60px 0}
+  .rv-sharia-grid{gap:30px}
+  .rv-sharia h2{font-size:56px;line-height:1.05;margin:18px 0 24px}
+  .rv-sharia p{line-height:1.7}
+  .rv-trust-art{height:340px;border-radius:22px}
+  .rv-trust-orbit{width:250px;height:250px;top:12px}
+  .rv-trust-seal{width:155px;height:155px;margin-top:-65px}
+  .rv-trust-caption{left:22px;right:22px;bottom:24px}
+  .rv-trust-caption strong{font-size:21px}
+  .rv-trust-caption>span{font-size:9px}
+  .rv-download{padding-top:60px}
+  .rv-download .store-links{margin:26px 0;gap:10px;flex-wrap:wrap}
+  .rv-download .store-link{font-size:13px;min-height:50px;padding:11px 15px}
+  .rv-download .store-link small{font-size:9px}
+  .rv-app-showcase{height:400px;margin-top:35px}
+  .rv-phone{width:250px;height:525px;padding:34px 14px 20px}
+  .rv-phone-camera{left:70px;width:95px;height:21px}
+  .rv-faq{padding:60px 0}
+  .rv-faq .rv-center-heading h2{font-size:37px}
+  .rv-faq summary{font-size:16px;line-height:1.45;padding:22px 32px 22px 0}
+  .rv-faq details p{font-size:14px;line-height:1.75}
+  .contact{padding-bottom:50px}
+  .contact-box{padding:30px 22px;gap:30px;border-radius:21px}
+  .contact h2{font-size:33px;line-height:1.1}
+  .lead-form{gap:20px}
+  .lead-form .btn{width:100%;min-height:48px}
+  .inner-hero{padding-bottom:32px}
+  .inner-hero h1{font-size:40px;line-height:1.08;overflow-wrap:anywhere;margin:20px 0 24px}
+  .inner-hero .lead{font-size:15px;line-height:1.7}
+  .inner-cover{margin:0;border-radius:0}
+  .inner-cover img{height:240px;min-height:220px}
+  .article-layout{padding-top:32px;padding-bottom:55px;gap:28px}
+  .article-content h2{font-size:26px;line-height:1.25}
+  .article-content p,.article-content li{font-size:14px;line-height:1.8}
+  .footer-wordmark-window{margin-top:30px}
+}
+@media(max-width:374px){
+  .wrap{padding-left:18px;padding-right:18px}
+  .site-header,.site-header.scrolled,.inner-page .site-header,.inner-page .site-header.scrolled,.site-header.menu-open{padding-left:18px;padding-right:18px}
+  .brand .brand-logo{width:103px}
+  .nav-actions .btn{font-size:10px;padding:10px 12px}
+  .rv-hero h1{font-size:43px}
+  .rv-frame-center{padding-left:15px}
+  .rv-frame-center strong{font-size:28px}
+  .rv-frame-center a{right:12px;font-size:9px;padding:11px 10px}
+  .rv-process-item{grid-template-columns:92px minmax(0,1fr);column-gap:15px}
+  .rv-process-item h3{font-size:18px}
+  .rv-trust-caption{gap:12px}
+  .rv-trust-caption strong{font-size:19px}
+}
+@media(max-width:560px){.rv-principles span br{display:block}}
