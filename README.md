@@ -36,4 +36,4 @@ Replace temporary brand and story assets, supply approved partner stories and im
 
 ## Opening scroll sequence
 
-The home page opens with one sticky photographic stage. Scroll progress fades the hero into the goal selector and morphs the investment card into the goal card. The initial goal shares the hero photograph. Other goal tabs crossfade alternative stock images; scrolling back restores the hero photograph. The statement section follows this sequence. Reduced-motion preference keeps the same content order as ordinary sections without pinning or morphing.
+The full-screen hero contracts on scroll into the central rectangular story card. Two separate story cards appear to its left and right. Selecting the right-hand story rotates the order left; selecting the left-hand story rotates it right. The off-screen wrapping card passes behind the others. The goal buttons remain below the cards, and the statement section follows the carousel. Reduced motion retains ordinary sections and functional goal tabs.
