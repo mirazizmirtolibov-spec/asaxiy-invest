@@ -33,3 +33,7 @@ All internal links and packaged asset targets checked, exactly one h1 per page a
 ## Next production integrations
 
 Replace temporary brand and story assets, supply approved partner stories and impact evidence, attach a CRM endpoint with rate limiting and consent handling, and review approved copy and legal documents before a public launch.
+
+## Opening scroll sequence
+
+The home page opens with one sticky photographic stage. Scroll progress fades the hero into the goal selector and morphs the investment card into the goal card. The initial goal shares the hero photograph. Other goal tabs crossfade alternative stock images; scrolling back restores the hero photograph. The statement section follows this sequence. Reduced-motion preference keeps the same content order as ordinary sections without pinning or morphing.
