@@ -347,7 +347,7 @@
    a white sheet grows out of that aperture while the portrait trio scales down. */
 .rv-story-slide,.rv-expanding-paper{display:none}
 .rv-opening{--opening-height:100svh}
-.rv-opening.is-motion{height:calc(var(--opening-height)*2.15);position:relative;background:#fff}
+.rv-opening.is-motion{height:calc(var(--opening-height)*1.28);position:relative;background:#fff}
 .rv-opening.is-motion .rv-opening-stage{height:var(--opening-height);position:sticky;top:0;overflow:hidden;isolation:isolate;background:#86a8aa;--hero-opacity:1;--gallery-opacity:0;--cards-opacity:0;--paper-opacity:0;--hero-shift:0px;--gallery-shift:0px;--slot-scale:1}
 .rv-opening.is-motion .rv-hero{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;z-index:0}
 .rv-opening.is-motion .rv-hero-photo{animation:none;transform:none;will-change:auto}
