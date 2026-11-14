@@ -603,3 +603,7 @@
 .calc-compact .calc-period>input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 7px #003e3e30}
 @media(min-width:641px) and (max-height:799px){.calc-compact .calc-chart{height:105px}.calc-compact .calc-form{gap:22px}.site-footer .calc-compact .calc-result{padding:22px 26px}}
 @media(max-width:640px){.calc-compact .calc-form{gap:22px}.calc-compact .calc-month-input{padding:4px}.calc-month-step{width:36px;height:36px}.calc-compact .calc-chart{height:130px}.site-footer .calc-compact .calc-result{padding:24px 21px}}
+
+/* Give the partner ribbon a legible, confident label. */
+.rv-partners h2{font-size:28px;font-weight:600;letter-spacing:-.04em;line-height:1.15;color:#fff}
+@media(max-width:640px){.rv-partners-inner{gap:24px}.rv-partners h2{font-size:21px;letter-spacing:-.035em}}
