@@ -75,12 +75,13 @@ def save(route,title,body,home=False):
  desc='Asaxiy Invest: kompaniya hikoyasi, mablag‘ning ishlashi, real faoliyat va shar’iy nazorat bilan tanishing.'
  html=f'''<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} — Asaxiy Invest</title><meta name="description" content="{desc}"><meta name="theme-color" content="#007c7c"><meta property="og:title" content="{title} — Asaxiy Invest"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:image" content="https://asaxiy-invest-hikoya.mirazizmirtolibov.chatgpt.site/assets/city-life.jpg"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/revolut.css?v=22"><script src="/assets/app.js" defer></script><script src="/assets/revolut.js?v=22" defer></script></head><body id="top" class="{'home-page' if home else 'inner-page'}">{HEADER}{body}{FOOTER}</body></html>'''
  if route=='biz-haqimizda':
+  html=html.replace(CALCULATOR, '').replace('href="#kalkulyator"', 'href="/#kalkulyator"')
   html=html.replace('/assets/city-life.jpg"', '/assets/about-forum-hero.webp"')
   html=html.replace('</head>', '<link rel="stylesheet" href="/assets/about.css?v=33"></head>')
   html=html.replace('Biznes hikoyalari va stock tasvirlar tushuntirish uchun tanlangan; ular haqiqiy hamkorlik yoki natijani tasdiqlamaydi.', 'Ushbu sahifadagi Asaxiy do‘konlari suratlari va tarixiy raqamlar manbalari yuqorida keltirilgan. Boshqa sahifalardagi namuna biznes hikoyalari haqiqiy hamkorlikni tasdiqlamaydi.')
  html=html.replace('href="/ilova/"', 'href="/#ilovani-yuklash"')
  if home: html=html.replace('href="/#ilovani-yuklash"','href="#ilovani-yuklash"').replace('/assets/city-life.jpg"','/assets/city-life-fast.jpg"')
- html=html.replace('</head>','<script src="/assets/calculator.js" defer></script></head>')
+ if route!='biz-haqimizda': html=html.replace('</head>','<script src="/assets/calculator.js" defer></script></head>')
  if home: html=html.replace('</head>', ''.join('<link rel="preload" as="image" href="/assets/'+n+'-fast.jpg">' for n in ['city-life','goal-home','goal-family'])+'</head>')
  html=html.replace('↗','<svg class="arrow-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
  path.write_text(html)
