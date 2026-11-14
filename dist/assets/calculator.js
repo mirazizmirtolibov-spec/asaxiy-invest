@@ -23,6 +23,8 @@ function render(){
  if(!/^\d[\d\s]*$/.test(initial.value)||!Number.isSafeInteger(start)||start<200000||start>50000000000)return invalid(initial,'Boshlang‘ich sarmoyani 200 mingdan 50 milliard so‘mgacha kiriting.');
  if(!/^\d[\d\s]*$/.test(monthly.value)||!Number.isSafeInteger(extra)||extra<0||extra>50000000000)return invalid(monthly,'Oylik qo‘shimchani 0 dan 50 milliard so‘mgacha kiriting.');
  if(!Number.isInteger(months)||months<1||months>60)return invalid(number,'Muddatni 1 dan 60 oygacha kiriting.');
+ range.style.setProperty('--calc-range-progress',((months-1)/59*100)+'%');
+ document.querySelectorAll('[data-month-step]').forEach(b=>b.disabled=(months===1&&Number(b.dataset.monthStep)<0)||(months===60&&Number(b.dataset.monthStep)>0));
  const result=projectInvestment(start,extra,months,reinvest.checked);
  $('#calc-total').value=money(result.total);$('#calc-invested').textContent=money(result.invested)+' so‘m';$('#calc-profit').textContent='+'+money(result.profit)+' so‘m';$('#calc-yield').textContent=result.percentage.toLocaleString('uz-UZ',{maximumFractionDigits:2})+'%';
  $('#calc-status').textContent=months+' oy davomida · '+(reinvest.checked?'reinvestitsiya bilan':'foydani qayta kiritmasdan');$('#calc-chart-end').textContent=months+' oy';
@@ -42,6 +44,7 @@ function render(){
 [initial,monthly].forEach(el=>{el.addEventListener('input',()=>{el.setCustomValidity('');el.removeAttribute('aria-invalid')});el.addEventListener('blur',()=>{if(/^\d[\d\s]*$/.test(el.value)&&Number.isSafeInteger(amount(el)))el.value=money(amount(el));render()})});
 range.addEventListener('input',()=>{number.value=range.value;render()});number.addEventListener('input',()=>{if(Number(number.value)>=1&&Number(number.value)<=60)range.value=number.value;render()});reinvest.addEventListener('change',render);
 document.querySelectorAll('[data-calc-preset]').forEach(b=>b.addEventListener('click',()=>{$('#'+b.dataset.calcTarget).value=money(Number(b.dataset.calcPreset));render()}));
+document.querySelectorAll('[data-month-step]').forEach(b=>b.addEventListener('click',()=>{const value=Math.max(1,Math.min(60,(Number(number.value)||1)+Number(b.dataset.monthStep)));number.value=value;range.value=value;render()}));
 form.addEventListener('submit',e=>{e.preventDefault();if(!render())form.reportValidity()});
 render();
 })();
