@@ -79,7 +79,7 @@ def save(route,title,body,home=False):
  if route=='tasir':
   html=html.replace('/assets/city-life.jpg"', '/assets/impact-stock-family.jpg"')
   html=html.replace('</head>', '<link rel="stylesheet" href="/assets/impact.css?v=37"><script src="/assets/impact.js?v=37" defer></script></head>')
-  html=html.replace('Biznes hikoyalari va stock tasvirlar tushuntirish uchun tanlangan; ular haqiqiy hamkorlik yoki natijani tasdiqlamaydi.', 'Sarmoyadorlar fikri va tadbir surati manbalari sahifada keltirilgan. Biznes hikoyalari namuna ssenariylar sifatida belgilangan.')
+  html=html.replace('Biznes hikoyalari va stock tasvirlar tushuntirish uchun tanlangan; ular haqiqiy hamkorlik yoki natijani tasdiqlamaydi.', 'Sarmoyadorlar fikri va stock suratlar manbalari sahifada keltirilgan. Biznes hikoyalari namuna ssenariylar sifatida belgilangan.')
  if route in ('biz-haqimizda','tasir'):
   html=html.replace(CALCULATOR, '').replace('href="#kalkulyator"', 'href="/#kalkulyator"')
  if route=='biz-haqimizda':
