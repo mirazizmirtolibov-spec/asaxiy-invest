@@ -481,3 +481,43 @@
 .home-page .rv-sharia-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px}
 .home-page .rv-sharia h2{font-size:clamp(38px,4.2vw,60px);line-height:1.08;overflow-wrap:break-word}
 @media(max-width:760px){.home-page .rv-sharia-grid{grid-template-columns:minmax(0,1fr);gap:32px}.home-page .rv-sharia h2{font-size:clamp(34px,8.9vw,54px)}}
+
+/* A connected, staggered process story with layered interface illustrations. */
+.home-page .rv-how .rv-center-heading{text-align:left;margin-bottom:38px}
+.rv-flow{position:relative;isolation:isolate;margin:24px auto 40px;max-width:1100px}
+.rv-flow-thread{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.rv-flow-step{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:65px;min-height:350px;position:relative}
+.rv-flow-reverse{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.rv-flow-reverse .rv-flow-scene{grid-column:2;grid-row:1}.rv-flow-reverse .rv-flow-copy{grid-column:1;grid-row:1;padding-left:35px}
+.rv-flow-copy{padding:35px 0;max-width:435px}
+.rv-flow-stepno{font-size:10px;letter-spacing:.12em;color:#007c7c;font-weight:600;display:block;margin-bottom:18px}
+.rv-flow-copy h3{font-size:clamp(32px,3.2vw,45px);line-height:1.08;font-weight:550;letter-spacing:-.05em;margin-bottom:22px}
+.rv-flow-copy p{font-size:16px;line-height:1.8;color:#65686c;margin:0}
+.rv-flow-scene{height:345px;position:relative;color:#004e4e;perspective:900px}
+.rv-flow-halo{position:absolute;width:310px;height:260px;left:15%;top:42px;background:#edf8f5;border-radius:45% 60% 42% 65%;transform:rotate(-17deg)}
+.rv-flow-trade .rv-flow-halo{background:#e1f6f1;border-radius:60% 40% 65% 40%;transform:rotate(14deg)}
+.rv-flow-result .rv-flow-halo{background:#ecf5f5;transform:rotate(-9deg);top:50px}
+.rv-flow-phone{position:absolute;width:185px;height:286px;left:31%;top:25px;border-radius:26px;background:linear-gradient(140deg,#fff,#f1fbf8);border:5px solid #075d5d;box-shadow:10px 15px 0 #064d4d12,0 20px 40px #005e5e16;padding:30px 15px 16px;transform:rotate(-9deg)}
+.rv-flow-speaker{position:absolute;width:43px;height:5px;top:10px;left:calc(50% - 21px);border-radius:9px;background:#075d5d}
+.rv-flow-appname{font-size:12px;font-weight:750;letter-spacing:-.045em;display:block;margin:0 0 30px}
+.rv-flow-phone>small{display:block;font-size:9px;color:#52817c}.rv-flow-phone>strong{display:block;font-size:26px;font-weight:550;letter-spacing:-.06em;margin:7px 0 19px;white-space:nowrap}.rv-flow-phone>strong small{font-size:10px;font-weight:400}
+.rv-flow-choice{font-size:8px;display:flex;align-items:center;gap:5px;color:#66847e}.rv-flow-choice i{font-style:normal;background:#08c4b6;color:white;border-radius:4px;padding:3px}
+.rv-flow-phone-action{position:absolute;bottom:20px;left:14px;right:14px;background:#007c7c;color:white;border-radius:30px;padding:12px 9px;text-align:center;font-size:10px}
+.rv-flow-coin{position:absolute;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#42e0cc,#08b9ac 65%,#007c7c);box-shadow:4px 6px 0 #007c7c,8px 12px 20px #005c5c15;color:white;display:grid;place-items:center;font-size:36px;font-weight:400;transform:rotate(-16deg);left:15%;top:65px;border:2px solid #a2f4e9}
+.rv-flow-sticker{position:absolute;left:36%;bottom:20px;padding:15px 21px;background:white;border:1px solid #d3e9e4;border-radius:14px;box-shadow:0 12px 25px #00645d12;transform:rotate(6deg);white-space:nowrap}.rv-flow-sticker span{display:block;font-size:10px;color:#78928d;margin-bottom:4px}.rv-flow-sticker strong{font-size:13px;font-weight:550}
+.rv-flow-spark{position:absolute;right:11%;top:24px;color:#08c4b6;font-size:48px;transform:rotate(15deg)}
+.rv-flow-shop{position:absolute;left:18%;top:76px;width:218px;height:171px;background:linear-gradient(135deg,#fff,#e6f6f1);border:1px solid #b9dbd4;border-radius:9px 9px 17px 17px;transform:rotate(-7deg);box-shadow:9px 13px 0 #c3e3dc}
+.rv-flow-shop-roof{display:block;position:absolute;left:-12px;right:-12px;top:-20px;height:49px;background:repeating-linear-gradient(90deg,#007c7c 0 30px,#3ed7c4 30px 60px);border-radius:9px 9px 12px 12px;transform:skewX(-10deg);box-shadow:0 6px 0 #006e6e}
+.rv-flow-shop>strong{font-size:11px;letter-spacing:.08em;display:block;margin:50px 20px 18px}
+.rv-flow-shop-window{display:flex;gap:7px;margin:0 20px;height:52px}.rv-flow-shop-window span{flex:1;background:#d1ece6;border:1px solid #a6d5ca;border-radius:5px}
+.rv-flow-parcel{position:absolute;width:83px;height:78px;background:linear-gradient(140deg,#b7e9da,#64bdaa);border-radius:6px;box-shadow:9px 7px 0 #348e7d;transform:rotate(7deg)}
+.rv-flow-parcel:before{content:'';position:absolute;top:0;left:34px;width:17px;height:100%;background:#effff485}.rv-flow-parcel>span{position:absolute;width:22px;height:15px;background:#fff9;left:10px;top:40px;border-radius:2px}.rv-flow-parcel-back{right:10%;top:110px;transform:rotate(12deg) scale(.7);background:#08c4b6;box-shadow:8px 6px 0 #007c7c}.rv-flow-parcel-front{right:13%;top:182px}.rv-flow-parcel i{position:absolute;right:8px;bottom:8px;font-style:normal;color:#fff;font-size:22px}
+.rv-flow-order{position:absolute;left:15%;bottom:24px;display:flex;gap:12px;align-items:center;transform:rotate(3deg);padding:13px 20px;background:#fff;border:1px solid #cfe6e0;border-radius:14px;box-shadow:0 10px 24px #006f6414}.rv-flow-order-check{background:#007c7c;color:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center}.rv-flow-order small{font-size:10px;display:block;color:#7b938b}.rv-flow-order strong{font-size:14px;font-weight:550}
+.rv-flow-report{position:absolute;left:22%;top:30px;width:225px;height:268px;background:linear-gradient(135deg,#fff,#f7fcfa);border:1px solid #c8e3db;border-radius:17px;box-shadow:9px 12px 0 #badcd3,0 20px 30px #007c7c0d;padding:25px;transform:rotate(7deg)}
+.rv-flow-report-eyebrow{font-size:8px;letter-spacing:.13em;color:#73928a;display:block;margin-bottom:13px}.rv-flow-report>strong{display:block;font-size:26px;line-height:1.1;font-weight:550;letter-spacing:-.05em;margin-bottom:23px}.rv-flow-report-row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #d7e8e2;font-size:8px;color:#6c8a81}.rv-flow-report-row i{width:32px;height:5px;background:#a9cec2;border-radius:4px}.rv-flow-report-seal{position:absolute;right:-16px;top:-13px;border-radius:50%;background:#007c7c;border:6px solid #fff;box-shadow:0 6px 15px #004e4e18;color:white;font-size:24px;width:60px;height:60px;display:grid;place-items:center}
+.rv-flow-ring{width:95px;height:95px;border-radius:50%;position:absolute;left:11%;bottom:32px;transform:rotate(-20deg);background:conic-gradient(#007c7c 0 45%,#08c4b6 45% 72%,#b9e7db 72%);box-shadow:3px 6px 0 #79bbaa}.rv-flow-ring>div{position:absolute;inset:22px;border-radius:50%;background:#f0f9f5}
+.rv-flow-result-tag{position:absolute;right:9%;bottom:27px;padding:14px 19px;background:#007c7c;border-radius:12px;color:white;font-size:11px;transform:rotate(-5deg);box-shadow:0 8px 20px #00595920}
+.home-page .rv-impact-content h2{max-width:1080px;line-height:1.05}
+.home-page .rv-certificate{padding:0;background:none;border-radius:0;gap:18px}.home-page .rv-certificate img{filter:none}
+@media(max-width:900px){.rv-flow-step{gap:25px}.rv-flow-reverse .rv-flow-copy{padding-left:0}.rv-flow-sticker{left:22%}.rv-flow-scene{transform:scale(.9);transform-origin:center}.rv-flow-copy h3{font-size:35px}.rv-flow-copy p{font-size:15px}}
+@media(max-width:640px){.home-page .rv-how .rv-center-heading{margin-bottom:12px}.rv-flow{margin:10px 0 35px}.rv-flow-thread{display:none}.rv-flow-step,.rv-flow-reverse{grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:35px;min-height:0}.rv-flow-reverse .rv-flow-scene,.rv-flow-reverse .rv-flow-copy{grid-column:1;grid-row:auto}.rv-flow-scene{height:320px;transform:none;max-width:420px;width:100%;margin:auto}.rv-flow-copy{padding:18px 0 12px;max-width:none}.rv-flow-stepno{margin-bottom:14px}.rv-flow-copy h3{font-size:34px;margin-bottom:16px}.rv-flow-copy p{font-size:16px;line-height:1.75}.rv-flow-phone{left:30%}.rv-flow-sticker{left:22%;bottom:8px}.rv-flow-halo{left:8%;width:285px;height:235px}.rv-flow-spark{right:2%}.rv-flow-report{left:23%}.rv-flow-result-tag{right:0;bottom:7px}.rv-flow-ring{left:4%;bottom:25px}.rv-flow-shop{left:10%;width:205px}.rv-flow-parcel-front{right:7%}.rv-flow-parcel-back{right:2%}.rv-flow-order{left:7%;bottom:16px}.home-page .rv-impact-content h2{font-size:43px}.home-page .rv-certificate{padding:0}}
