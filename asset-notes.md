@@ -63,3 +63,5 @@ Mezon MK2601 certificate: official https://asaxiyinvest.com/uz/shariah image htt
 
 ## App download screenshot
 User-supplied IMG_9310.PNG. Status bar edited with image editor to 09:41 and 100% full battery. Edited asset asaxiy-app-screen.png (851×1847) replaces the homepage app mockup.
+
+Corrected app asset: user supplied Saturday, 14 Nov 2026 19:59:11.PNG, with iPhone frame and alpha transparency. Time edited to 09:41 and battery to 100%. asaxiy-app-device.png replaces the earlier incorrect screenshot. Existing artificial CSS frame removed.

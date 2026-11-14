@@ -527,3 +527,8 @@
 .rv-real-phone{position:relative;width:306px;max-width:82vw;padding:6px;background:#004e4e;border-radius:39px;box-shadow:0 28px 65px #00474724,0 0 0 1px #ffffff80 inset;transform:rotate(-5deg)}
 .rv-real-phone img{display:block;width:100%;height:auto;border-radius:33px}
 @media(max-width:640px){.rv-real-phone{width:270px;padding:5px;border-radius:35px;transform:rotate(-3deg)}.rv-real-phone img{border-radius:30px}.home-page .rv-app-showcase{padding-bottom:20px;margin-top:32px}}
+
+/* The supplied transparent asset already includes its iPhone frame. */
+.rv-real-phone{width:330px;padding:0;background:transparent;border-radius:0;box-shadow:none}
+.rv-real-phone img{border-radius:0;filter:drop-shadow(0 24px 26px #0047471c)}
+@media(max-width:640px){.rv-real-phone{width:290px;padding:0;border-radius:0}.rv-real-phone img{border-radius:0}}
