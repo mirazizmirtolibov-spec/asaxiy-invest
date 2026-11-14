@@ -79,3 +79,6 @@ Replaced neon phone and older planning backgrounds with 3200px stock originals: 
 
 ## Qanday ishlaydi article photos (v57)
 Three non-fullscreen figures inside the existing article column, all lazy-loaded and cropped with object-fit:cover, preserving the original storytelling and text. Planning: existing Kelly Sikkema 3200px stock; monitoring: existing Jonas Leupe 3200px smartphone stock. Trade: licensed Unsplash warehouse photo https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=2400&q=85, downloaded 2400×1600 complete JPEG. Stock images are illustrative rather than claims about named investors or actual premises.
+
+## Qanday ishlaydi photo replacements (v58)
+Photo 1 now shows a concrete personal goal (home keys) alongside introductory saving/planning copy: Maria Ziegler, https://unsplash.com/photos/keys-on-hand-jJnZg7vBfMs, free Unsplash license, 2400×1802. Photo 3 now shows financial planning with a calculator and notebook, no identifiable model or foreign currency: Jakub Żerdzicki, https://unsplash.com/photos/a-person-sitting-at-a-desk-with-a-calculator-and-a-notebook-LNnmSumlwO4, free Unsplash license, 2400×1601. The warehouse photo and all prose remain unchanged. City image excluded following user feedback.

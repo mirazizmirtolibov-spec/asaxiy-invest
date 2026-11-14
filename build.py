@@ -84,7 +84,7 @@ def save(route,title,body,home=False):
  if route=='qanday-ishlaydi':
   import re
   html=re.sub(r'<section class="next-section">.*?</section>', '', html, count=1, flags=re.S)
-  html=html.replace('class="inner-page"','class="inner-page how-page"').replace('</head>','<link rel="stylesheet" href="/assets/how-story.css?v=57"></head>')
+  html=html.replace('class="inner-page"','class="inner-page how-page"').replace('</head>','<link rel="stylesheet" href="/assets/how-story.css?v=58"></head>')
  if route=='xavflar':
   import re
   html=re.sub(r'<section class="next-section">.*?</section>', '', html, count=1, flags=re.S)
