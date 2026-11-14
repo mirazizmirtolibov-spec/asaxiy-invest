@@ -355,9 +355,9 @@
 .rv-opening.is-motion .rv-hero-bottom{opacity:var(--hero-bottom-opacity,1)}
 .rv-opening.is-motion .rv-glass-frame{left:50%;top:37%;width:25vw;height:35.714285vw;max-width:none;max-height:none;border-radius:16px;bottom:auto;right:auto;transform:translateX(-50%);opacity:var(--frame-opacity,1);background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;transition:none}
 .rv-opening.is-motion .rv-expanding-paper{display:block;position:absolute;z-index:2;left:var(--paper-x);top:var(--paper-y);width:var(--paper-w);height:var(--paper-h);border-radius:var(--paper-radius);background:#fff;opacity:var(--paper-opacity);will-change:left,top,width,height;border:0}
-.rv-opening.is-motion .rv-story-slide{display:block;position:absolute;z-index:4;left:50%;top:var(--card-y);width:var(--card-w);height:var(--card-h);overflow:hidden;border-radius:calc(var(--card-w)*.045);background:#4c6b68;opacity:calc(var(--cards-opacity)*var(--slot-opacity));transform:translateX(-50%) translateX(calc(var(--slot)*var(--side-offset))) scale(var(--slot-scale),var(--slot-scale-y));transform-origin:50% 50%;box-shadow:none;will-change:transform}
+.rv-opening.is-motion .rv-story-slide{display:block;position:absolute;z-index:4;left:50%;top:var(--card-y);width:var(--card-w);height:var(--card-h);overflow:hidden;border-radius:calc(var(--card-w)*.045);background:#4c6b68;opacity:calc(var(--cards-opacity)*var(--slot-opacity)*var(--entry-opacity,1));transform:translateX(-50%) translateX(calc(var(--slot)*var(--side-offset))) translate3d(var(--entry-x,0px),var(--entry-y,0px),0) scale(calc(var(--slot-scale)*var(--entry-scale,1)),calc(var(--slot-scale-y)*var(--entry-scale,1)));transform-origin:50% 50%;box-shadow:none;will-change:transform}
 .rv-opening.is-motion .rv-story-slide[data-slot="0"]{z-index:5}
-.rv-opening.is-motion .rv-origin-slide{opacity:var(--cards-opacity)}
+.rv-opening.is-motion .rv-origin-slide{opacity:calc(var(--cards-opacity)*var(--entry-opacity,1))}
 .rv-slide-photo,.rv-aperture-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .rv-aperture-photo{overflow:hidden}
 .rv-aperture-photo img{position:absolute;max-width:none;object-fit:cover;object-position:50% 27%;width:var(--crop-w);height:var(--crop-h);left:var(--crop-x);top:var(--crop-y)}
@@ -423,3 +423,7 @@
 .home-page .site-header.over-frosted-scene:not(.menu-open) .nav-links a,.home-page .site-header.over-frosted-scene:not(.menu-open) .lang{color:#fff}
 .home-page .site-header.over-frosted-scene:not(.menu-open) .nav-actions .btn{background:#ffffffdf;color:#172a22}
 @media(min-width:561px){.rv-opening.is-motion .rv-goal-content>.btn:hover{transform:translateX(-50%) translateY(-2px)}}
+
+/* Independent arrival paths keep the trio assembly visible during automatic transition. */
+.rv-opening.is-motion .rv-story-slide[data-slot="-1"]{--entry-x:calc(-1*var(--left-entry-x,0px));--entry-y:var(--left-entry-y,0px);--entry-opacity:var(--left-entry-opacity,1);--entry-scale:var(--left-entry-scale,1)}
+.rv-opening.is-motion .rv-story-slide[data-slot="1"]{--entry-x:var(--right-entry-x,0px);--entry-y:var(--right-entry-y,0px);--entry-opacity:var(--right-entry-opacity,1);--entry-scale:var(--right-entry-scale,1)}

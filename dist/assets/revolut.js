@@ -16,14 +16,20 @@ function geometry(p){
  if(!metrics){const photo=hero.querySelector('.rv-hero-photo');metrics={w:stage.clientWidth,h:stage.clientHeight,mobile:innerWidth<=560,rect:stage.getBoundingClientRect(),start:hero.querySelector('.rv-glass-frame').getBoundingClientRect(),pr:photo.getBoundingClientRect(),objectPosition:getComputedStyle(photo).objectPosition};document.querySelector('.rv-aperture-photo img').style.objectPosition=metrics.objectPosition;}
  const {w,h,mobile,rect,start,pr}=metrics;
  const sx=start.left-rect.left,sy=start.top-rect.top,sw=start.width,sh=start.height;
- const fw=w*(mobile?.56:(451/2880)),fh=fw*(643/451),fy=h*(mobile?.43:(709/1620)),q=smooth(p/.78),reveal=out(p/.82);
+ const fw=w*(mobile?.56:(451/2880)),fh=fw*(643/451),fy=h*(mobile?.43:(709/1620)),q=smooth(p/.9),reveal=out(p/.82);
  const cw=sw+(fw-sw)*q,ch=sh+(fh-sh)*q,cy=sy+(fy-sy)*q,k=cw/sw;
  const css=(key,value)=>stage.style.setProperty(key,typeof value==='number'?value.toFixed(4)+'px':value);
  css('--card-w',cw);css('--card-h',ch);css('--card-y',cy);css('--side-offset',cw*(466/451));
+ // Side cards travel in from outside the viewport, with a small stagger.
+ const left=out((p-.12)/.8),right=out((p-.22)/.78),travel=w*.52;
+ css('--left-entry-x',travel*(1-left));css('--right-entry-x',travel*(1-right));
+ css('--left-entry-y',h*.055*(1-left));css('--right-entry-y',h*.055*(1-right));
+ css('--left-entry-opacity',String(smooth((p-.12)/.3)));css('--right-entry-opacity',String(smooth((p-.22)/.3)));
+ css('--left-entry-scale',String(.88+.12*left));css('--right-entry-scale',String(.88+.12*right));
  css('--crop-w',pr.width*k);css('--crop-h',pr.height*k);css('--crop-x',(pr.left-start.left)*k);css('--crop-y',(pr.top-start.top)*k);
  css('--paper-x',sx*(1-reveal));css('--paper-y',sy*(1-reveal));css('--paper-w',sw+(w-sw)*reveal);css('--paper-h',sh+(h-sh)*reveal);
  css('--paper-radius',(16+32*smooth(reveal/.8))*(1-smooth((reveal-.85)/.15)));
- css('--paper-opacity',String(smooth(p/.04)));css('--cards-opacity',String(smooth(p/.12)));css('--cards-copy-opacity',String(smooth((p-.08)/.35)));css('--gallery-opacity',String(smooth((p-.12)/.5)));css('--hero-opacity',String(1-smooth(p/.7)));css('--frame-opacity',String(1-smooth(p/.18)));css('--hero-shift',-h*.4*smooth(p));css('--gallery-shift',h*.035*(1-q));css('--hero-bottom-opacity',String(1-smooth(p/.12)));
+ css('--paper-opacity',String(smooth(p/.04)));css('--cards-opacity',String(smooth(p/.12)));css('--cards-copy-opacity',String(smooth((p-.38)/.52)));css('--gallery-opacity',String(smooth((p-.3)/.6)));css('--hero-opacity',String(1-smooth(p/.7)));css('--frame-opacity',String(1-smooth(p/.18)));css('--hero-shift',-h*.4*smooth(p));css('--gallery-shift',h*.035*(1-q));css('--hero-bottom-opacity',String(1-smooth(p/.12)));
 }
 // Scroll is a trigger, not a scrubber: once started, the scene finishes on its own clock.
 function renderScene(p){const header=document.querySelector('.site-header');header?.classList.toggle('over-frosted-scene',p>.08&&opening.getBoundingClientRect().bottom>header.offsetHeight);progress=clamp(p);geometry(progress);hero.inert=progress>.45;goals.inert=progress<.72;opening.classList.toggle('is-gallery',progress>.72);layout();}
@@ -33,7 +39,7 @@ function transitionScene(target){
  const bounds=sceneBounds(),from=progress,startY=scrollY,endY=target?bounds.end:bounds.start;
  sceneAnimation={target,start:null};opening.classList.add('is-transitioning');
  function frame(now){if(!sceneAnimation)return;if(sceneAnimation.start===null)sceneAnimation.start=now;
-  const t=clamp((now-sceneAnimation.start)/600),e=out(t);
+  const t=clamp((now-sceneAnimation.start)/850),e=t;
   renderScene(from+(target-from)*e);scrollTo({top:startY+(endY-startY)*e,behavior:'instant'});lastScroll=scrollY;
   if(t<1)requestAnimationFrame(frame);else{sceneAnimation=null;opening.classList.remove('is-transitioning');lastScroll=scrollY;}
  }
