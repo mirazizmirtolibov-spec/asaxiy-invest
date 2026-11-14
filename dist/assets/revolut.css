@@ -437,3 +437,20 @@
 .rv-opening.is-motion .rv-goal-content,.rv-opening.is-motion .rv-goal-tabs{opacity:var(--gallery-opacity)}
 .rv-opening.is-motion .rv-goal-content{z-index:6}
 .rv-opening.is-motion .rv-story-slide{pointer-events:auto}
+
+/* Compact partner logo ribbon. */
+.rv-partners{background:#08c4b6;color:#fff;overflow:hidden}
+.rv-partners-inner{display:flex;align-items:center;gap:54px;padding-top:28px;padding-bottom:28px}
+.rv-partners h2{font-size:19px;letter-spacing:-.025em;line-height:1.3;font-weight:550;flex:none;margin:0}
+.rv-partners-window{flex:1;min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.rv-partners-track{display:flex;width:max-content;animation:rv-partner-drift 32s linear infinite;will-change:transform}
+.rv-partners-group{display:flex;align-items:center;gap:50px;padding-right:50px;flex-shrink:0}
+.rv-partner-logo{display:flex;align-items:center;justify-content:center;gap:10px;width:155px;height:44px;flex:none}
+.rv-partner-logo img{width:130px;height:44px;object-fit:contain;display:block}
+.rv-partner-lg img{width:87px}
+.rv-partner-xiaomi img,.rv-partner-bosch img{width:34px;height:34px}
+.rv-partner-logo>span{font-size:22px;font-weight:650;letter-spacing:-.03em}
+.rv-partners:hover .rv-partners-track,.rv-partners:focus-within .rv-partners-track{animation-play-state:paused}
+@keyframes rv-partner-drift{to{transform:translateX(-50%)}}
+@media(max-width:640px){.rv-partners-inner{gap:20px;padding-top:23px;padding-bottom:23px}.rv-partners h2{font-size:14px}.rv-partners-group{gap:28px;padding-right:28px}.rv-partner-logo{width:125px;height:36px}.rv-partner-logo img{max-width:115px;height:36px}.rv-partner-logo>span{font-size:19px}.rv-partner-xiaomi img,.rv-partner-bosch img{width:30px;height:30px}}
+@media(prefers-reduced-motion:reduce){.rv-partners-track{animation:none;will-change:auto}.rv-partners-window{overflow-x:auto;mask-image:none;-webkit-mask-image:none}.rv-partners-group[aria-hidden]{display:none}}

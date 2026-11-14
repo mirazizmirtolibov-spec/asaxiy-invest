@@ -54,3 +54,6 @@ Unsplash free stock, downloaded at up to 2800px; not actual customers or event p
 - Planning: https://unsplash.com/photos/C9HUHreoPc0 (Jakub Żerdzicki), 1977×3000.
 - Craft: https://unsplash.com/photos/SXRH1kn8ac0, 2800×1867.
 - Learning: https://unsplash.com/photos/w8nxODYvrns (Timur Shakerzianov), 2800×1867.
+
+## Homepage partner ribbon
+Samsung, Xiaomi, LG, Lenovo and Bosch SVG marks from https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/ . White presentation, Samsung and Lenovo viewBoxes adjusted to fit wordmarks. Logos are user-authorized illustrative placeholders for this design concept; no verified partnership claim. Replace with approved partner assets before commercial launch.
