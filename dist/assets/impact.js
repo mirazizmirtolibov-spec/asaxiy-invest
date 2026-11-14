@@ -1,17 +1,13 @@
-(()=>{'use strict';
-const root=document.querySelector('.impact-story');if(!root)return;
-const steps=[
- ['01 / TUSHUNISH','Pulingiz qayerga ketayotganini bilish.','Daromad, kundalik xarajat va qarzlar. O‘z holatini aniq ko‘ra olish — pulni boshqarishdagi ilk qadam. Biz murakkab moliyaviy tushunchalar oddiy tilda ochib berilishini istaymiz.',27,151,270],
- ['02 / REJALASH','Bugungi ehtiyoj. Ertangi reja.','Xarajatlarni rejalash, qarz yukini kamaytirish va kutilmagan ehtiyojlarni hisobga olish. Maqsadimiz — odamlar pul haqidagi qarorni tashvish bilan emas, o‘z holatini tushunib qabul qiladigan jamiyat.',112,127,180],
- ['03 / SARMOYA','Mablag‘ga maqsad berish.','Kundalik ehtiyojlardan tashqari ajratilgan mablag‘ni, uning muddatlari va xavflarini tushungan holda real faoliyatga yo‘naltirish. Biz sarmoya haqida ochiq va tushunarli suhbat tarafdorimiz.',190,91,90],
- ['04 / ERKINLIK','Ko‘proq tanlov. Kamroq qaramlik.','O‘z daromadini boshqarish, qarzga qaramlikni kamaytirish va muhim rejalarga vaqt ajratish. Bu tez boyish va’dasi emas — moliyaviy erkinlik sari shakllanadigan odatlar haqidagi maqsadimiz.',291,38,0]
-];
-const tabs=[...root.querySelectorAll('[data-impact-step]')],panel=root.querySelector('#im-path-panel');
-function choose(n){const s=steps[n];tabs.forEach((b,i)=>{b.setAttribute('aria-selected',String(i===n));b.tabIndex=i===n?0:-1});panel.setAttribute('aria-labelledby',tabs[n].id);root.querySelector('[data-impact-count]').textContent=s[0];root.querySelector('[data-impact-title]').textContent=s[1];root.querySelector('[data-impact-copy]').textContent=s[2];const dot=root.querySelector('.im-path-dot');dot.setAttribute('cx',s[3]);dot.setAttribute('cy',s[4]);root.querySelector('.im-progress-line').style.strokeDashoffset=s[5]}
-tabs.forEach((b,i)=>b.addEventListener('click',()=>choose(i)));
-const voices=[...root.querySelectorAll('[data-impact-voice]')];
-function voice(n){voices.forEach((b,i)=>{b.setAttribute('aria-selected',String(i===n));b.tabIndex=i===n?0:-1;root.querySelector('#im-'+b.dataset.impactVoice).hidden=i!==n})}
-voices.forEach((b,i)=>b.addEventListener('click',()=>voice(i)));
-function keyboard(list,select){list.forEach((b,i)=>b.addEventListener('keydown',e=>{let n;if(e.key==='ArrowRight')n=(i+1)%list.length;else if(e.key==='ArrowLeft')n=(i-1+list.length)%list.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=list.length-1;else return;e.preventDefault();select(n);list[n].focus()}))}
-keyboard(tabs,choose);keyboard(voices,voice);
+(()=>{'use strict';const gallery=document.querySelector('.ic-gallery');if(!gallery)return;const slides=[...gallery.querySelectorAll('[data-impact-photo]')],count=gallery.querySelector('[data-impact-photo-count]'),pause=gallery.querySelector('[data-impact-photo-pause]');const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let active=0,paused=reduced,inView=false,timer=null;
+function render(n){active=(n+slides.length)%slides.length;slides.forEach((s,i)=>{s.classList.toggle('is-active',i===active);s.setAttribute('aria-hidden',String(i!==active))});count.textContent=String(active+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')}
+function schedule(){clearInterval(timer);timer=null;if(!paused&&inView&&!document.hidden&&!gallery.matches(':focus-within'))timer=setInterval(()=>render(active+1),6500)}
+function select(n){render(n);schedule()}
+gallery.querySelector('[data-impact-photo-next]').addEventListener('click',()=>select(active+1));gallery.querySelector('[data-impact-photo-prev]').addEventListener('click',()=>select(active-1));
+function pauseState(){pause.setAttribute('aria-pressed',String(paused));pause.setAttribute('aria-label',paused?'Slayd almashishini davom ettirish':'Slayd almashishini to‘xtatish');pause.textContent=paused?'▷':'Ⅱ'}
+pause.addEventListener('click',()=>{paused=!paused;pauseState();schedule()});pauseState();
+gallery.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();select(active+1)}else if(e.key==='ArrowLeft'){e.preventDefault();select(active-1)}});
+gallery.addEventListener('focusin',()=>{clearInterval(timer);timer=null});gallery.addEventListener('focusout',e=>{if(!gallery.contains(e.relatedTarget))schedule()});
+document.addEventListener('visibilitychange',schedule);
+if('IntersectionObserver' in window)new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;schedule()},{threshold:.2}).observe(gallery);else{inView=true;schedule()}
+let startX=null;gallery.addEventListener('touchstart',e=>{startX=e.touches[0].clientX},{passive:true});gallery.addEventListener('touchend',e=>{if(startX===null)return;const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>55)select(active+(dx<0?1:-1));startX=null},{passive:true});
 })();

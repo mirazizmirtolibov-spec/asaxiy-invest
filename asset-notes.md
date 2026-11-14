@@ -43,3 +43,7 @@ Source: https://yandex.uz/maps/-/CXGo4Anr (Asaxiy Forum, Sharaf Rashidov 16). Re
 ## Impact page — investor event photo
 
 `impact-investor-day.webp`: https://www.spot.uz/media/img/2026/06/hg9eng25ngqf78JUViB17815894965074_b.webp from https://www.spot.uz/oz/2026/06/16/asaxiy-invest/ (advertorial). Displayed at no more than source width on normal layouts; caption gives event date, source linked at page end. Investor testimonials: https://asaxiyinvest.com/uz. Abubakr excerpt is verbatim; Abdulhamid and Firdavs summaries are marked as summaries. Business examples are visibly marked as demos and have no real person or company attribution.
+
+## Impact cinematic gallery
+
+Full-resolution photos from the user-selected Asaxiy Forum gallery: existing about-forum-interior.jpg and about-forum-lounge.jpg; impact-book-aisle.jpg is image 8 from the same gallery, original 2336 × 3504 JPEG. The unified testimonial stream includes short exact excerpts attributed to Abubakr Hamdamov and Firdavs Sanayev; the trader voice is explicitly labelled fictional.
