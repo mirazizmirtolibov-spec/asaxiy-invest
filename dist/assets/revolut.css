@@ -431,3 +431,9 @@
 /* The last selected story remains the hero background on the return journey. */
 .rv-opening.is-motion .rv-hero-photo.is-selected-story{object-position:center}
 .rv-opening.is-motion .rv-story-slide.is-active>.rv-slide-photo{inset:auto;width:var(--selected-photo-w);height:var(--selected-photo-h);left:var(--selected-photo-x);top:var(--selected-photo-y);max-width:none;object-position:center}
+
+/* Separate foreground contents from the background blur's compositing context. */
+.rv-opening.is-motion .rv-goals{opacity:1;transform:none;will-change:auto}
+.rv-opening.is-motion .rv-goal-content,.rv-opening.is-motion .rv-goal-tabs{opacity:var(--gallery-opacity)}
+.rv-opening.is-motion .rv-goal-content{z-index:6}
+.rv-opening.is-motion .rv-story-slide{pointer-events:auto}

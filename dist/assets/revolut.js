@@ -1,13 +1,13 @@
 (()=>{'use strict';
 const motion=matchMedia('(prefers-reduced-motion:reduce)'),opening=document.querySelector('.rv-opening'),stage=document.querySelector('.rv-opening-stage'),hero=document.querySelector('.rv-hero'),goals=document.querySelector('.rv-goals'),slides=[...document.querySelectorAll('[data-story]')],tabs=[...document.querySelectorAll('[data-goal]')];
 if(!opening)return;
+// Keep all foreground cards above the frosted sheet in the same WebKit layer.
+slides.forEach(slide=>goals.prepend(slide));
 const heroPhoto=hero.querySelector('.rv-hero-photo'),initialHero={src:heroPhoto.getAttribute('src'),alt:heroPhoto.alt,width:heroPhoto.getAttribute('width'),height:heroPhoto.getAttribute('height')};
 function rememberHero(i){const photo=i===0?initialHero:slides[i].querySelector('.rv-slide-photo');heroPhoto.src=i===0?photo.src:photo.getAttribute('src');heroPhoto.alt=photo.alt;heroPhoto.width=Number(i===0?photo.width:photo.getAttribute('width'));heroPhoto.height=Number(i===0?photo.height:photo.getAttribute('height'));heroPhoto.classList.toggle('is-selected-story',i!==0);metrics=null;}
-let order=[2,0,1],selected=0,busy=false,pending=null,ticking=false,progress=0,metrics=null,sceneAnimation=null,lastScroll=scrollY,lastLayoutKey="";
-// Warm decoding before the first scroll; do not wait for it in the animation loop.
-document.querySelectorAll('.rv-hero-photo,.rv-slide-photo,.rv-aperture-photo img').forEach(img=>{img.decoding='async';img.decode?.().catch(()=>{});});
+let order=[2,0,1],selected=0,busy=false,pending=null,ticking=false,progress=0,metrics=null,sceneAnimation=null,lastScroll=scrollY;
 const clamp=n=>Math.max(0,Math.min(1,n)),smooth=n=>{n=clamp(n);return n*n*(3-2*n)},out=n=>1-Math.pow(1-clamp(n),3);
-function layout(){const key=selected+":"+(progress<.65)+":"+(progress<.72);if(key===lastLayoutKey)return;lastLayoutKey=key;slides.forEach((slide,i)=>{const slot=order.indexOf(i)-1;slide.dataset.slot=String(slot);slide.classList.toggle('is-active',i===selected);slide.style.setProperty('--slot',slot);slide.style.setProperty('--slot-scale',slot===0?1:(413/451));slide.style.setProperty('--slot-opacity',1);slide.style.setProperty('--slot-scale-y',slot===0?1:(583/643));slide.setAttribute('aria-hidden',String(progress<.65&&i!==selected));slide.querySelector('.rv-slide-copy').inert=progress<.72||i!==selected;slide.querySelector('.rv-slide-select').tabIndex=-1;});tabs.forEach((t,i)=>{t.setAttribute('aria-selected',String(i===selected));t.tabIndex=i===selected?0:-1});document.querySelectorAll('[data-goal-photo]').forEach(photo=>photo.classList.toggle('active',Number(photo.dataset.goalPhoto)===selected));const current=slides[selected];goals.querySelector('[data-goal-description]').textContent=current.querySelector('.rv-slide-copy p').textContent;goals.querySelector('[data-goal-title]').textContent=current.querySelector('.rv-slide-copy h3').textContent;}
+function layout(){slides.forEach((slide,i)=>{const slot=order.indexOf(i)-1;slide.dataset.slot=String(slot);slide.classList.toggle('is-active',i===selected);slide.style.setProperty('--slot',slot);slide.style.setProperty('--slot-scale',slot===0?1:(413/451));slide.style.setProperty('--slot-opacity',1);slide.style.setProperty('--slot-scale-y',slot===0?1:(583/643));slide.setAttribute('aria-hidden',String(progress<.65&&i!==selected));slide.querySelector('.rv-slide-copy').inert=progress<.72||i!==selected;slide.querySelector('.rv-slide-select').tabIndex=-1;});tabs.forEach((t,i)=>{t.setAttribute('aria-selected',String(i===selected));t.tabIndex=i===selected?0:-1});document.querySelectorAll('[data-goal-photo]').forEach(photo=>photo.classList.toggle('active',Number(photo.dataset.goalPhoto)===selected));const current=slides[selected];goals.querySelector('[data-goal-description]').textContent=current.querySelector('.rv-slide-copy p').textContent;goals.querySelector('[data-goal-title]').textContent=current.querySelector('.rv-slide-copy h3').textContent;}
 function choose(i){if(i===selected)return;if(busy){pending=i;return;}const from=order.indexOf(i),direction=from===2?-1:1,wrapping=slides[direction===-1?order[0]:order[2]];busy=true;
  const r=wrapping.getBoundingClientRect(),s=getComputedStyle(wrapping),offset=parseFloat(getComputedStyle(stage).getPropertyValue('--side-offset'))||r.width;
  order=direction===-1?[order[1],order[2],order[0]]:[order[2],order[0],order[1]];selected=i;rememberHero(i);geometry(progress);layout();if(opening.classList.contains('is-motion')&&progress>.72)requestAnimationFrame(()=>scrollTo({top:scrollY+opening.getBoundingClientRect().top+opening.offsetHeight-stage.offsetHeight,behavior:'instant'}));
@@ -25,10 +25,10 @@ function geometry(p){
  const css=(key,value)=>stage.style.setProperty(key,typeof value==='number'?value.toFixed(4)+'px':value);
  css('--card-w',cw);css('--card-h',ch);css('--card-y',cy);css('--side-offset',cw*(466/451));
  // Side cards travel in from outside the viewport, with a small stagger.
- const left=out(p/.82),right=out((p-.08)/.82),travel=w*.52;
+ const left=out((p-.12)/.8),right=out((p-.22)/.78),travel=w*.52;
  css('--left-entry-x',travel*(1-left));css('--right-entry-x',travel*(1-right));
  css('--left-entry-y',h*.055*(1-left));css('--right-entry-y',h*.055*(1-right));
- css('--left-entry-opacity',String(smooth(p/.24)));css('--right-entry-opacity',String(smooth((p-.08)/.24)));
+ css('--left-entry-opacity',String(smooth((p-.12)/.3)));css('--right-entry-opacity',String(smooth((p-.22)/.3)));
  css('--left-entry-scale',String(.88+.12*left));css('--right-entry-scale',String(.88+.12*right));
  // Morph the selected landscape photo back into the matching full hero image.
  const blend=smooth(p);
@@ -37,7 +37,7 @@ function geometry(p){
  css('--crop-w',pr.width*k);css('--crop-h',pr.height*k);css('--crop-x',(pr.left-start.left)*k);css('--crop-y',(pr.top-start.top)*k);
  css('--paper-x',sx*(1-reveal));css('--paper-y',sy*(1-reveal));css('--paper-w',sw+(w-sw)*reveal);css('--paper-h',sh+(h-sh)*reveal);
  css('--paper-radius',(16+32*smooth(reveal/.8))*(1-smooth((reveal-.85)/.15)));
- css('--paper-opacity',String(smooth(p/.04)));css('--cards-opacity',String(smooth(p/.12)));css('--cards-copy-opacity',String(smooth((p-.18)/.6)));css('--gallery-opacity',String(smooth((p-.2)/.6)));css('--hero-opacity',String(1-smooth(p/.7)));css('--frame-opacity',String(1-smooth(p/.18)));css('--hero-shift',-h*.4*smooth(p));css('--gallery-shift',h*.035*(1-q));css('--hero-bottom-opacity',String(1-smooth(p/.12)));
+ css('--paper-opacity',String(smooth(p/.04)));css('--cards-opacity',String(smooth(p/.12)));css('--cards-copy-opacity',String(smooth((p-.38)/.52)));css('--gallery-opacity',String(smooth((p-.3)/.6)));css('--hero-opacity',String(1-smooth(p/.7)));css('--frame-opacity',String(1-smooth(p/.18)));css('--hero-shift',-h*.4*smooth(p));css('--gallery-shift',h*.035*(1-q));css('--hero-bottom-opacity',String(1-smooth(p/.12)));
 }
 // Scroll is a trigger, not a scrubber: once started, the scene finishes on its own clock.
 function renderScene(p){const header=document.querySelector('.site-header');header?.classList.toggle('over-frosted-scene',p>.08&&opening.getBoundingClientRect().bottom>header.offsetHeight);progress=clamp(p);geometry(progress);hero.inert=progress>.45;goals.inert=progress<.72;opening.classList.toggle('is-gallery',progress>.72);layout();}
