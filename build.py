@@ -87,7 +87,7 @@ def save(route,title,body,home=False):
   html=html.replace('class="inner-page"','class="inner-page how-page"').replace('</head>','<link rel="stylesheet" href="/assets/how-story.css?v=53"></head>')
  if route=='xavflar':
   html=html.replace('class="inner-page"','class="inner-page security-page"').replace(CALCULATOR, '').replace('href="#kalkulyator"', 'href="/#kalkulyator"')
-  html=html.replace('</head>','<link rel="stylesheet" href="/assets/security.css?v=54"><script src="/assets/security.js?v=54" defer></script></head>')
+  html=html.replace('</head>','<link rel="stylesheet" href="/assets/security.css?v=55"><script src="/assets/security.js?v=55" defer></script></head>')
  if route=='tasir':
   html=html.replace('class="inner-page"', 'class="inner-page impact-page"').replace('class="site-header"', 'class="site-header over-impact-hero"')
   html=html.replace('/assets/city-life.jpg"', '/assets/impact-stock-family.jpg"')
