@@ -77,8 +77,8 @@ def save(route,title,body,home=False):
  if route=='tasir': desc='Asaxiy Investning jamiyatga ta’siri: moliyaviy odatlar, Islom moliyasi, aqlli sarmoyadorlar hamjamiyati va katta maqsadlar.'
  html=f'''<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} — Asaxiy Invest</title><meta name="description" content="{desc}"><meta name="theme-color" content="#007c7c"><meta property="og:title" content="{title} — Asaxiy Invest"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:image" content="https://asaxiy-invest-hikoya.mirazizmirtolibov.chatgpt.site/assets/city-life.jpg"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/revolut.css?v=22"><script src="/assets/app.js" defer></script><script src="/assets/revolut.js?v=22" defer></script></head><body id="top" class="{'home-page' if home else 'inner-page'}">{HEADER}{body}{FOOTER}</body></html>'''
  if route=='tasir':
-  html=html.replace('/assets/city-life.jpg"', '/assets/about-forum-interior.jpg"')
-  html=html.replace('</head>', '<link rel="stylesheet" href="/assets/impact.css?v=36"><script src="/assets/impact.js?v=36" defer></script></head>')
+  html=html.replace('/assets/city-life.jpg"', '/assets/impact-stock-family.jpg"')
+  html=html.replace('</head>', '<link rel="stylesheet" href="/assets/impact.css?v=37"><script src="/assets/impact.js?v=37" defer></script></head>')
   html=html.replace('Biznes hikoyalari va stock tasvirlar tushuntirish uchun tanlangan; ular haqiqiy hamkorlik yoki natijani tasdiqlamaydi.', 'Sarmoyadorlar fikri va tadbir surati manbalari sahifada keltirilgan. Biznes hikoyalari namuna ssenariylar sifatida belgilangan.')
  if route=='biz-haqimizda':
   html=html.replace(CALCULATOR, '').replace('href="#kalkulyator"', 'href="/#kalkulyator"')

@@ -47,3 +47,10 @@ Source: https://yandex.uz/maps/-/CXGo4Anr (Asaxiy Forum, Sharaf Rashidov 16). Re
 ## Impact cinematic gallery
 
 Full-resolution photos from the user-selected Asaxiy Forum gallery: existing about-forum-interior.jpg and about-forum-lounge.jpg; impact-book-aisle.jpg is image 8 from the same gallery, original 2336 × 3504 JPEG. The unified testimonial stream includes short exact excerpts attributed to Abubakr Hamdamov and Firdavs Sanayev; the trader voice is explicitly labelled fictional.
+
+## Impact story stock photographs (2026-11-14)
+Unsplash free stock, downloaded at up to 2800px; not actual customers or event participants.
+- Family: https://unsplash.com/photos/i45IKUjF2p0 (Lucy Davis), 2651×4110.
+- Planning: https://unsplash.com/photos/C9HUHreoPc0 (Jakub Żerdzicki), 1977×3000.
+- Craft: https://unsplash.com/photos/SXRH1kn8ac0, 2800×1867.
+- Learning: https://unsplash.com/photos/w8nxODYvrns (Timur Shakerzianov), 2800×1867.
