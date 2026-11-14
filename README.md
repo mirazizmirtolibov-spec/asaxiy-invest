@@ -41,3 +41,7 @@ The opening now follows the supplied 16.69-second recording. The hero photograph
 ## About story
 
 `about_story.py` contains the scoped editorial About page. `dist/assets/about.css` styles only `.about-story`. Primary history and figures: https://asaxiy.uz/page/about; Invest founding and business model: https://asaxiyinvest.com/uz/about-us. Book sales are explicitly historical (2024); undated official totals are not live counters. The development curve is explicitly symbolic, not a financial data chart.
+
+## Impact page
+
+`impact_story.py` and scoped `impact.css`/`impact.js` provide the mission story, four accessible financial-habit tabs, symbolic graphics and an investor/business experience switch. The $1bn ambition is labelled as a strategic target, not a current valuation. Verified investor voices link to the official source; both business examples are conspicuously marked as fictional scenarios. Event photo is attributed.

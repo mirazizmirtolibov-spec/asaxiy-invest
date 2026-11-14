@@ -39,3 +39,7 @@ Source: https://yandex.uz/maps/-/CXGo4Anr (Asaxiy Forum, Sharaf Rashidov 16). Re
 ## User-selected About hero
 
 `about-forum-hero.webp`: exact uploaded `XXXL.webp` (Library libfile_c46e59d675a881918665e180ed470c04), original file copied without resizing or recompression. Replaces only the first About image.
+
+## Impact page — investor event photo
+
+`impact-investor-day.webp`: https://www.spot.uz/media/img/2026/06/hg9eng25ngqf78JUViB17815894965074_b.webp from https://www.spot.uz/oz/2026/06/16/asaxiy-invest/ (advertorial). Displayed at no more than source width on normal layouts; caption gives event date, source linked at page end. Investor testimonials: https://asaxiyinvest.com/uz. Abubakr excerpt is verbatim; Abdulhamid and Firdavs summaries are marked as summaries. Business examples are visibly marked as demos and have no real person or company attribution.
