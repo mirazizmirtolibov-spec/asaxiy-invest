@@ -27,7 +27,15 @@ function render(){
  $('#calc-total').value=money(result.total);$('#calc-invested').textContent=money(result.invested)+' so‘m';$('#calc-profit').textContent='+'+money(result.profit)+' so‘m';$('#calc-yield').textContent=result.percentage.toLocaleString('uz-UZ',{maximumFractionDigits:2})+'%';
  $('#calc-status').textContent=months+' oy davomida · '+(reinvest.checked?'reinvestitsiya bilan':'foydani qayta kiritmasdan');$('#calc-chart-end').textContent=months+' oy';
  const chart=$('#calc-chart');chart.replaceChildren();
- const count=Math.min(months+1,18);for(let i=0;i<count;i++){const point=result.points[Math.round(i*months/(count-1))];const bar=document.createElement('div');bar.className='calc-bar';bar.style.height=(point.total/result.total*100)+'%';bar.title=money(point.total)+' so‘m';const profit=document.createElement('span');profit.style.height=((point.total-point.invested)/point.total*100)+'%';bar.append(profit);chart.append(bar)}
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 520 190');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
+ const top=Math.max(result.total,1)*1.08,bottom=Math.max(0,Math.min(start,result.invested)*.65),span=top-bottom;
+ const x=i=>8+i/months*504,y=v=>180-(v-bottom)/span*168;
+ const path=key=>result.points.map((p,i)=>(i?'L':'M')+x(i).toFixed(2)+','+y(p[key]).toFixed(2)).join(' ');
+ const add=(d,cls)=>{const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('class',cls);svg.append(p)};
+ [44,108,180].forEach(v=>add('M8 '+v+'H512','calc-gridline'));
+ add(path('total')+' L512 180 L8 180 Z','calc-area');add(path('invested'),'calc-capital-line');add(path('total'),'calc-total-line');
+ const dot=document.createElementNS(ns,'circle');dot.setAttribute('cx','512');dot.setAttribute('cy',y(result.total));dot.setAttribute('r','4');dot.setAttribute('class','calc-endpoint');svg.append(dot);chart.append(svg);
+ document.querySelectorAll('[data-calc-preset]').forEach(b=>{const active=amount($('#'+b.dataset.calcTarget))===Number(b.dataset.calcPreset);b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active))});
  chart.setAttribute('aria-label',months+' oyda kiritilgan mablag‘ '+money(result.invested)+' so‘m, taxminiy foyda '+money(result.profit)+' so‘m.');
  return true;
 }
