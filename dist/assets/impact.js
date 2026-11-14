@@ -11,3 +11,5 @@ document.addEventListener('visibilitychange',schedule);
 if('IntersectionObserver' in window)new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;schedule()},{threshold:.2}).observe(gallery);else{inView=true;schedule()}
 let startX=null;gallery.addEventListener('touchstart',e=>{startX=e.touches[0].clientX},{passive:true});gallery.addEventListener('touchend',e=>{if(startX===null)return;const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>55)select(active+(dx<0?1:-1));startX=null},{passive:true});
 })();
+
+(()=>{const hero=document.querySelector('.ic-hero'),header=document.querySelector('#header');if(!hero||!header)return;let scheduled=false;const update=()=>{scheduled=false;header.classList.toggle('over-impact-hero',hero.getBoundingClientRect().bottom>header.offsetHeight)};addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update)}},{passive:true});addEventListener('resize',update);update()})();

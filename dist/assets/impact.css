@@ -8,3 +8,15 @@
 /* The narrative now reads as one left-aligned story. */
 .ic-story,.ic-ambition,.ic-ending{text-align:left}.ic-prose{margin:34px 0 0;max-width:850px}.ic-ambition p{margin:30px 0 24px;max-width:850px}.ic-ending>div:last-child{max-width:1248px;width:100%;padding:50px}.ic-ending p{margin:30px 0}.ic-hero>img,.ic-ending>img{object-position:center 70%}.ic-photo-slide[data-impact-photo="1"] img{object-position:center}.ic-photo-slide figcaption>strong{max-width:1000px}
 @media(max-width:640px){.ic-prose{margin-top:26px}.ic-ending>div:last-child{padding:25px}.ic-ending p{margin:26px 0}.ic-ambition p{margin-top:25px}.ic-hero>img{object-position:52% center}}
+
+/* Full-bleed opening photograph, continuing behind the navigation. */
+.ic-page{padding-top:0}
+.ic-hero{margin:0;border-radius:0;height:100svh;min-height:700px;max-height:none}
+.impact-page .site-header{position:fixed;top:0;left:0;right:0;margin-top:0}
+.impact-page .site-header.over-impact-hero:not(.menu-open){background:transparent;box-shadow:none;border:0;color:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
+.impact-page .site-header.over-impact-hero:not(.menu-open) .nav-links a,.impact-page .site-header.over-impact-hero:not(.menu-open) .lang{color:#fff}
+.impact-page .site-header.over-impact-hero:not(.menu-open) .brand-logo-light{display:block}
+.impact-page .site-header.over-impact-hero:not(.menu-open) .brand-logo-dark{display:none}
+.impact-page .site-header.over-impact-hero:not(.menu-open) .nav-actions .btn{background:#ffffffeb;color:#191c1d}
+.ic-hero-shade{background:linear-gradient(180deg,#08272450,transparent 25%),linear-gradient(90deg,#082724b5,#08272415),linear-gradient(0deg,#0827249e,transparent 80%)}
+@media(max-width:640px){.ic-page{padding-top:0}.ic-hero{margin:0;border-radius:0;height:100svh;min-height:740px;max-height:none}}
