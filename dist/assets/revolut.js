@@ -26,7 +26,7 @@ function geometry(p){
  css('--paper-opacity',String(smooth(p/.04)));css('--cards-opacity',String(smooth(p/.12)));css('--cards-copy-opacity',String(smooth((p-.08)/.35)));css('--gallery-opacity',String(smooth((p-.12)/.5)));css('--hero-opacity',String(1-smooth(p/.7)));css('--frame-opacity',String(1-smooth(p/.18)));css('--hero-shift',-h*.4*smooth(p));css('--gallery-shift',h*.035*(1-q));css('--hero-bottom-opacity',String(1-smooth(p/.12)));
 }
 // Scroll is a trigger, not a scrubber: once started, the scene finishes on its own clock.
-function renderScene(p){progress=clamp(p);geometry(progress);hero.inert=progress>.45;goals.inert=progress<.72;opening.classList.toggle('is-gallery',progress>.72);layout();}
+function renderScene(p){const header=document.querySelector('.site-header');header?.classList.toggle('over-frosted-scene',p>.08&&opening.getBoundingClientRect().bottom>header.offsetHeight);progress=clamp(p);geometry(progress);hero.inert=progress>.45;goals.inert=progress<.72;opening.classList.toggle('is-gallery',progress>.72);layout();}
 function sceneBounds(){const start=scrollY+opening.getBoundingClientRect().top;return {start,end:start+opening.offsetHeight-stage.offsetHeight};}
 function transitionScene(target){
  if(sceneAnimation||!opening.classList.contains('is-motion'))return;
