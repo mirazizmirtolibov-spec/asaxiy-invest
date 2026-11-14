@@ -79,3 +79,5 @@ function endScene(){transitionScene(1)}
 hero.querySelector('a[href="#maqsadlar"]')?.addEventListener('click',e=>{if(!opening.classList.contains('is-motion'))return;e.preventDefault();endScene()});
 function anchor(){if(location.hash==='#maqsadlar'&&opening.classList.contains('is-motion'))requestAnimationFrame(()=>scrollTo({top:scrollY+opening.getBoundingClientRect().top+opening.offsetHeight-stage.offsetHeight,behavior:'instant'}));}addEventListener('hashchange',anchor);anchor();
 })();
+
+(()=>{const photo=document.querySelector('.home-page .rv-impact'),header=document.querySelector('.home-page .site-header');if(!photo||!header)return;let ticking=false;const update=()=>{ticking=false;const r=photo.getBoundingClientRect(),h=header.offsetHeight;header.classList.toggle('over-photo-section',r.top<h&&r.bottom>h)};addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});addEventListener('resize',update);update()})();

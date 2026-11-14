@@ -57,3 +57,6 @@ Unsplash free stock, downloaded at up to 2800px; not actual customers or event p
 
 ## Homepage partner ribbon
 Samsung, Xiaomi, LG, Lenovo and Bosch SVG marks from https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/ . White presentation, Samsung and Lenovo viewBoxes adjusted to fit wordmarks. Logos are user-authorized illustrative placeholders for this design concept; no verified partnership claim. Replace with approved partner assets before commercial launch.
+
+## Homepage refresh
+Mezon MK2601 certificate: official https://asaxiyinvest.com/uz/shariah image https://asaxiyinvest.com/images/sertifikat.webp (unaltered, 4960×7014). Process: existing Unsplash planning photo and warehouse stock; analytics photo https://images.unsplash.com/photo-1460925895917-afdab827c52f rendered only as illustrative stock. Header teal SVG is a recolor of supplied logo geometry.
