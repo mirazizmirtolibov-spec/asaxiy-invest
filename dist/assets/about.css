@@ -9,3 +9,6 @@
 .ab-invest{color:#fff}.ab-invest h2{color:#191c1d}.about-story .ab-invest em,.ab-invest .ab-kicker,.ab-invest-copy p,.ab-invest .ab-flow p,.ab-invest-bottom>p,.ab-invest-bottom a:not(.btn),.ab-invest .ab-risk,.ab-invest .ab-flow li>span{color:#fff}.ab-invest .ab-flow svg{stroke:#fff}.ab-invest .ab-flow li,.ab-invest .ab-invest-bottom{border-color:#ffffff65}.ab-invest .ab-flow li:not(:last-child):after{color:#fff}
 
 .ab-invest .ab-flow h3{color:#191c1d}
+
+/* Starting-capital panel and flow icons. */
+.ab-start-graphic{background:#08C4B6;color:#fff}.ab-start-graphic>p{color:#fff}.ab-start-graphic small{opacity:1}.ab-start-graphic>svg{color:#191c1d}.ab-invest .ab-flow svg{stroke:#191c1d}
