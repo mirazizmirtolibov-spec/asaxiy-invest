@@ -76,6 +76,7 @@ def save(route,title,body,home=False):
  html=html.replace('href="/ilova/"', 'href="/#ilovani-yuklash"')
  if home: html=html.replace('href="/#ilovani-yuklash"','href="#ilovani-yuklash"')
  html=html.replace('</head>','<script src="/assets/calculator.js" defer></script></head>')
+ if home: html=html.replace('</head>', ''.join('<link rel="preload" as="image" href="/assets/'+n+'-fast.jpg">' for n in ['city-life','goal-home','goal-family'])+'</head>')
  html=html.replace('↗','<svg class="arrow-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
  path.write_text(html)
 save('', 'Birga o‘sadigan kelajak',HOME,True)
