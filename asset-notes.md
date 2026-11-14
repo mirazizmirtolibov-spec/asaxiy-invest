@@ -65,3 +65,10 @@ Mezon MK2601 certificate: official https://asaxiyinvest.com/uz/shariah image htt
 User-supplied IMG_9310.PNG. Status bar edited with image editor to 09:41 and 100% full battery. Edited asset asaxiy-app-screen.png (851×1847) replaces the homepage app mockup.
 
 Corrected app asset: user supplied Saturday, 14 Nov 2026 19:59:11.PNG, with iPhone frame and alpha transparency. Time edited to 09:41 and battery to 100%. asaxiy-app-device.png replaces the earlier incorrect screenshot. Existing artificial CSS frame removed.
+
+## Xavflar / Revolut-inspired risk page (v54)
+Reference observed: https://www.revolut.com/how-we-keep-your-money-safe/ — dark hero, exploded-layer motif, full-bleed stock panels, four feature cards around a phone, metallic reserve illustration, light explanatory card, switchable panels, document section, help accordions. Original Uzbek content and implementation; no Revolut proprietary assets or banking/security claims reused.
+Phone stock: Jakub Żerdzicki, https://unsplash.com/photos/a-person-holding-a-cell-phone-in-their-hand-Xb1myRNASiM — https://images.unsplash.com/photo-1726033474257-690c0a29d0cf (2200px).
+Architecture stock: https://unsplash.com/photos/photography-of-man-climbing-a-spiral-stairs-qHgAlowWY_k — https://images.unsplash.com/photo-1508107749649-a371e8cece60 (2400px).
+Other stock/certificate: existing licensed planning photograph and official Mezon certificate, retained without raster editing. Hero layers and reserve coin are CSS/SVG illustrations, not photos or actual security hardware.
+Actual controls: company-confirmed diversification; public offer sections 3, 5.5–5.6, 6.1–6.6 and 7.1, https://asaxiyinvest.com/uz/public-policy; Mezon process https://asaxiyinvest.com/uz/blog/shartnomadan-tranzaksiyagacha-asaxiy-invest-dagi-islomiy-nazorat-tizimi-85f67b. Fund ceiling is not a claim about current balance. No guarantee, deposit insurance, AI monitoring, card freeze, 24/7 support or unsupported cyber-control claims made.
