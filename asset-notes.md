@@ -20,3 +20,11 @@ All photos used in the deployed website are existing stock photographs. No AI-ge
 
 Visual reference: https://www.revolut.com/
 No Revolut brand assets or photographs were reused. The interface, copy and SVG elements are created for the Asaxiy Invest concept.
+
+## Real Asaxiy photographs — About page (14 November 2026)
+
+Official source: https://t.me/asaxiybooks/7325, Xalqlar do‘stligi store opening photo report, July 2024. Downloaded the largest image exposed by the public official channel (800 × 800 JPEG); preserved original pixels and watermark, no generated imagery or artificial upscaling. Kept local files to avoid third-party loading delays. Historical location is identified in captions.
+
+- `about-store-front.jpg`: https://cdn4.telesco.pe/file/pWN-XfZawQ3Dlir6PpZ98uu_OY7gwIkq05WMU2DHBDEVVhkC4pKfyO3KIKpIPyzO_fB59rZPL-fmtXugv9A4KAd-BlXok7RzbCP1n0VNiTGyZDX6EtugVLRNMKjoFcr8UHhex2rv2MJfxLH3DifoPoRU9IAF1LVXmbOQFg9nkWsivwg1j9-F0g-g4FXybW00RcvmT6DjPzwjehPEjfjkO1AR7__n41HGtQttnjdYs6f6dbvaBaMjBKCbtCgHEVFnHuKx86pe6Pp0J8NlehqsuPWsy6bDsheAzs9iXMMsLvEQZ81Rh0Hm--xAyHfGm6-k85Ola8WxfMz49iRIjOyZWA.jpg
+- `about-books-store.jpg`: https://cdn4.telesco.pe/file/XKwJ_oot34kbm185QbMQI63J_W5wRVIoVWgd1iGgzKzzlnihfCgAUlZdw06vnlENz5oPQjpE5z6C-HXHQ930f5_JtdtvJJK_hdrl40_kNx777HeLNp9CeDt3xgCiFZJ24CoP1pFfsDbQm7vvdYdjIbHokf-WIBvfapP3yMiz9agTI7tvSDXQly8RQnll2DHoq9g2aunqdSSFsVjmlfGtSVrl_ASmI5ovLTVncC2E4Cwfx_34euNmVm6tzpZCh2PILlnDjJgyJmSJvG4jOdPSVdj-8oArllFi5IwUbs79pnISxgQGA5-dTH-K-ivKz8LF4y2ZVxy9G1OGq7BsG6pNig.jpg
+- `about-books-detail.jpg`: https://cdn4.telesco.pe/file/UiO9x6dnhrGYSQBM0lb4pNfq7cXjVmvTx2-rKpBo3cLba8Rg2P4EpnjJkGhG55Zpvnu5WvXZ2dbvlyFmMt7uSCJ-znpM-POCQ9si9KvM_L9XowR_AfJ8uMJe4a3IKSkyXFpKhkiAvq8v4wLD8rxqjnnAuz7YX9_xX6MbPktg-7Dmuk3MQOnuNn5qfyQyvhp7UpFvZFcFeDFJHFXMFVLWuhuUyUEOkf63jj-R_THQaTFofo946u4qUwjfhm8l1E_d5P0hkiWeJC89DqtxEHa2jlk3UzgsHJs3zlbbyJyAJTGKgKdd_uEeR4_IODKXMhnMThilvfH8nTqBKQKBt9fzsQ.jpg

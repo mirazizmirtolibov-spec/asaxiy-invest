@@ -17,7 +17,7 @@ Run `python build.py` after changing content. The CSS and JS are edited directly
 ## Current boundaries
 
 - Stories about a workshop, bakery and commerce are illustrative scenarios, explicitly labelled as examples.
-- Every displayed photograph is downloaded stock photography from Unsplash. The previous AI-generated hero was removed. Exact stock sources are in `asset-notes.md`; all image files are bundled locally.
+- Homepage and illustrative story photographs are downloaded stock photography from Unsplash. The About page uses real Asaxiy store photos from the official Asaxiy Books Telegram channel. The previous AI-generated hero was removed. Exact stock sources are in `asset-notes.md`; all image files are bundled locally.
 - The logo uses the supplied `Asaxiy Invest logo White.svg` vector paths. A dark treatment and matching icon are derived from that file. The application UI remains a concept.
 - The contact form validates name, Uzbek phone number and consent, then stores a draft only in browser localStorage. It does not submit to the company's team or CRM. The page says this before and after submission. Local drafts can be removed on `/maxfiylik/`.
 - App Store and Google Play buttons link to verified official app listings.
@@ -37,3 +37,7 @@ Replace temporary brand and story assets, supply approved partner stories and im
 ## Opening scroll sequence
 
 The opening now follows the supplied 16.69-second recording. The hero photograph remains fixed. Its phone aperture becomes the central portrait card, preserving the exact underlying crop; a white panel expands outward from the aperture, revealing two side cards. The trio scales down to a centre width of 15.66% of the desktop viewport and measured 451:643 proportions. At the source’s 1440×810 CSS viewport the centre is 225.5×321.5px; side cards are 206.5×291.5px, with centres spaced by 233px. The existing directional goal selection and reduced-motion fallback remain. Mobile uses the same aperture reveal with responsive portrait sizing.
+
+## About story
+
+`about_story.py` contains the scoped editorial About page. `dist/assets/about.css` styles only `.about-story`. Primary history and figures: https://asaxiy.uz/page/about; Invest founding and business model: https://asaxiyinvest.com/uz/about-us. Book sales are explicitly historical (2024); undated official totals are not live counters. The development curve is explicitly symbolic, not a financial data chart.
