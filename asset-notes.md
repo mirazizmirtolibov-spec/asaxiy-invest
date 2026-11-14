@@ -35,3 +35,7 @@ Source: https://yandex.uz/maps/-/CXGo4Anr (Asaxiy Forum, Sharaf Rashidov 16). Re
 - `about-forum-interior.jpg`: https://avatars.mds.yandex.net/get-altay/16138055/2a0000019d4e33f893b5900564294d8e748a/orig
 - `about-forum-books.jpg`: https://avatars.mds.yandex.net/get-altay/19681410/2a0000019d4e33fb538c7814f04a3048dee0/orig
 - `about-forum-lounge.jpg`: https://avatars.mds.yandex.net/get-altay/17692458/2a0000019d4e33b3ef4ae721ce80bcb66b95/orig
+
+## User-selected About hero
+
+`about-forum-hero.webp`: exact uploaded `XXXL.webp` (Library libfile_c46e59d675a881918665e180ed470c04), original file copied without resizing or recompression. Replaces only the first About image.
