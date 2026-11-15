@@ -632,3 +632,11 @@
 @media(max-width:900px){.rv-money-steps button{padding:22px 12px;gap:9px}.rv-money-steps button>strong{font-size:15px}.rv-money-detail>[role=tabpanel]{gap:35px}.rv-money-intro{gap:30px}}
 @media(max-width:640px){.rv-money-path{padding:55px 0}.rv-money-intro{display:block;margin-bottom:27px}.rv-money-intro h2{font-size:39px}.rv-money-intro>p{font-size:15px;margin-top:22px;max-width:330px}.rv-money-steps{grid-template-columns:1fr 1fr}.rv-money-steps button{min-height:76px;padding:17px 13px;gap:10px}.rv-money-steps button>strong{font-size:15px}.rv-money-steps button>span{font-size:11px}.rv-money-steps button>i{font-size:18px}.rv-money-steps button:nth-child(3){border-left:0}.rv-money-steps button:nth-child(n+3){border-top:1px solid #d9e8e1}.rv-money-detail{padding:25px 0 20px;min-height:225px}.rv-money-detail>[role=tabpanel]{grid-template-columns:1fr;gap:15px}.rv-money-detail h3{font-size:25px;max-width:none}.rv-money-detail p{font-size:15px;line-height:1.75}.rv-money-more{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.rv-money-steps button,.rv-money-steps button>i{transition:none}}
+
+/* Blur the background image itself, never the live foreground card layers.
+   A full-screen animated backdrop-filter can lose sibling layers in WebKit. */
+.rv-opening.is-motion .rv-scene-background{filter:blur(24px) saturate(.95);transform:scale(1.08);opacity:var(--paper-opacity,0);overflow:hidden}
+.rv-opening.is-motion .rv-scene-bg-photo.active{opacity:1}
+.rv-opening.is-motion .rv-expanding-paper{-webkit-backdrop-filter:none;backdrop-filter:none}
+.rv-opening.is-motion .rv-goals{isolation:isolate;transform:translateZ(0)}
+.rv-opening.is-motion .rv-story-slide{-webkit-backface-visibility:hidden;backface-visibility:hidden}
