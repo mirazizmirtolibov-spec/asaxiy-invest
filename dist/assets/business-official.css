@@ -57,3 +57,10 @@
 .for-business-page .mur-input-line,.for-business-page .mur-total-row,.for-business-page .mur-assumption{border-color:#d9dadd}
 .for-business-page .mur-presets button:not([aria-pressed=true]){border-color:#d9dadd;color:#62676b}
 .for-business-page .mur-duration>input{border-color:#d9dadd}
+
+/* Final editorial link to the business stories. */
+.for-business-page .biz-stories-next{padding:72px 0;background:#fff}
+.for-business-page .biz-stories-next h2{color:#191c1d}
+.for-business-page .biz-stories-next .btn.outline{background:transparent;color:#191c1d;border:1px solid #d6dedd;flex-shrink:0}
+.for-business-page .biz-stories-next .btn.outline:hover{background:#f6f6f6;border-color:#191c1d}
+@media(max-width:800px){.for-business-page .biz-stories-next{padding:48px 0}}

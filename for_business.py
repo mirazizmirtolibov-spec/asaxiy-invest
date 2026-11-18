@@ -35,4 +35,5 @@ def make_business(AR,ICONS):
 <fieldset><legend>{e(f['groups']['need'])}</legend>{select('purchase_type','purchase_type','biz-purpose')}{number('amount','biz-amount')}{select('term','term','biz-term')}<label class="consent"><input name="consent" type="checkbox" required><span>Murojaatimni ko‘rib chiqish uchun ma’lumotlarimni qayta ishlashga roziman.</span></label></fieldset>
 <div class="biz-form-actions"><button type="button" class="biz-back" hidden>{e(f['back'])}</button><button type="button" class="btn biz-next" hidden>{e(f['next'])} {AR}</button><button type="submit" class="btn biz-submit">{e(f['button'])} {AR}</button></div><p class="form-result" role="status" hidden></p></form></div></section>
 <section class="faq official-faq"><div class="wrap official-faq-grid"><div><h2>{e(d['faq']['title'])}</h2><p>{e(d['faq']['description'])}</p></div><div class="faq-list">{faq}</div></div></section>
+<div class="wrap"><section class="next-section biz-stories-next"><h2>Biznes ortidagi<br>hikoyalar bilan tanishing.</h2><a class="btn outline" href="/bizneslar/">Biznes hikoyalari {AR}</a></section></div>
 </main>'''
