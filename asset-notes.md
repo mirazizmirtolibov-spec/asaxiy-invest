@@ -87,3 +87,8 @@ Photo 1 now shows a concrete personal goal (home keys) alongside introductory sa
 - business-textile-premium.jpg — Declan Sun, Unsplash (free Unsplash License), https://unsplash.com/photos/a-close-up-of-a-machine-with-some-thread-on-it-cQr2x2ALizA ; source https://images.unsplash.com/photo-1727870752396-6dd99c347164 ; delivered at 2560px width.
 - business-craft-premium.jpg — Yasin Onus, Unsplash (free Unsplash License), https://unsplash.com/photos/hands-shaping-clay-on-a-pottery-wheel-6XQqWYpD7tg ; source https://images.unsplash.com/photo-1767032485319-07e2dae76bb6 ; delivered at 2560px width.
 Stock scenes illustrate business activity; they do not identify financed businesses.
+
+## Full-screen business scenes (2026-11-18)
+- business-studio-wide.jpg — Declan Sun, free Unsplash License; https://unsplash.com/photos/a-large-bright-workshop-space-with-a-wooden-table-Z0b7odUgS6I ; image https://images.unsplash.com/photo-1781156216069-f51d03f20e4f ; 3200 × 2885. Used as a generic commercial interior, not an Asaxiy Invest partner.
+- business-textile-premium.jpg retained from previous source selection for the second full-viewport scene.
+- Revolut Lounges page used only as a depth/motion reference; no Revolut imagery is published.
