@@ -64,3 +64,7 @@
 .for-business-page .biz-stories-next .btn.outline{background:transparent;color:#191c1d;border:1px solid #d6dedd;flex-shrink:0}
 .for-business-page .biz-stories-next .btn.outline:hover{background:#f6f6f6;border-color:#191c1d}
 @media(max-width:800px){.for-business-page .biz-stories-next{padding:48px 0}}
+
+.biz-video{padding-bottom:clamp(42px,6vw,92px)}
+.biz-video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:clamp(12px,2vw,24px);background:#191c1d}
+.biz-video .text-link{display:inline-flex;margin-top:16px;color:#007c7c}
