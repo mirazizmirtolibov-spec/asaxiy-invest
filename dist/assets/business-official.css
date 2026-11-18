@@ -16,7 +16,7 @@
 .for-business-page .official-step{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#191c1d;color:#fff;font-size:18px;margin-bottom:23px}
 .for-business-page .official-note{font-size:13px;line-height:1.8;color:#707579;text-align:center;margin:24px auto 0;max-width:850px}
 .for-business-page .official-application .biz-application-grid{max-width:1120px;grid-template-columns:340px minmax(0,1fr);gap:32px}
-.for-business-page .official-sidebar{background:#191c1d;color:#fff;border-radius:24px;padding:30px 28px}
+.for-business-page .official-sidebar{background:#007c7c;color:#fff;border-radius:24px;padding:30px 28px}
 .for-business-page .official-sidebar h2{font-size:32px;line-height:1.25;letter-spacing:-.03em;margin:0 0 15px;color:#fff}
 .for-business-page .official-sidebar>p{color:#ffffffdc;font-size:15px;line-height:1.75;margin:0}
 .for-business-page .official-sidebar .biz-form-progress{display:grid;gap:12px;margin:28px 0}
@@ -68,3 +68,6 @@
 .biz-video{padding-bottom:clamp(42px,6vw,92px)}
 .biz-video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:clamp(12px,2vw,24px);background:#191c1d}
 .biz-video .text-link{display:inline-flex;margin-top:16px;color:#007c7c}
+
+.mur-controls .mur-note{font-size:13px;line-height:1.6;color:#62676b}
+.official-sidebar .biz-form-progress li,.official-sidebar .official-contact-hint{color:#fff}
