@@ -1,0 +1,200 @@
+{
+  "metadata": {
+    "title": "Bizneslar uchun",
+    "description": "Asaxiy Invest biznesingiz uchun zarur bo‘lgan tovar, xomashyo yoki uskunani moliyalashtiradi."
+  },
+  "hero": {
+    "title": "Biznesingizni rivojlantirish uchun sarmoya jalb qiling",
+    "subtitle": "Asaxiy Invest biznesingiz uchun zarur bo‘lgan tovar, xomashyo yoki uskunani moliyalashtiradi. Jamoamiz biznesingizni baholay olishi uchun ariza qoldiring.",
+    "cta_model": "Model qanday ishlaydi?",
+    "image_alt": "Biznes o‘sishi grafigi, moliyalashtirilgan tovar qutisi va kapitalni ifodalovchi illyustratsiya"
+  },
+  "value": {
+    "title": "Kapital — biznes o‘sishining muhim omillaridan biri",
+    "subtitle": "Biznesni kengaytirish, yangi imkoniyatlardan foydalanish yoki operatsion salohiyatni oshirish uchun qo‘shimcha kapital zarur bo‘lishi mumkin. Asaxiy Invest biznesning faoliyati, moliyaviy holati va rivojlanish rejasini o‘rganib, sarmoyaviy hamkorlik imkoniyatini taqdim etadi.",
+    "items": [
+      {
+        "title": "Individual tahlil",
+        "description": "Har bir biznes alohida mezonlar asosida baholanadi."
+      },
+      {
+        "title": "Shaffof shartlar",
+        "description": "Hamkorlik tartibi va majburiyatlar shartnomada belgilanadi."
+      },
+      {
+        "title": "Qadriyatlarga mos yondashuv",
+        "description": "Faoliyat va hamkorlik modeli Islom moliyasi tamoyillari asosida ko‘rib chiqiladi."
+      }
+    ]
+  },
+  "model": {
+    "title": "Sarmoyaviy hamkorlik modeli qanday ishlaydi?",
+    "subtitle": "Investorlar kapitali Asaxiy Invest orqali real savdo va biznes yo‘nalishlariga yo‘naltiriladi. Har bir loyiha bo‘yicha hamkorlik shakli, mablag‘dan foydalanish tartibi, muddat va moliyaviy natijalarni taqsimlash shartlari alohida kelishiladi.",
+    "steps": [
+      {
+        "title": "Ariza qoldirasiz",
+        "description": "Biznesingiz va sarmoyaga bo‘lgan ehtiyojingiz haqida dastlabki ma’lumotlarni yuborasiz."
+      },
+      {
+        "title": "Loyiha tahlil qilinadi",
+        "description": "Jamoamiz biznesingiz modeli, moliyaviy ko‘rsatkichlari, bozor salohiyati va mavjud risklarni o‘rganib chiqadi."
+      },
+      {
+        "title": "Shartlar kelishiladi",
+        "description": "Hamkorlik shakli, sarmoya miqdori, muddat, majburiyatlar va natijalarni taqsimlash tartibi belgilanadi."
+      },
+      {
+        "title": "Hamkorlik boshlanadi",
+        "description": "Shartnoma imzolangandan so‘ng loyiha bo‘yicha sarmoyaviy hamkorlik boshlanadi."
+      }
+    ]
+  },
+  "video": {
+    "title": "Murobaha qanday ishlaydi?",
+    "subtitle": "Qisqa videoda biznes uchun muddatli to‘lov modelini bosqichma-bosqich tushuntirdik.",
+    "play": "Videoni ishga tushirish",
+    "poster_alt": "Bizneslar uchun Murobaha qanday ishlaydi — video muqovasi",
+    "iframe_title": "Bizneslar uchun Murobaha qanday ishlaydi — Asaxiy Invest"
+  },
+  "criteria": {
+    "title": "Arizani ko‘rib chiqishda nimalarga e’tibor beriladi?",
+    "subtitle": "Har bir biznes individual tartibda baholanadi. Qaror faqat bitta ko‘rsatkichga emas, biznesning moliyaviy holati, pul oqimi va majburiyatlarining umumiy barqarorligiga asoslanadi.",
+    "items": [
+      {
+        "title": "Biznes ko‘rsatkichlari",
+        "description": "Mahsulot yoki xizmatdan olinadigan marja biznesning xarajatlarini qoplash va barqaror faoliyat yuritish imkonini berishi kerak."
+      },
+      {
+        "title": "To‘lov qobiliyati",
+        "description": "Biznesning oylik sof foydasi, mavjud kredit to‘lovlari va yangi majburiyatlarni o‘z vaqtida bajarish imkoniyati baholanadi."
+      },
+      {
+        "title": "Shaffoflik",
+        "description": "Bank hisob-raqami, karta va boshqa rasmiy savdo kanallari orqali tasdiqlanadigan tushum biznesning real aylanmasini tushunishga yordam beradi."
+      },
+      {
+        "title": "Moliyaviy yuklama",
+        "description": "So‘ralayotgan moliyalashtirish miqdori biznesning oylik savdo hajmi, pul oqimi va mavjud qarzdorligiga mutanosib bo‘lishi kerak."
+      }
+    ],
+    "note": "Ko‘rsatilgan mezonlar umumiy hisoblanadi. Har bir biznes individual tartibda baholanadi."
+  },
+  "form": {
+    "title": "Ariza qoldiring",
+    "subtitle": "Kerakli ma’lumotlarni yuboring. Jamoamiz arizani ko‘rib chiqib, siz bilan bog‘lanadi.",
+    "groups": {
+      "contact": "Kontakt ma’lumotlari",
+      "business": "Biznes haqida",
+      "need": "Sarmoya ehtiyoji"
+    },
+    "labels": {
+      "founder": "Muassis / Rahbar FISH",
+      "phone": "Telefon raqam",
+      "company": "Kompaniya nomi",
+      "tin": "STIR (INN)",
+      "business_age": "Biznesingiz qancha vaqtdan beri faoliyat yuritmoqda?",
+      "monthly_revenue": "O‘rtacha oylik umumiy tushum (savdo hajmi)",
+      "bank_turnover": "Rasmiy bank va karta oboroti (Click, Payme, Uzcard, Humo)",
+      "gross_margin": "Mahsulotning o‘rtacha yalpi marjasi (sotish narxi va tan narx o‘rtasidagi farq)",
+      "net_profit": "O‘rtacha oylik sof foyda (barcha xarajatlar chegirilgandan so‘ng)",
+      "total_debt": "Biznesning amaldagi jami qarzdorligi / kreditlari",
+      "credit_payment": "Joriy oylik kredit to‘lovlari summasi",
+      "sales_channels": "Mahsulotlaringizni qayerda sotasiz?",
+      "purchase_type": "Sizga nima sotib olishimiz kerak?",
+      "amount": "Zarur summa",
+      "term": "Afzal qilingan muddat"
+    },
+    "hints": {
+      "phone": "Telegram ulangan raqamni kiriting",
+      "tin": "9 xonali STIR yoki 14 xonali JSHSHIR",
+      "sales_channels": "Bir nechtasini tanlash mumkin"
+    },
+    "placeholders": {
+      "founder": "Ism, familiya va otangizning ismi",
+      "phone": "+998",
+      "company": "Kompaniyangiz nomi",
+      "tin": "123456789",
+      "amount": "0",
+      "select": "Tanlang"
+    },
+    "currency": "so‘m",
+    "options": {
+      "business_age": {
+        "lt_6m": "6 oydan kam",
+        "6_12m": "6-12 oy",
+        "1_3y": "1-3 yil",
+        "gt_3y": "3 yildan ortiq"
+      },
+      "gross_margin": {
+        "lt_15": "15% dan kam",
+        "15_30": "15-30%",
+        "30_50": "30-50%",
+        "gt_50": "50% dan yuqori"
+      },
+      "sales_channels": {
+        "asaxiy": "Asaxiy platformasidagi faol sotuvchi",
+        "marketplace": "Uzum va boshqa marketpleyslardagi sotuvchi",
+        "retail": "Shaxsiy do‘konlar / Chakana savdo nuqtalari",
+        "b2b": "B2B ulgurji savdo"
+      },
+      "purchase_type": {
+        "goods": "Qayta sotish uchun tayyor tovarlar/inventar",
+        "raw": "Ishlab chiqarish uchun xomashyo va materiallar",
+        "equipment": "Tijorat uskunasi/mashinalar"
+      },
+      "term": {
+        "1m": "1 oy",
+        "3m": "3 oy",
+        "6m": "6 oy",
+        "12m": "12 oy"
+      }
+    },
+    "button": "Arizani yuborish",
+    "next": "Keyingisi",
+    "back": "Orqaga",
+    "success": {
+      "title": "Ariza yuborildi!",
+      "message": "Arizangiz qabul qilindi. Jamoamiz uni ko‘rib chiqib, siz bilan bog‘lanadi.",
+      "close": "Yopish"
+    },
+    "errors": {
+      "title": "Xatolik",
+      "invalid_name": "FISH kamida 2 ta belgidan iborat bo‘lishi kerak.",
+      "invalid_phone": "Telefon raqam +998XXXXXXXXX formatida bo‘lishi kerak.",
+      "invalid_company": "Kompaniya nomi kamida 2 ta belgidan iborat bo‘lishi kerak.",
+      "invalid_tin": "STIR 9 xonali yoki JSHSHIR 14 xonali raqamdan iborat bo‘lishi kerak.",
+      "invalid_form": "Barcha maydonlarni to‘g‘ri to‘ldiring.",
+      "rate_limit": "Juda ko‘p urinish. Iltimos, birozdan keyin qayta urinib ko‘ring.",
+      "server": "Internet bilan aloqa yo‘q yoki serverda xatolik.",
+      "required": "Iltimos, variantni tanlang"
+    },
+    "contact_hint": "Yoki bevosita bog‘laning",
+    "notice_title": "Diqqat"
+  },
+  "faq": {
+    "title": "Ko‘p so‘raladigan savollar",
+    "description": "Bizneslar uchun sarmoyaviy hamkorlik bo‘yicha eng ko‘p beriladigan savollar.",
+    "items": [
+      {
+        "question": "Asaxiy Invest bizneslarga qanday sarmoya kiritadi?",
+        "answer": "Har bir biznes alohida tahlil qilinadi. Hamkorlik modeli, sarmoya miqdori, muddati va moliyaviy shartlar biznesning faoliyati hamda ehtiyojidan kelib chiqib belgilanadi."
+      },
+      {
+        "question": "Qaysi yo‘nalishdagi bizneslar ariza qoldirishi mumkin?",
+        "answer": "Real mahsulot yoki xizmatga ega, qonunchilik va Asaxiy Invest tamoyillariga mos faoliyat yuritayotgan bizneslar ariza qoldirishi mumkin. Yakuniy qaror individual tahlil asosida qabul qilinadi."
+      },
+      {
+        "question": "Sarmoya miqdori qanday belgilanadi?",
+        "answer": "Sarmoya miqdori biznesning moliyaviy ko‘rsatkichlari, mablag‘dan foydalanish maqsadi, loyiha salohiyati va mavjud risklar asosida belgilanadi."
+      },
+      {
+        "question": "Ariza yuborish sarmoya ajratilishini kafolatlaydimi?",
+        "answer": "Yo‘q. Ariza yuborish loyihani ko‘rib chiqish jarayonini boshlaydi. Sarmoya ajratish bo‘yicha qaror tahlil yakunida qabul qilinadi."
+      },
+      {
+        "question": "Qanday hujjatlar talab qilinadi?",
+        "answer": "Dastlabki baholashdan so‘ng biznes turi va hamkorlik modelidan kelib chiqib zarur hujjatlar ro‘yxati taqdim etiladi."
+      }
+    ]
+  }
+}
