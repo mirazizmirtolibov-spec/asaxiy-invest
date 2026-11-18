@@ -20,7 +20,7 @@ def stores():
  return f'<div class="store-links"><a class="store-link" href="{APP}" target="_blank" rel="noopener">{ICONS["apple"]}<span><small>iPhone uchun</small>App Store</span>{AR}</a><a class="store-link" href="{PLAY}" target="_blank" rel="noopener">{ICONS["play"]}<span><small>Android uchun</small>Google Play</span>{AR}</a></div>'
 HEADER=f'''<a class="skip" href="#main">Asosiy mazmunga o‘tish</a><header class="site-header" id="header"><div class="nav-inner"><a href="/" aria-label="Asaxiy Invest — bosh sahifa">{BRAND}</a><nav class="nav-links" id="main-nav" aria-label="Asosiy menyu"><a href="/qanday-ishlaydi/">Qanday ishlaydi</a><a href="/bizneslar/">Mablag‘ yo‘nalishlari</a><a href="/shariy-kengash/">Shar’iy kengash</a></nav><div class="nav-actions"><span class="lang" lang="uz">UZ</span><a class="btn" href="/ilova/">Ilovani yuklash {AR}</a><button class="menu-toggle" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="main-nav"><span></span></button></div></div></header>'''
 HEADER=HEADER.replace('/assets/asaxiy-logo-dark.svg','/assets/asaxiy-logo-teal.svg')
-FOOTER=f'''<footer class="site-footer"><div class="wrap">{CALCULATOR}<div class="footer-top"><div class="footer-brand"><a href="/" aria-label="Bosh sahifa">{BRAND}</a></div><div class="footer-columns"><div class="footer-col"><h3>Kompaniya</h3><a href="/biz-haqimizda/">Bizning hikoyamiz</a><a href="/tasir/">Jamiyatga ta’sir</a><a href="/bizneslar/">Bizneslar hikoyalari</a><a href="/aloqa/">Biz bilan aloqa</a></div><div class="footer-col"><h3>Sarmoyador uchun</h3><a href="/qanday-ishlaydi/">Qanday ishlaydi</a><a href="/shariy-kengash/">Shar’iy kengash</a><a href="/xavflar/">Xavflarni tushunish</a><a href="/hisobotlar/">Natijalar va hisobotlar</a><a href="#kalkulyator">Sarmoya kalkulyatori</a><a href="/savollar/">Savol-javob</a></div><div class="footer-col"><h3>Hujjatlar va aloqa</h3><a href="/hujjatlar/">Ommaviy oferta</a><a href="tel:+998785550522">+998 78 555 05 22</a><a href="mailto:support@asaxiyinvest.com">support@asaxiyinvest.com</a></div></div></div><div class="footer-line"><span>© 2026 Asaxiy Invest</span><a href="#top">Yuqoriga ↑</a></div><p class="footer-risk">Investitsiya tavakkalchilik bilan bog‘liq. Daromad hamda kiritilgan mablag‘ning saqlanishi kafolatlanmaydi. Qaror qabul qilishdan avval amaldagi shartnoma va xavflar bilan tanishing.</p></div><div class="footer-wordmark-window" aria-hidden="true"><div class="footer-wordmark">asaxiy invest</div></div></footer><div class="page-progress" aria-hidden="true"></div>'''
+FOOTER=f'''<footer class="site-footer"><div class="wrap">{CALCULATOR}<div class="footer-top"><div class="footer-brand"><a href="/" aria-label="Bosh sahifa">{BRAND}</a></div><div class="footer-columns"><div class="footer-col"><h3>Kompaniya</h3><a href="/biz-haqimizda/">Bizning hikoyamiz</a><a href="/tasir/">Jamiyatga ta’sir</a><a href="/bizneslar/">Bizneslar hikoyalari</a><a href="/bizneslar-uchun/">Bizneslar uchun</a><a href="/aloqa/">Biz bilan aloqa</a></div><div class="footer-col"><h3>Sarmoyador uchun</h3><a href="/qanday-ishlaydi/">Qanday ishlaydi</a><a href="/shariy-kengash/">Shar’iy kengash</a><a href="/xavflar/">Xavflarni tushunish</a><a href="/hisobotlar/">Natijalar va hisobotlar</a><a href="#kalkulyator">Sarmoya kalkulyatori</a><a href="/savollar/">Savol-javob</a></div><div class="footer-col"><h3>Hujjatlar va aloqa</h3><a href="/hujjatlar/">Ommaviy oferta</a><a href="tel:+998785550522">+998 78 555 05 22</a><a href="mailto:support@asaxiyinvest.com">support@asaxiyinvest.com</a></div></div></div><div class="footer-line"><span>© 2026 Asaxiy Invest</span><a href="#top">Yuqoriga ↑</a></div><p class="footer-risk">Investitsiya tavakkalchilik bilan bog‘liq. Daromad hamda kiritilgan mablag‘ning saqlanishi kafolatlanmaydi. Qaror qabul qilishdan avval amaldagi shartnoma va xavflar bilan tanishing.</p></div><div class="footer-wordmark-window" aria-hidden="true"><div class="footer-wordmark">asaxiy invest</div></div></footer><div class="page-progress" aria-hidden="true"></div>'''
 from faq_content import FAQS, HOME_FAQ_NUMBERS
 def faq(all=False):
  items = FAQS if all else [FAQS[n-1] for n in HOME_FAQ_NUMBERS]
@@ -76,10 +76,14 @@ for i,o in enumerate(STORIES):
 from revolut_home import make_home
 HOME=make_home(MARK, BRAND, AR, ICONS, stores, faq, contact)
 
+from for_business import make_business
+PAGES['bizneslar-uchun']=('Bizneslar uchun',make_business(AR,ICONS))
+
 def save(route,title,body,home=False):
  path=D/route/'index.html' if route else D/'index.html'
  path.parent.mkdir(parents=True,exist_ok=True)
  desc='Asaxiy Invest: kompaniya hikoyasi, mablag‘ning ishlashi, real faoliyat va shar’iy nazorat bilan tanishing.'
+ if route=='bizneslar-uchun': desc='Biznesingiz uchun tovar, xomashyo yoki uskunani moliyalashtirish imkoniyatini Asaxiy Invest bilan ko‘rib chiqing. Hamkorlik jarayoni va biznes arizasi.'
  if route=='tasir': desc='Asaxiy Investning jamiyatga ta’siri: moliyaviy odatlar, Islom moliyasi, aqlli sarmoyadorlar hamjamiyati va katta maqsadlar.'
  import hashlib
  motion_css=hashlib.sha256((D/'assets/revolut.css').read_bytes()).hexdigest()[:12]
@@ -89,6 +93,8 @@ def save(route,title,body,home=False):
   import re
   html=re.sub(r'<section class="next-section">.*?</section>', '', html, count=1, flags=re.S)
   html=html.replace('class="inner-page"','class="inner-page how-page"').replace('</head>','<link rel="stylesheet" href="/assets/how-story.css?v=58"></head>')
+ if route=='bizneslar-uchun':
+  html=html.replace('class="inner-page"','class="inner-page for-business-page"').replace('</head>','<link rel="stylesheet" href="/assets/for-business.css?v=63"><script src="/assets/for-business.js?v=63" defer></script></head>')
  if route=='bizneslar':
   html=html.replace('class="inner-page"','class="inner-page business-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=60"></head>')
  if route=='shariy-kengash':
@@ -105,7 +111,7 @@ def save(route,title,body,home=False):
   html=html.replace('/assets/city-life.jpg"', '/assets/impact-stock-family.jpg"')
   html=html.replace('</head>', '<link rel="stylesheet" href="/assets/impact.css?v=40"><script src="/assets/impact.js?v=40" defer></script></head>')
   html=html.replace('Biznes hikoyalari va stock tasvirlar tushuntirish uchun tanlangan; ular haqiqiy hamkorlik yoki natijani tasdiqlamaydi.', 'Sarmoyadorlar fikri va stock suratlar manbalari sahifada keltirilgan. Biznes hikoyalari namuna ssenariylar sifatida belgilangan.')
- if route in ('biz-haqimizda','tasir'):
+ if route in ('biz-haqimizda','tasir','bizneslar-uchun'):
   html=html.replace(CALCULATOR, '').replace('href="#kalkulyator"', 'href="/#kalkulyator"')
  if route=='biz-haqimizda':
   html=html.replace('/assets/city-life.jpg"', '/assets/about-forum-hero.webp"')
@@ -113,7 +119,7 @@ def save(route,title,body,home=False):
   html=html.replace('Biznes hikoyalari va stock tasvirlar tushuntirish uchun tanlangan; ular haqiqiy hamkorlik yoki natijani tasdiqlamaydi.', 'Ushbu sahifadagi Asaxiy do‘konlari suratlari va tarixiy raqamlar manbalari yuqorida keltirilgan. Boshqa sahifalardagi namuna biznes hikoyalari haqiqiy hamkorlikni tasdiqlamaydi.')
  html=html.replace('href="/ilova/"', 'href="/#ilovani-yuklash"')
  if home: html=html.replace('href="/#ilovani-yuklash"','href="#ilovani-yuklash"').replace('/assets/city-life.jpg"','/assets/city-life-fast.jpg"')
- if route not in ('biz-haqimizda','tasir'): html=html.replace('</head>','<script src="/assets/calculator.js?v=49" defer></script></head>')
+ if route not in ('biz-haqimizda','tasir','bizneslar-uchun'): html=html.replace('</head>','<script src="/assets/calculator.js?v=49" defer></script></head>')
  if home: html=html.replace('</head>', ''.join('<link rel="preload" as="image" href="/assets/'+n+'-fast.jpg">' for n in ['city-life','goal-home','goal-family'])+'</head>')
  html=html.replace('↗','<svg class="arrow-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
  path.write_text(html)
