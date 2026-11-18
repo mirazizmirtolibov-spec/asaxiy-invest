@@ -1,0 +1,15 @@
+.site-header .nav-links {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.site-header.menu-open .nav-links {
+  font-size: 18px;
+}
+
+:is(.home-page, .impact-page, .for-business-page) .site-header:is(
+  .over-frosted-scene, .over-photo-section, .over-impact-hero, .over-business-hero
+):not(.menu-open),
+.home-page .site-header:not(.scrolled):not(.menu-open) {
+  background: linear-gradient(180deg, rgb(5 17 19 / 78%), rgb(5 17 19 / 57%) 65%, rgb(5 17 19 / 27%));
+}

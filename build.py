@@ -122,6 +122,7 @@ def save(route,title,body,home=False):
  if route not in ('biz-haqimizda','tasir','bizneslar-uchun'): html=html.replace('</head>','<script src="/assets/calculator.js?v=49" defer></script></head>')
  if home: html=html.replace('</head>', ''.join('<link rel="preload" as="image" href="/assets/'+n+'-fast.jpg">' for n in ['city-life','goal-home','goal-family'])+'</head>')
  html=html.replace('↗','<svg class="arrow-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+ html=html.replace('</head>', '<link rel="stylesheet" href="/assets/site-navigation.css?v=1"></head>')
  path.write_text(html)
 save('', 'Birga o‘sadigan kelajak',HOME,True)
 for route,(title,body) in PAGES.items():save(route,title,body)
