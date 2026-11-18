@@ -82,3 +82,8 @@ Three non-fullscreen figures inside the existing article column, all lazy-loaded
 
 ## Qanday ishlaydi photo replacements (v58)
 Photo 1 now shows a concrete personal goal (home keys) alongside introductory saving/planning copy: Maria Ziegler, https://unsplash.com/photos/keys-on-hand-jJnZg7vBfMs, free Unsplash license, 2400×1802. Photo 3 now shows financial planning with a calculator and notebook, no identifiable model or foreign currency: Jakub Żerdzicki, https://unsplash.com/photos/a-person-sitting-at-a-desk-with-a-calculator-and-a-notebook-LNnmSumlwO4, free Unsplash license, 2400×1601. The warehouse photo and all prose remain unchanged. City image excluded following user feedback.
+
+## Business page editorial photographs (2026-11-18)
+- business-textile-premium.jpg — Declan Sun, Unsplash (free Unsplash License), https://unsplash.com/photos/a-close-up-of-a-machine-with-some-thread-on-it-cQr2x2ALizA ; source https://images.unsplash.com/photo-1727870752396-6dd99c347164 ; delivered at 2560px width.
+- business-craft-premium.jpg — Yasin Onus, Unsplash (free Unsplash License), https://unsplash.com/photos/hands-shaping-clay-on-a-pottery-wheel-6XQqWYpD7tg ; source https://images.unsplash.com/photo-1767032485319-07e2dae76bb6 ; delivered at 2560px width.
+Stock scenes illustrate business activity; they do not identify financed businesses.
