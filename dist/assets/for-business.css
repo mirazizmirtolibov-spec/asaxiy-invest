@@ -30,3 +30,5 @@
 .for-business-page .site-header.over-business-hero:not(.menu-open) .menu-toggle{color:white}
 @media(max-width:700px){.biz-hero{padding:110px 0 55px}.biz-hero .breadcrumbs{margin-bottom:35px}.biz-hero h1{font-size:clamp(40px,11.8vw,56px);line-height:1.09}.biz-hero h1 br{display:none}.biz-hero p{font-size:16px;line-height:1.7}.biz-hero .biz-actions{gap:22px;align-items:flex-start;flex-direction:column}.biz-hero .biz-scene-media img{object-position:57% center}.biz-needs{padding-top:55px}.biz-scene-caption{padding-bottom:58px;padding-top:70px}.biz-scene-caption h2{font-size:42px}.biz-editorial-photo .biz-scene-media img{object-position:60% 50%}}
 @media(prefers-reduced-motion:reduce){.biz-scene-media,.biz-hero-content,.biz-scene-caption{transform:none!important}}
+/* This photo begins at the very top, underneath the fixed navigation. */
+.inner-page.for-business-page .inner-main{padding-top:0}
