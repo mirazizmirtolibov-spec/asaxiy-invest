@@ -71,3 +71,17 @@
 
 .mur-controls .mur-note{font-size:13px;line-height:1.6;color:#62676b}
 .official-sidebar .biz-form-progress li,.official-sidebar .official-contact-hint{color:#fff}
+
+/* Keep navigation anchored while the page scrolls. */
+.for-business-page.inner-page .site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  margin-top: 0;
+  animation: none;
+}
+.for-business-page.inner-page .site-header.scrolled:not(.over-business-hero),
+.for-business-page.inner-page .site-header.menu-open {
+  background: #fff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
