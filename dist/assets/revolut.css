@@ -640,3 +640,48 @@
 .rv-opening.is-motion .rv-expanding-paper{-webkit-backdrop-filter:none;backdrop-filter:none}
 .rv-opening.is-motion .rv-goals{isolation:isolate;transform:translateZ(0)}
 .rv-opening.is-motion .rv-story-slide{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+
+/* Outline phone in the opening hero. */
+.rv-glass-frame.rv-phone-outline,
+.rv-opening.is-motion .rv-glass-frame.rv-phone-outline {
+  width: clamp(230px, 18vw, 320px);
+  border-radius: 36px;
+  border: 3.5px solid rgb(255 255 255 / 80%);
+  background: transparent;
+}
+.rv-phone-speaker {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: 54px;
+  height: 13px;
+  border: 2px solid rgb(255 255 255 / 80%);
+  border-radius: 10px;
+  transform: translateX(-50%);
+}
+.rv-phone-controls { position: absolute; inset: 0; pointer-events: none; }
+.rv-phone-controls i {
+  position: absolute;
+  width: 3px;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 2px;
+}
+.rv-phone-controls i:nth-child(1) { left: -5px; top: 76px; height: 20px; }
+.rv-phone-controls i:nth-child(2) { left: -5px; top: 108px; height: 36px; }
+.rv-phone-controls i:nth-child(3) { right: -5px; top: 94px; height: 44px; }
+.rv-phone-outline .rv-frame-top { padding: 44px 18px 18px; }
+.rv-phone-outline .rv-frame-foot {
+  padding: 18px 15px 26px;
+  border-radius: 0 0 34px 34px;
+  background: transparent;
+  backdrop-filter: none;
+}
+@media (max-width: 700px) {
+  .rv-glass-frame.rv-phone-outline,
+  .rv-opening.is-motion .rv-glass-frame.rv-phone-outline {
+    width: clamp(170px, 40vw, 220px);
+    height: clamp(310px, 77vw, 420px);
+    border-radius: 28px;
+  }
+    .rv-phone-outline .rv-frame-foot { border-radius: 0 0 26px 26px; }
+}
