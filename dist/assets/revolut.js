@@ -20,7 +20,7 @@ function geometry(p){
  if(!metrics){const photo=hero.querySelector('.rv-hero-photo');metrics={w:stage.clientWidth,h:stage.clientHeight,mobile:innerWidth<=560,rect:stage.getBoundingClientRect(),start:hero.querySelector('.rv-glass-frame').getBoundingClientRect(),pr:photo.getBoundingClientRect(),objectPosition:getComputedStyle(photo).objectPosition};if(selected===0)document.querySelector('.rv-aperture-photo img').style.objectPosition=metrics.objectPosition;}
  const {w,h,mobile,rect,start,pr}=metrics;
  const sx=start.left-rect.left,sy=start.top-rect.top,sw=start.width,sh=start.height;
- const fw=w*(mobile?.56:(451/2880)),fh=fw*(643/451),fy=h*(mobile?.43:(709/1620)),q=smooth(p/.9),reveal=out(p/.82);
+ const fw=mobile?Math.min(w*.56,h*.29):w*(451/2880),fh=fw*(643/451),fy=mobile?Math.max(h*.43,Math.min(310,h*.46)):h*(709/1620),q=smooth(p/.9),reveal=out(p/.82);
  const cw=sw+(fw-sw)*q,ch=sh+(fh-sh)*q,cy=sy+(fy-sy)*q,k=cw/sw;
  const css=(key,value)=>stage.style.setProperty(key,typeof value==='number'?value.toFixed(4)+'px':value);
  css('--card-w',cw);css('--card-h',ch);css('--card-y',cy);css('--side-offset',cw*(466/451));
