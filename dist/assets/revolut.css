@@ -737,3 +737,51 @@
   .rv-opening.is-motion .rv-goal-content h2 { font-size: 26px; }
   .rv-opening.is-motion .rv-goal-content p { max-width: 310px; font-size: 12px; margin: 10px auto; }
 }
+
+/* Asaxiy Invest's triangular pattern and pointer-following light. */
+.rv-hero > .rv-hero-photo,
+.rv-hero > .rv-hero-shade,
+.rv-hero > .rv-glass-frame {
+  visibility: hidden;
+}
+.rv-triangle-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--hero-opacity, 1);
+  background: radial-gradient(ellipse at var(--light-x, 73%) var(--light-y, 27%), #08706b 0%, #004c49 38%, #002928 78%);
+  --triangle-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='36' viewBox='0 0 40 36'%3E%3Cpath fill='white' d='M10 2 19 16H1ZM30 34 21 20h18ZM30 16 21 2h18ZM10 20l9 14H1Z'/%3E%3C/svg%3E");
+}
+.rv-triangle-light::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at var(--light-x, 73%) var(--light-y, 27%), #66e0ca99, #21a99b40 33%, #067a7120 65%);
+  -webkit-mask-image: var(--triangle-tile);
+  mask-image: var(--triangle-tile);
+}
+.rv-hero .rv-hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding-block: 110px 100px;
+  text-align: center;
+}
+.rv-hero .rv-hero-content h1 {
+  max-width: 1000px;
+  white-space: normal;
+  text-wrap: balance;
+  font-size: clamp(42px, 7.4vw, 105px);
+}
+.rv-hero .rv-hero-copy {
+  max-width: 570px;
+  margin: 26px auto 0;
+}
+.rv-hero .rv-hero-copy p { max-width: none; }
+.rv-hero .rv-hero-copy .btn { background: #fff; color: #003e3d; }
+@media (max-width: 560px) {
+  .rv-hero .rv-hero-content { padding-block: 80px 78px; }
+  .rv-hero .rv-hero-copy { max-width: 340px; }
+}
