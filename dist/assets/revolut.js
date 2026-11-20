@@ -73,7 +73,7 @@ addEventListener('touchstart',e=>{touchY=e.touches.length===1?e.touches[0].clien
 addEventListener('touchmove',e=>{if(e.touches.length!==1||touchY===null)return;const dy=touchY-e.touches[0].clientY;if(sceneAnimation||(Math.abs(dy)>8&&triggerDirection(dy)))e.preventDefault();},{passive:false});
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,[contenteditable]')||e.metaKey||e.ctrlKey||e.altKey)return;const d=['ArrowDown','PageDown',' '].includes(e.key)?(e.shiftKey?-1:1):['ArrowUp','PageUp'].includes(e.key)?-1:0;if(d&&(sceneAnimation||triggerDirection(d)))e.preventDefault();});
 function schedule(){if(!ticking){ticking=true;requestAnimationFrame(update)}}
-function configure(){metrics=null;opening.classList.toggle('is-motion',!motion.matches);update();}
+function configure(){metrics=null;opening.classList.toggle('is-motion',!motion.matches && !hero.querySelector('.rv-triangle-light'));update();}
 addEventListener('scroll',schedule,{passive:true});addEventListener('resize',()=>{metrics=null;schedule()});addEventListener('pageshow',schedule);motion.addEventListener('change',configure);configure();
 function endScene(){transitionScene(1)}
 hero.querySelector('a[href="#maqsadlar"]')?.addEventListener('click',e=>{if(!opening.classList.contains('is-motion'))return;e.preventDefault();endScene()});
@@ -91,7 +91,7 @@ function anchor(){if(location.hash==='#maqsadlar'&&opening.classList.contains('i
       !matchMedia('(hover: hover) and (pointer: fine)').matches ||
       matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let frame = 0;
-  let x = 73, y = 27, targetX = x, targetY = y;
+  let x = 50, y = 0, targetX = x, targetY = y;
   function paint() {
     x += (targetX - x) * .18;
     y += (targetY - y) * .18;
@@ -103,16 +103,21 @@ function anchor(){if(location.hash==='#maqsadlar'&&opening.classList.contains('i
   function follow() {
     if (!frame) frame = requestAnimationFrame(paint);
   }
-  hero.addEventListener('pointermove', event => {
+  window.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse') return;
     const rect = hero.getBoundingClientRect();
-    targetX = (event.clientX - rect.left) / rect.width * 100;
-    targetY = (event.clientY - rect.top) / rect.height * 100;
+    const inside = event.clientX >= rect.left && event.clientX <= rect.right &&
+      event.clientY >= rect.top && event.clientY <= rect.bottom;
+    const nextX = inside ? (event.clientX - rect.left) / rect.width * 100 : 50;
+    const nextY = inside ? (event.clientY - rect.top) / rect.height * 100 : 0;
+    if (nextX === targetX && nextY === targetY) return;
+    targetX = nextX;
+    targetY = nextY;
     follow();
-  }, { passive: true });
-  hero.addEventListener('pointerleave', () => {
-    targetX = 73;
-    targetY = 27;
+  }, { passive: true, capture: true });
+  document.documentElement.addEventListener('pointerleave', () => {
+    targetX = 50;
+    targetY = 0;
     follow();
   });
 })();
