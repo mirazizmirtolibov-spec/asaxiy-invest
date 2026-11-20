@@ -839,3 +839,13 @@
  .rv-hero:has(.rv-triangle-light) .rv-hero-copy { max-width: 340px; }
  .rv-hero:has(.rv-triangle-light) .rv-hero-copy p { font-size: 15px; }
 }
+
+/* Buttons respond immediately without movement or animated state changes. */
+:is(button, .btn, .store-link, [role="button"]),
+:is(button, .btn, .store-link, [role="button"])::before,
+:is(button, .btn, .store-link, [role="button"])::after {
+  transition: none !important;
+  animation: none !important;
+}
+:is(button, .btn, .store-link, [role="button"]):hover,
+:is(button, .btn, .store-link, [role="button"]):active { transform: none !important; }
