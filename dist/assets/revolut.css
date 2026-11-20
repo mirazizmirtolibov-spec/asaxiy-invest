@@ -749,7 +749,7 @@
   inset: 0;
   pointer-events: none;
   opacity: var(--hero-opacity, 1);
-  background: radial-gradient(ellipse at var(--light-x, 73%) var(--light-y, 27%), #08706b 0%, #004c49 38%, #002928 78%);
+  background: radial-gradient(ellipse at var(--light-x, 73%) var(--light-y, 27%), #007C7C 0%, #0F2928 100%);
   --triangle-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='36' viewBox='0 0 40 36'%3E%3Cpath fill='white' d='M10 2 19 16H1ZM30 34 21 20h18ZM30 16 21 2h18ZM10 20l9 14H1Z'/%3E%3C/svg%3E");
 }
 .rv-triangle-light::after {
