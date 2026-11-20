@@ -847,3 +847,6 @@
 .home-page .site-header:not(.over-photo-section):not(.over-frosted-scene):not(.menu-open).scrolled :is(.nav-links a, .nav-actions .lang) {
   color: #0F2928;
 }
+
+/* Photo story cards keep white text over the image. */
+.home-page .rv-business .rv-story :is(h3, p, span) { color: #fff; }
