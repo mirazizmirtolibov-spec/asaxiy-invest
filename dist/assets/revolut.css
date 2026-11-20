@@ -786,3 +786,39 @@
   .rv-hero .rv-hero-content { padding-block: 80px 78px; }
   .rv-hero .rv-hero-copy { max-width: 340px; }
 }
+
+/* A single viewport at every screen height; keep the bottom of the hero visible. */
+.rv-hero:has(.rv-triangle-light) {
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  max-height: none;
+}
+.rv-hero:has(.rv-triangle-light) .rv-hero-content {
+  height: 100%;
+  min-height: 0;
+  padding: clamp(90px, 12svh, 140px) 24px clamp(70px, 10svh, 115px);
+}
+.rv-triangle-light {
+  /* Two offset rows, 22px between centers; near-touching 22px triangles. */
+  --triangle-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='40' viewBox='0 0 44 40'%3E%3Cpath fill='white' d='M0 2 11 22H-11ZM44 2 55 22H33ZM22 22 33 42H11Z'/%3E%3C/svg%3E");
+}
+.rv-triangle-light::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(255 255 255 / 8%);
+  -webkit-mask-image: var(--triangle-tile);
+  mask-image: var(--triangle-tile);
+}
+.rv-triangle-light::after {
+  background: radial-gradient(ellipse 35% 47% at var(--light-x, 50%) var(--light-y, 0%), rgb(92 196 179 / 23%), transparent 100%);
+}
+@media (max-width: 560px) {
+  .rv-hero:has(.rv-triangle-light) .rv-hero-content {
+    padding: clamp(76px, 11svh, 100px) 20px clamp(55px, 8svh, 85px);
+  }
+  .rv-hero:has(.rv-triangle-light) .rv-hero-content h1 {
+    font-size: clamp(38px, 11vw, 60px);
+  }
+}
