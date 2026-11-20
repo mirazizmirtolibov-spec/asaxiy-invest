@@ -807,12 +807,12 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: rgb(255 255 255 / 2.5%);
+  background: rgb(255 255 255 / 4%);
   -webkit-mask-image: var(--triangle-tile);
   mask-image: var(--triangle-tile);
 }
 .rv-triangle-light::after {
-  background: radial-gradient(ellipse 34% 44% at var(--light-x, 50%) var(--light-y, 0%), rgb(0 124 124 / 44%), transparent 100%);
+  background: radial-gradient(ellipse 34% 44% at var(--light-x, 50%) var(--light-y, 0%), rgb(0 124 124 / 56%), transparent 100%);
   -webkit-mask-image: none;
   mask-image: none;
 }

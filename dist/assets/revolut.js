@@ -55,7 +55,7 @@
   field.classList.add('has-triangle-canvas');
   let width = 0, height = 0, x = -1000, y = -1000;
   let targetX = -1000, targetY = -1000, frame = 0, lastPaint = 0;
-  const stepX = 44, stepY = 40, radius = 285;
+  const stepX = 44, stepY = 40, radius = 520;
   function resize() {
     const rect = field.getBoundingClientRect();
     width = rect.width; height = rect.height;
@@ -74,12 +74,12 @@
       for (let col = -1; col * stepX < width + 44; col++) {
         const cx = col * stepX + offset;
         const distance = Math.hypot(cx - x, cy - y);
-        const influence = Math.max(0, 1 - distance / radius) ** 2;
+        const influence = Math.max(0, 1 - distance / radius) ** .7;
         // A gentle local wave gives the field continuity as the cursor moves.
         const wave = influence * Math.sin(now * .0025 - distance * .017) * .035;
         const scale = Math.min(1, Math.max(.75, .75 + .25 * influence + wave));
         const halfWidth = 11 * scale, triangleHeight = 20 * scale;
-        context.globalAlpha = .025 * (1 + .25 * influence);
+        context.globalAlpha = .04 * (1 + .25 * influence);
         context.beginPath();
         context.moveTo(cx, cy - triangleHeight * .55);
         context.lineTo(cx + halfWidth, cy + triangleHeight * .45);
