@@ -850,3 +850,10 @@
 
 /* Photo story cards keep white text over the image. */
 .home-page .rv-business .rv-story :is(h3, p, span) { color: #fff; }
+
+/* Keep the hero investment CTA the same color under the pointer. */
+.home-page .rv-hero .rv-hero-copy .btn.rv-black:hover {
+  background: #fff;
+  color: #003e3d;
+  border-color: #fff;
+}
