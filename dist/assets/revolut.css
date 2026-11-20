@@ -834,3 +834,16 @@
 }
 :is(button, .btn, .store-link, [role="button"]):hover,
 :is(button, .btn, .store-link, [role="button"]):active { transform: none !important; }
+
+/* Landing page neutrals. Keep text on the photographic and teal surfaces white. */
+.home-page { --ink: #0F2928; }
+.home-page :is(.rv-business, .rv-download, .contact-box, .rv-process-art) {
+  background: #F4F8F7;
+}
+.home-page .rv-money-path { color: #0F2928; }
+.home-page :is(.rv-statement, .rv-money-path, .rv-business, .rv-sharia, .rv-faq, .contact) :is(h2, h3) {
+  color: #0F2928;
+}
+.home-page .site-header:not(.over-photo-section):not(.over-frosted-scene):not(.menu-open).scrolled :is(.nav-links a, .nav-actions .lang) {
+  color: #0F2928;
+}
