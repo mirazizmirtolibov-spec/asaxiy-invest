@@ -812,6 +812,85 @@
   -webkit-mask-image: none;
   mask-image: none;
 }
+
+/* Home hero: full-screen app-led composition. */
+.home-page .site-header:not(.scrolled) {
+  padding: 32px 64px 0;
+}
+.home-page .site-header:not(.scrolled) .nav-inner {
+  max-width: none;
+}
+.home-page .site-header:not(.scrolled) .nav-actions .lang {
+  width: 28px;
+  height: 28px;
+  overflow: hidden;
+  color: transparent;
+  border-radius: 50%;
+  opacity: 1;
+  background: linear-gradient(to bottom, #16a6d4 0 31%, #fff 31% 39%, #1db653 39% 100%);
+}
+.rv-hero:has(.rv-triangle-light) .rv-triangle-light {
+  background:
+    radial-gradient(ellipse 88% 67% at 50% 3%, #00938b 0%, #007d77 30%, rgb(0 84 79 / .78) 59%, transparent 100%),
+    linear-gradient(180deg, #0b4b47 0%, #073a37 43%, #041f1d 61%, #000 89%);
+}
+.rv-hero:has(.rv-triangle-light) .rv-hero-content {
+  justify-content: flex-start;
+  padding: 0 24px;
+}
+.rv-hero:has(.rv-triangle-light) .rv-hero-content h1 {
+  max-width: none;
+  margin-top: 39svh;
+  white-space: nowrap;
+  font-size: clamp(52px, 5vw, 82px);
+  line-height: 1;
+}
+.rv-hero:has(.rv-triangle-light) .rv-hero-copy {
+  width: min(100%, 760px);
+  max-width: 760px;
+  margin-top: 28px;
+}
+.rv-hero:has(.rv-triangle-light) .rv-hero-copy p {
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.45;
+  font-weight: 600;
+}
+.rv-hero:has(.rv-triangle-light) .rv-hero-copy .btn {
+  min-height: 50px;
+  margin-top: 24px;
+  padding: 0 30px;
+  font-size: 16px;
+  font-weight: 650;
+}
+.rv-hero:has(.rv-triangle-light) > .rv-glass-frame.rv-phone-outline {
+  visibility: visible;
+  top: 80svh;
+  bottom: auto;
+  left: 50%;
+  right: auto;
+  width: min(61vw, 780px);
+  height: auto;
+  aspect-ratio: 894 / 1760;
+  transform: translateX(-50%);
+  border: 0;
+  border-radius: 0;
+  background: url('/assets/asaxiy-app-device.png') center top / 100% auto no-repeat;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  pointer-events: none;
+}
+.rv-hero:has(.rv-triangle-light) > .rv-glass-frame.rv-phone-outline > * {
+  display: none;
+}
+.rv-hero:has(.rv-triangle-light) .rv-hero-bottom {
+  display: none;
+}
+@media (max-width: 800px) {
+  .home-page .site-header:not(.scrolled) { padding: 20px 24px 0; }
+  .rv-hero:has(.rv-triangle-light) .rv-hero-content h1 { margin-top: 33svh; white-space: normal; }
+  .rv-hero:has(.rv-triangle-light) > .rv-glass-frame.rv-phone-outline { width: 92vw; top: 84svh; }
+}
 @media (max-width: 560px) {
   .rv-hero:has(.rv-triangle-light) .rv-hero-content {
     padding: clamp(76px, 11svh, 100px) 20px clamp(55px, 8svh, 85px);
