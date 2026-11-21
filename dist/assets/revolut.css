@@ -894,7 +894,7 @@
 
 /* Scroll reveal: the large hero device settles between two explanations. */
 .rv-phone-reveal {
-  height: 170svh;
+  height: 300svh;
   position: relative;
   background: #000;
 }
@@ -904,7 +904,7 @@
   position: sticky;
   top: 0;
   height: 100svh;
-  overflow: visible;
+  overflow: hidden;
   isolation: isolate;
   background:
     radial-gradient(ellipse 80% 62% at 50% 8%, #00968e 0%, #007c76 34%, rgb(0 71 67 / .82) 63%, transparent 100%),
@@ -977,7 +977,7 @@
   .rv-phone-reveal-copy { --reveal-copy-opacity: 1; --reveal-copy-shift: 0px; }
 }
 @media (max-width: 800px) {
-  .rv-phone-reveal { height: 130svh; }
+  .rv-phone-reveal { height: 180svh; }
   .rv-phone-reveal-device { width: min(76vw, 420px); }
   .rv-phone-reveal-copy-left { left: 18px; }
   .rv-phone-reveal-copy-right { right: 18px; width: 145px; font-size: 13px; }
@@ -1056,4 +1056,26 @@ body :is(button, input, textarea, select, h1, h2, h3, h4, h5, h6, p, a, span, sm
   background: #fff;
   color: #003e3d;
   border-color: #fff;
+}
+
+/* Keep the header legible throughout the entire dark hero and phone scene.
+   This deliberately comes after the generic scrolled-header rule. */
+.home-page .site-header.over-phone-reveal:not(.menu-open),
+.home-page .site-header.scrolled.over-phone-reveal:not(.menu-open) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  color: #fff;
+}
+.home-page .site-header.over-phone-reveal:not(.menu-open) :is(.nav-links a, .nav-actions .lang) {
+  color: #fff !important;
+}
+.home-page .site-header.over-phone-reveal:not(.menu-open) .brand-logo-light { display: block !important; }
+.home-page .site-header.over-phone-reveal:not(.menu-open) .brand-logo-dark { display: none !important; }
+.home-page .site-header.over-phone-reveal:not(.menu-open) .nav-actions .btn {
+  background: #fff !important;
+  color: #0F2928 !important;
+  border-color: #fff !important;
 }
