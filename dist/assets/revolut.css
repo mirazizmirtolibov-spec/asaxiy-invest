@@ -902,7 +902,7 @@
   position: sticky;
   top: 0;
   height: 100svh;
-  overflow: hidden;
+  overflow: visible;
   isolation: isolate;
   background:
     radial-gradient(ellipse 88% 67% at 50% 3%, #00938b 0%, #007d77 30%, rgb(0 84 79 / .78) 59%, transparent 100%),
@@ -911,7 +911,7 @@
 .rv-phone-reveal-device {
   --reveal-scale: 1;
   --reveal-top: 76%;
-  position: absolute;
+  position: fixed;
   z-index: 2;
   top: var(--reveal-top);
   left: 50%;
@@ -951,6 +951,11 @@
   font-size: clamp(15px, 1.35vw, 20px);
   font-weight: 500;
   line-height: 1.24;
+}
+/* The visual phone exists only once: it is already present in the hero,
+   then remains fixed while the next scroll scene transforms it. */
+.rv-hero:has(.rv-triangle-light) > .rv-glass-frame.rv-phone-outline {
+  visibility: hidden !important;
 }
 @media (prefers-reduced-motion: reduce) {
   .rv-phone-reveal { height: auto; }

@@ -55,7 +55,9 @@
     const eased = progress * progress * (3 - 2 * progress);
     const copy = clamp((progress - .26) / .5);
     device.style.setProperty('--reveal-scale', (1 - eased * .5).toFixed(3));
-    device.style.setProperty('--reveal-top', (76 - eased * 62).toFixed(2) + '%');
+    device.style.setProperty('--reveal-top', (80 - eased * 66).toFixed(2) + '%');
+    device.style.opacity = rect.bottom <= 0 ? '0' : '1';
+    device.style.visibility = rect.bottom <= 0 ? 'hidden' : 'visible';
     stage.style.setProperty('--reveal-copy-opacity', copy.toFixed(3));
     stage.style.setProperty('--reveal-copy-shift', ((1 - copy) * 80).toFixed(1) + 'px');
   };
