@@ -807,7 +807,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: rgb(255 255 255 / 2.5%);
+  background: rgb(255 255 255 / 1.5%);
   -webkit-mask-image: var(--triangle-tile);
   mask-image: var(--triangle-tile);
 }
