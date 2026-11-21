@@ -800,13 +800,15 @@
   padding: clamp(90px, 12svh, 140px) 24px clamp(70px, 10svh, 115px);
 }
 .rv-triangle-light {
-  background: #0F2928;
+  background:
+    radial-gradient(ellipse 86% 62% at 50% 12%, #008b85 0%, rgb(0 112 108 / 88%) 38%, rgb(11 65 62 / 58%) 64%, transparent 100%),
+    linear-gradient(180deg, #0d4b48 0%, #0b3f3c 42%, #061f1d 62%, #000 91%);
 }
 .rv-triangle-light::before {
   content: none;
 }
 .rv-triangle-light::after {
-  background: radial-gradient(ellipse 38% 52% at var(--light-x, 50%) var(--light-y, 45%), rgb(0 124 124 / 50%), transparent 100%);
+  display: none;
   -webkit-mask-image: none;
   mask-image: none;
 }
