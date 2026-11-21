@@ -47,6 +47,10 @@
   const device = section.querySelector('.rv-phone-reveal-device');
   const header = document.querySelector('.home-page .site-header');
   const hero = document.querySelector('.home-page .rv-hero');
+  const headerOverlapTargets = [
+    ...hero.querySelectorAll('.rv-hero-content h1, .rv-hero-copy p, .rv-hero-copy .btn'),
+    ...stage.querySelectorAll('.rv-phone-reveal-copy'),
+  ];
   let queued = false;
   const clamp = value => Math.max(0, Math.min(1, value));
   const update = () => {
@@ -65,22 +69,23 @@
     const finalTop = stageHeight * (compact ? .45 : .54) - finalWidth * phoneRatio / 2;
     const startTop = stageHeight * .80;
     device.style.setProperty('--reveal-scale', (1 - eased * (1 - finalWidth / baseWidth)).toFixed(4));
-    device.style.setProperty('--reveal-top', (startTop + eased * (finalTop - startTop)).toFixed(2) + 'px');
+    const stageExitOffset = Math.min(0, rect.bottom - stageHeight);
+    device.style.setProperty('--reveal-top', (startTop + eased * (finalTop - startTop) + stageExitOffset).toFixed(2) + 'px');
     stage.style.setProperty('--reveal-half-phone', (finalWidth / 2).toFixed(2) + 'px');
-    const travel = Math.max(1, section.offsetHeight - stageHeight);
-    const rawProgress = -rect.top / travel;
-    const outro = clamp((rawProgress - .88) / .12);
-    const sceneOpacity = 1 - outro;
-    const afterScene = rawProgress > 1;
-    device.style.opacity = rect.bottom <= 0 || afterScene ? '0' : sceneOpacity.toFixed(3);
-    device.style.visibility = rect.bottom <= 0 || afterScene ? 'hidden' : 'visible';
-    /* The device and both captions leave the dark scene together. */
-    stage.style.setProperty('--reveal-copy-opacity', (afterScene ? 0 : copy * sceneOpacity).toFixed(3));
+    stage.style.setProperty('--reveal-copy-opacity', copy.toFixed(3));
     stage.style.setProperty('--reveal-copy-shift', ((1 - copy) * 28).toFixed(1) + 'px');
     if (header) {
-      const overDarkScene = (heroRect && heroRect.bottom > header.offsetHeight) ||
-        (rect.top < innerHeight && rect.bottom > header.offsetHeight);
-      header.classList.toggle('over-phone-reveal', Boolean(overDarkScene));
+      const bounds = header.getBoundingClientRect();
+      const midpoint = (bounds.top + bounds.bottom) / 2;
+      const overDarkScene = heroRect.bottom > midpoint ||
+        (rect.top <= midpoint && rect.bottom > midpoint);
+      const overlapsContent = headerOverlapTargets.some(element => {
+        if (stage.contains(element) && copy === 0) return false;
+        const content = element.getBoundingClientRect();
+        return content.top < bounds.bottom && content.bottom > bounds.top;
+      });
+      header.classList.toggle('over-phone-reveal', overDarkScene);
+      header.classList.toggle('over-reveal-content', overDarkScene && (overlapsContent || rect.bottom < bounds.bottom));
     }
   };
   const request = () => {
