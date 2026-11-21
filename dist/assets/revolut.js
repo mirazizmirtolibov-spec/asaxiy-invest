@@ -45,6 +45,7 @@
   if (!section || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const stage = section.querySelector('.rv-phone-reveal-stage');
   const device = section.querySelector('.rv-phone-reveal-device');
+  const header = document.querySelector('.home-page .site-header');
   let queued = false;
   const clamp = value => Math.max(0, Math.min(1, value));
   const update = () => {
@@ -54,12 +55,13 @@
     const progress = clamp(-rect.top / travel);
     const eased = progress * progress * (3 - 2 * progress);
     const copy = clamp((progress - .26) / .5);
-    device.style.setProperty('--reveal-scale', (1 - eased * .5).toFixed(3));
-    device.style.setProperty('--reveal-top', (80 - eased * 66).toFixed(2) + '%');
+    device.style.setProperty('--reveal-scale', (1 - eased * .54).toFixed(3));
+    device.style.setProperty('--reveal-top', (80 - eased * 68).toFixed(2) + '%');
     device.style.opacity = rect.bottom <= 0 ? '0' : '1';
     device.style.visibility = rect.bottom <= 0 ? 'hidden' : 'visible';
     stage.style.setProperty('--reveal-copy-opacity', copy.toFixed(3));
     stage.style.setProperty('--reveal-copy-shift', ((1 - copy) * 80).toFixed(1) + 'px');
+    if (header) header.classList.toggle('over-phone-reveal', rect.top < header.offsetHeight && rect.bottom > header.offsetHeight);
   };
   const request = () => {
     if (!queued) { queued = true; requestAnimationFrame(update); }

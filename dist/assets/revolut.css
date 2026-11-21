@@ -831,8 +831,8 @@
 }
 .rv-hero:has(.rv-triangle-light) .rv-triangle-light {
   background:
-    radial-gradient(ellipse 88% 67% at 50% 3%, #00938b 0%, #007d77 30%, rgb(0 84 79 / .78) 59%, transparent 100%),
-    linear-gradient(180deg, #0b4b47 0%, #073a37 43%, #041f1d 61%, #000 89%);
+    radial-gradient(ellipse 80% 62% at 50% 8%, #00968e 0%, #007c76 34%, rgb(0 71 67 / .82) 63%, transparent 100%),
+    linear-gradient(180deg, #073b38 0%, #062f2c 44%, #031a18 66%, #000 100%);
 }
 .rv-hero:has(.rv-triangle-light) .rv-hero-content {
   justify-content: flex-start;
@@ -899,14 +899,16 @@
   background: #000;
 }
 .rv-phone-reveal-stage {
+  --reveal-copy-opacity: 0;
+  --reveal-copy-shift: 80px;
   position: sticky;
   top: 0;
   height: 100svh;
   overflow: visible;
   isolation: isolate;
   background:
-    radial-gradient(ellipse 88% 67% at 50% 3%, #00938b 0%, #007d77 30%, rgb(0 84 79 / .78) 59%, transparent 100%),
-    linear-gradient(180deg, #0b4b47 0%, #073a37 43%, #041f1d 61%, #000 89%);
+    radial-gradient(ellipse 80% 62% at 50% 8%, #00968e 0%, #007c76 34%, rgb(0 71 67 / .82) 63%, transparent 100%),
+    linear-gradient(180deg, #073b38 0%, #062f2c 44%, #031a18 66%, #000 100%);
 }
 .rv-phone-reveal-device {
   --reveal-scale: 1;
@@ -922,8 +924,6 @@
 }
 .rv-phone-reveal-device img { width: 100%; height: auto; }
 .rv-phone-reveal-copy {
-  --reveal-copy-opacity: 0;
-  --reveal-copy-shift: 80px;
   position: absolute;
   z-index: 1;
   top: 50%;
@@ -957,6 +957,19 @@
 .rv-hero:has(.rv-triangle-light) > .rv-glass-frame.rv-phone-outline {
   visibility: hidden !important;
 }
+.home-page .site-header.over-phone-reveal,
+.home-page .site-header.scrolled.over-phone-reveal {
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: white;
+}
+.home-page .site-header.over-phone-reveal .brand-logo-light { display: block; }
+.home-page .site-header.over-phone-reveal .brand-logo-dark { display: none; }
+.home-page .site-header.over-phone-reveal .nav-links a,
+.home-page .site-header.over-phone-reveal .lang { color: white; }
+.home-page .site-header.over-phone-reveal .nav-actions .btn { background: #fff; color: #0F2928; }
 @media (prefers-reduced-motion: reduce) {
   .rv-phone-reveal { height: auto; }
   .rv-phone-reveal-stage { position: relative; min-height: 820px; }
