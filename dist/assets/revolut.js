@@ -39,3 +39,30 @@
     follow();
   });
 })();
+
+(() => {
+  const section = document.querySelector('.rv-phone-reveal');
+  if (!section || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const stage = section.querySelector('.rv-phone-reveal-stage');
+  const device = section.querySelector('.rv-phone-reveal-device');
+  let queued = false;
+  const clamp = value => Math.max(0, Math.min(1, value));
+  const update = () => {
+    queued = false;
+    const rect = section.getBoundingClientRect();
+    const travel = Math.max(1, section.offsetHeight - innerHeight);
+    const progress = clamp(-rect.top / travel);
+    const eased = progress * progress * (3 - 2 * progress);
+    const copy = clamp((progress - .26) / .5);
+    device.style.setProperty('--reveal-scale', (1 - eased * .5).toFixed(3));
+    device.style.setProperty('--reveal-top', (76 - eased * 62).toFixed(2) + '%');
+    stage.style.setProperty('--reveal-copy-opacity', copy.toFixed(3));
+    stage.style.setProperty('--reveal-copy-shift', ((1 - copy) * 80).toFixed(1) + 'px');
+  };
+  const request = () => {
+    if (!queued) { queued = true; requestAnimationFrame(update); }
+  };
+  addEventListener('scroll', request, { passive: true });
+  addEventListener('resize', request);
+  update();
+})();

@@ -874,7 +874,7 @@
   transform: translateX(-50%);
   border: 0;
   border-radius: 0;
-  background: url('/assets/asaxiy-app-device.png') center top / 100% auto no-repeat;
+  background: url('/assets/hero-phone.png') center top / 100% auto no-repeat;
   box-shadow: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -890,6 +890,79 @@
   .home-page .site-header:not(.scrolled) { padding: 20px 24px 0; }
   .rv-hero:has(.rv-triangle-light) .rv-hero-content h1 { margin-top: 33svh; white-space: normal; }
   .rv-hero:has(.rv-triangle-light) > .rv-glass-frame.rv-phone-outline { width: 92vw; top: 84svh; }
+}
+
+/* Scroll reveal: the large hero device settles between two explanations. */
+.rv-phone-reveal {
+  height: 170svh;
+  position: relative;
+  background: #000;
+}
+.rv-phone-reveal-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 88% 67% at 50% 3%, #00938b 0%, #007d77 30%, rgb(0 84 79 / .78) 59%, transparent 100%),
+    linear-gradient(180deg, #0b4b47 0%, #073a37 43%, #041f1d 61%, #000 89%);
+}
+.rv-phone-reveal-device {
+  --reveal-scale: 1;
+  --reveal-top: 76%;
+  position: absolute;
+  z-index: 2;
+  top: var(--reveal-top);
+  left: 50%;
+  width: min(61vw, 780px);
+  transform: translateX(-50%) scale(var(--reveal-scale));
+  transform-origin: center top;
+  will-change: top, transform;
+}
+.rv-phone-reveal-device img { width: 100%; height: auto; }
+.rv-phone-reveal-copy {
+  --reveal-copy-opacity: 0;
+  --reveal-copy-shift: 80px;
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  margin: 0;
+  color: white;
+  opacity: var(--reveal-copy-opacity);
+  will-change: opacity, transform;
+}
+.rv-phone-reveal-copy-left {
+  left: clamp(30px, 11vw, 185px);
+  transform: translateY(-50%) translateX(calc(var(--reveal-copy-shift) * -1));
+  text-align: right;
+}
+.rv-phone-reveal-copy-left p {
+  font-size: clamp(32px, 3.4vw, 56px);
+  font-weight: 700;
+  letter-spacing: -.055em;
+  line-height: 1.06;
+}
+.rv-phone-reveal-copy-left em { color: #00c5bd; font-style: normal; }
+.rv-phone-reveal-copy-right {
+  right: clamp(30px, 11vw, 185px);
+  width: min(22vw, 315px);
+  transform: translateY(-50%) translateX(var(--reveal-copy-shift));
+  font-size: clamp(15px, 1.35vw, 20px);
+  font-weight: 500;
+  line-height: 1.24;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv-phone-reveal { height: auto; }
+  .rv-phone-reveal-stage { position: relative; min-height: 820px; }
+  .rv-phone-reveal-device { --reveal-scale: .5; --reveal-top: 14%; }
+  .rv-phone-reveal-copy { --reveal-copy-opacity: 1; --reveal-copy-shift: 0px; }
+}
+@media (max-width: 800px) {
+  .rv-phone-reveal { height: 130svh; }
+  .rv-phone-reveal-device { width: min(76vw, 420px); }
+  .rv-phone-reveal-copy-left { left: 18px; }
+  .rv-phone-reveal-copy-right { right: 18px; width: 145px; font-size: 13px; }
 }
 @media (max-width: 560px) {
   .rv-hero:has(.rv-triangle-light) .rv-hero-content {
