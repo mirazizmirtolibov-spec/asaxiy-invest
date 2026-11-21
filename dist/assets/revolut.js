@@ -52,32 +52,32 @@
   const update = () => {
     queued = false;
     const rect = section.getBoundingClientRect();
-    const travel = Math.max(1, section.offsetHeight - innerHeight);
-    const rawProgress = -rect.top / travel;
-    const progress = clamp(rawProgress);
-    const eased = progress * progress * (3 - 2 * progress);
-    /* Start moving the same phone while the reveal scene approaches. This
-       removes the empty frame between the hero and the sticky scene. */
-    const entry = clamp((innerHeight - rect.top) / innerHeight);
-    const copy = clamp((progress - .16) / .48);
-    const baseWidth = Math.min(innerWidth * .61, 780);
+    const stageHeight = stage.offsetHeight;
+    const heroRect = hero.getBoundingClientRect();
+    const scrolled = Math.max(0, -heroRect.top);
+    const progress = clamp(scrolled / (hero.offsetHeight * 1.18));
+    const eased = progress * (2 - progress);
+    const copy = clamp((progress - .65) / .32);
+    const baseWidth = device.offsetWidth;
     const phoneRatio = 2048 / 1039;
-    /* Keep the final device fully inside a short viewport, while preserving
-       the larger 369 × 726-like proportion on taller screens. */
-    const finalScale = Math.min(.46, (innerHeight * .74) / (baseWidth * phoneRatio));
-    const entryScale = 1 - entry * .06;
-    device.style.setProperty('--reveal-scale', (entryScale - eased * (entryScale - finalScale)).toFixed(3));
-    device.style.setProperty('--reveal-top', (80 - entry * 16 - eased * 55).toFixed(2) + '%');
-    const outro = clamp((rawProgress - .94) / .06);
+    const compact = innerWidth <= 620;
+    const finalWidth = Math.min(baseWidth * .46, stageHeight * (compact ? .52 : .70) / phoneRatio);
+    const finalTop = stageHeight * (compact ? .45 : .54) - finalWidth * phoneRatio / 2;
+    const startTop = stageHeight * .80;
+    device.style.setProperty('--reveal-scale', (1 - eased * (1 - finalWidth / baseWidth)).toFixed(4));
+    device.style.setProperty('--reveal-top', (startTop + eased * (finalTop - startTop)).toFixed(2) + 'px');
+    stage.style.setProperty('--reveal-half-phone', (finalWidth / 2).toFixed(2) + 'px');
+    const travel = Math.max(1, section.offsetHeight - stageHeight);
+    const rawProgress = -rect.top / travel;
+    const outro = clamp((rawProgress - .88) / .12);
     const sceneOpacity = 1 - outro;
     const afterScene = rawProgress > 1;
     device.style.opacity = rect.bottom <= 0 || afterScene ? '0' : sceneOpacity.toFixed(3);
     device.style.visibility = rect.bottom <= 0 || afterScene ? 'hidden' : 'visible';
     /* The device and both captions leave the dark scene together. */
     stage.style.setProperty('--reveal-copy-opacity', (afterScene ? 0 : copy * sceneOpacity).toFixed(3));
-    stage.style.setProperty('--reveal-copy-shift', ((1 - copy) * 80).toFixed(1) + 'px');
+    stage.style.setProperty('--reveal-copy-shift', ((1 - copy) * 28).toFixed(1) + 'px');
     if (header) {
-      const heroRect = hero && hero.getBoundingClientRect();
       const overDarkScene = (heroRect && heroRect.bottom > header.offsetHeight) ||
         (rect.top < innerHeight && rect.bottom > header.offsetHeight);
       header.classList.toggle('over-phone-reveal', Boolean(overDarkScene));

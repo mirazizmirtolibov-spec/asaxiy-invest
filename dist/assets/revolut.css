@@ -831,8 +831,8 @@
 }
 .rv-hero:has(.rv-triangle-light) .rv-triangle-light {
   background:
-    radial-gradient(ellipse 80% 62% at 50% 8%, #00968e 0%, #007c76 34%, rgb(0 71 67 / .82) 63%, transparent 100%),
-    linear-gradient(180deg, #073b38 0%, #062f2c 44%, #031a18 66%, #000 100%);
+    radial-gradient(ellipse 62% 96% at 50% 0%, #0bbcb2 0%, #0c7771 34%, #102928 72%, transparent 100%),
+    #000;
 }
 .rv-hero:has(.rv-triangle-light) .rv-hero-content {
   justify-content: flex-start;
@@ -894,25 +894,25 @@
 
 /* Scroll reveal: the large hero device settles between two explanations. */
 .rv-phone-reveal {
-  height: 300svh;
+  height: 175svh;
   position: relative;
   background: #000;
 }
 .rv-phone-reveal-stage {
   --reveal-copy-opacity: 0;
-  --reveal-copy-shift: 80px;
+  --reveal-copy-shift: 28px;
+  --reveal-half-phone: min(14vw, 179px);
+  --reveal-copy-gap: clamp(12px, 1.4vw, 24px);
   position: sticky;
   top: 0;
   height: 100svh;
   overflow: hidden;
   isolation: isolate;
-  background:
-    radial-gradient(ellipse 80% 62% at 50% 8%, #00968e 0%, #007c76 34%, rgb(0 71 67 / .82) 63%, transparent 100%),
-    linear-gradient(180deg, #073b38 0%, #062f2c 44%, #031a18 66%, #000 100%);
+  background: linear-gradient(180deg, #000 0%, #080f0f 12%, #102928 67%, #0b1c1c 100%);
 }
 .rv-phone-reveal-device {
   --reveal-scale: 1;
-  --reveal-top: 76%;
+  --reveal-top: 80svh;
   position: fixed;
   z-index: 2;
   top: var(--reveal-top);
@@ -926,14 +926,14 @@
 .rv-phone-reveal-copy {
   position: absolute;
   z-index: 1;
-  top: 50%;
+  top: 54%;
   margin: 0;
   color: white;
   opacity: var(--reveal-copy-opacity);
   will-change: opacity, transform;
 }
 .rv-phone-reveal-copy-left {
-  left: clamp(30px, 11vw, 185px);
+  right: calc(50% + var(--reveal-half-phone) + var(--reveal-copy-gap));
   transform: translateY(-50%) translateX(calc(var(--reveal-copy-shift) * -1));
   text-align: right;
 }
@@ -945,7 +945,7 @@
 }
 .rv-phone-reveal-copy-left em { color: #00c5bd; font-style: normal; }
 .rv-phone-reveal-copy-right {
-  right: clamp(30px, 11vw, 185px);
+  left: calc(50% + var(--reveal-half-phone) + var(--reveal-copy-gap));
   width: min(22vw, 315px);
   transform: translateY(-50%) translateX(var(--reveal-copy-shift));
   font-size: clamp(15px, 1.35vw, 20px);
@@ -972,15 +972,47 @@
 .home-page .site-header.over-phone-reveal .nav-actions .btn { background: #fff; color: #0F2928; }
 @media (prefers-reduced-motion: reduce) {
   .rv-phone-reveal { height: auto; }
-  .rv-phone-reveal-stage { position: relative; min-height: 820px; }
-  .rv-phone-reveal-device { --reveal-scale: .5; --reveal-top: 14%; }
+  .rv-phone-reveal-stage { position: relative; min-height: 720px; }
+  .rv-phone-reveal-device { position: absolute; --reveal-scale: .5; --reveal-top: 14%; }
   .rv-phone-reveal-copy { --reveal-copy-opacity: 1; --reveal-copy-shift: 0px; }
 }
 @media (max-width: 800px) {
-  .rv-phone-reveal { height: 180svh; }
   .rv-phone-reveal-device { width: min(76vw, 420px); }
-  .rv-phone-reveal-copy-left { left: 18px; }
-  .rv-phone-reveal-copy-right { right: 18px; width: 145px; font-size: 13px; }
+  .rv-phone-reveal-copy-right { font-size: 14px; }
+}
+@media (max-width: 620px) {
+  .rv-phone-reveal-copy {
+    left: 50%;
+    right: auto;
+    width: min(86vw, 360px);
+    text-align: center;
+  }
+  .rv-phone-reveal-copy-left {
+    top: 16%;
+    transform: translate(-50%, -100%) translateX(calc(var(--reveal-copy-shift) * -1));
+  }
+  .rv-phone-reveal-copy-left p { margin: 0; font-size: clamp(22px, 5.8vw, 32px); }
+  .rv-phone-reveal-copy-left br { display: none; }
+  .rv-phone-reveal-copy-right {
+    top: 75%;
+    transform: translateX(calc(-50% + var(--reveal-copy-shift)));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv-phone-reveal-stage {
+    --reveal-half-phone: min(14vw, 172px);
+    height: auto;
+  }
+  .rv-phone-reveal-device {
+    --reveal-scale: 1;
+    --reveal-top: 54%;
+    width: calc(2 * var(--reveal-half-phone));
+    transform: translate(-50%, -50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 620px) {
+  .rv-phone-reveal-stage { --reveal-half-phone: min(23vw, 95px); }
+  .rv-phone-reveal-device { --reveal-top: 45%; }
 }
 @media (max-width: 560px) {
   .rv-hero:has(.rv-triangle-light) .rv-hero-content {
