@@ -68,10 +68,13 @@
     const entryScale = 1 - entry * .06;
     device.style.setProperty('--reveal-scale', (entryScale - eased * (entryScale - finalScale)).toFixed(3));
     device.style.setProperty('--reveal-top', (80 - entry * 16 - eased * 55).toFixed(2) + '%');
+    const outro = clamp((rawProgress - .94) / .06);
+    const sceneOpacity = 1 - outro;
     const afterScene = rawProgress > 1;
-    device.style.opacity = rect.bottom <= 0 || afterScene ? '0' : '1';
+    device.style.opacity = rect.bottom <= 0 || afterScene ? '0' : sceneOpacity.toFixed(3);
     device.style.visibility = rect.bottom <= 0 || afterScene ? 'hidden' : 'visible';
-    stage.style.setProperty('--reveal-copy-opacity', copy.toFixed(3));
+    /* The device and both captions leave the dark scene together. */
+    stage.style.setProperty('--reveal-copy-opacity', (afterScene ? 0 : copy * sceneOpacity).toFixed(3));
     stage.style.setProperty('--reveal-copy-shift', ((1 - copy) * 80).toFixed(1) + 'px');
     if (header) {
       const heroRect = hero && hero.getBoundingClientRect();
