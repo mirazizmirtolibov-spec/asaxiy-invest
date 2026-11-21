@@ -911,9 +911,37 @@
 :is(button, .btn, .store-link, [role="button"]):active { transform: none !important; }
 
 /* Unified typeface across navigation, controls and editorial content. */
+@font-face {
+  font-family: 'CocoSharp';
+  src: url('/assets/fonts/CocoSharp-ExtraLight.otf') format('opentype');
+  font-weight: 200 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CocoSharp';
+  src: url('/assets/fonts/CocoSharp-Regular.otf') format('opentype');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CocoSharp';
+  src: url('/assets/fonts/CocoSharp-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CocoSharp';
+  src: url('/assets/fonts/CocoSharp-Heavy.otf') format('opentype');
+  font-weight: 800 900;
+  font-style: normal;
+  font-display: swap;
+}
 body,
 body :is(button, input, textarea, select, h1, h2, h3, h4, h5, h6, p, a, span, small, strong, em, b, li, label, summary, output, td, th, dt, dd) {
-  font-family: 'Manrope', Arial, sans-serif !important;
+  font-family: 'CocoSharp', Arial, sans-serif !important;
 }
 
 /* Landing page neutrals. Keep text on the photographic and teal surfaces white. */
