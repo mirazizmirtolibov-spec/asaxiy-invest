@@ -910,6 +910,12 @@
 :is(button, .btn, .store-link, [role="button"]):hover,
 :is(button, .btn, .store-link, [role="button"]):active { transform: none !important; }
 
+/* Unified typeface across navigation, controls and editorial content. */
+body,
+body :is(button, input, textarea, select, h1, h2, h3, h4, h5, h6, p, a, span, small, strong, em, b, li, label, summary, output, td, th, dt, dd) {
+  font-family: 'Manrope', Arial, sans-serif !important;
+}
+
 /* Landing page neutrals. Keep text on the photographic and teal surfaces white. */
 .home-page { --ink: #0F2928; }
 .home-page :is(.rv-business, .rv-download, .contact-box, .rv-process-art) {
