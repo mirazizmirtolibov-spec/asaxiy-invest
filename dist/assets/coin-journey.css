@@ -3,7 +3,6 @@
   z-index: 3;
   background: #fff;
   overflow-x: clip;
-  padding-bottom: clamp(24px, 3vw, 52px);
 }
 .coin-journey + .rv-statement { padding-top: clamp(20px, 3.2vw, 52px); }
 @media (prefers-reduced-motion: no-preference) {
@@ -13,7 +12,8 @@
   --coin-width: min(19%, 248px);
   --arc-step: clamp(18px, 4.2vw, 74px);
   width: min(94%, 1450px);
-  height: 445svh;
+  --coin-arc-top: 405svh;
+  height: calc(var(--coin-arc-top) + clamp(90px, 18vw, 245px));
   margin-inline: auto;
   position: relative;
 }
@@ -46,12 +46,12 @@
 .coin-journey__resting {
   z-index: var(--arc-layer);
   left: var(--arc-x);
-  top: calc(91.5% + var(--arc-drop) * var(--arc-step));
+  top: calc(var(--coin-arc-top) + var(--arc-drop) * var(--arc-step));
   transform: translate(-50%, -50%) rotate(var(--arc-angle));
 }
 .coin-journey__coin {
   left: var(--coin-x, 50%);
-  top: var(--coin-y, 91.5%);
+  top: var(--coin-y, var(--coin-arc-top));
   transform: translate(-50%, -50%) scale(var(--coin-scale, 1));
 }
 @media (prefers-reduced-motion: no-preference) {

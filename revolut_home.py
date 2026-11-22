@@ -11,7 +11,7 @@ def make_home(MARK, BRAND, AR, ICONS, download_badges, faq, contact, *, opening,
 <section class="rv-sharia" id="shariat"><div class="wrap rv-sharia-grid"><div class="reveal"><h2>Qadriyatingizga mos sarmoya</h2><p>Pulni qayerga kiritish bilan birga, undan daromad qanday olinishi ham muhim. Asaxiy Investda sarmoya real savdoga bog‘lanadi, shartnomalar esa Islom moliyasi tamoyillari asosida tuziladi.</p><p>Mezon Kengashi mutaxassislari shartnomalarimizni tekshirgan va AAOIFI standartlariga muvofiqlik sertifikatini bergan. Sertifikat bilan tanishib, aynan qaysi shartnomalar ko‘rib chiqilganini bilib olishingiz mumkin.</p><a href="/shariy-kengash/" class="btn rv-black">Shar’iy kengash bilan tanishing</a></div><a class="rv-certificate" href="/assets/mezon-certificate.webp" target="_blank" rel="noopener" aria-label="Mezon Kengashi muvofiqlik sertifikatini katta hajmda ochish"><img src="/assets/mezon-certificate.webp" alt="Mezon Kengashi tomonidan berilgan MK2601 muvofiqlik sertifikati" width="4960" height="7014" loading="lazy"><span>Sertifikatni ko‘rish ↗</span></a></div></section>
 {'' if coin_story else partners}
 <section class="faq rv-faq section" id="faq"><div class="wrap"><div class="rv-center-heading"><span class="rv-kicker">Ongli qaror savoldan boshlanadi</span><h2>So‘rashingiz tabiiy.</h2><p>Sarmoya haqida tushunarsiz joy qolmasin.</p></div>{faq()}</div></section>
-<section class="home-calculator" aria-label="Sarmoya kalkulyatori"><div class="wrap">{calculator}</div></section>
+{calculator}
 <section class="rv-download rv-download--qr" id="ilovani-yuklash" aria-labelledby="download-title">
   <div class="wrap">
     <div class="rv-center-heading">
