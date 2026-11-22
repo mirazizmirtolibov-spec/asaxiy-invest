@@ -124,8 +124,13 @@ def save(route,title,body,home=False):
  if home: html=html.replace('</head>', ''.join('<link rel="preload" as="image" href="/assets/'+n+'-fast.jpg">' for n in ['city-life','goal-home','goal-family'])+'</head>')
  html=html.replace('↗','<svg class="arrow-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
  html=html.replace('</head>', '<link rel="stylesheet" href="/assets/site-navigation.css?v=2"></head>')
+ if route == 'coin-preview':
+  html = html.replace('</head>', '<meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/coin-journey.css"><script src="/assets/coin-journey.js" defer></script></head>')
  path.write_text(html)
 save('', 'Birga o‘sadigan kelajak',HOME,True)
+from coin_journey import render_coin_journey
+coin_preview = render_coin_journey(MARK)
+save('coin-preview', 'Coin animatsiyasi', HOME.replace(PHONE_REVEAL, PHONE_REVEAL + coin_preview, 1), True)
 for route,(title,body) in PAGES.items():save(route,title,body)
 (D/'404.html').write_text('<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/assets/style.css?v=71"><title>Sahifa topilmadi — Asaxiy Invest</title><main class="wrap section"><p class="eyebrow">404</p><h1 style="font-size:clamp(50px,8vw,100px);margin:40px 0">Bu sahifa<br>topilmadi.</h1><a class="btn" href="/">Bosh sahifaga qaytish ↗</a></main></html>')
 (D/'assets/favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-250 -180 2793 2846"><rect x="-250" y="-180" width="2793" height="2846" rx="450" fill="#007c7c"/><path fill="white" d="M1934.68 2462.62l357.66 -162.62 -844.25 -1836.12 -217.92 464.96 704.92 1533.78 -0.42 0zm-1777.49 -455.81c31.61,-13.72 148.9,-102.72 324.4,-173.42 68.61,-27.04 157.2,-56.15 225.82,-72.37l641.29 -1408.19 -428.36 0 -750.66 1626.95c-4.99,9.56 -9.99,18.3 -12.47,27.03l-0.02 0zm-157.2 309.01l367.64 169.68c155.55,-184.24 511.54,-275.74 730.3,-274.08 389.68,2.91 544.81,96.89 631.31,136.83l-220.41 -476.61c-507.8,-115.62 -999.79,-2.91 -1377,321.48 -22.87,18.71 -126.84,107.71 -131.83,122.27l-0.01 0.42zm899.97 -675.82c0,87.34 99.81,60.3 124.34,60.3 71.11,0 111.46,-7.9 195.05,3.74 64.47,8.32 147.23,34.51 182.57,-38.69 22.87,-53.23 -12.47,-98.56 -40.76,-160.96l-139.31 -301.09c-35.35,-47.83 -111.46,-48.24 -141.83,25.79 -24.96,57.8 -180.07,378.03 -180.07,410.48l0 0.42z"/></svg>')
