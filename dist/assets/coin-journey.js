@@ -4,6 +4,7 @@
 
   const stage = canvas.querySelector('.coin-journey__stage');
   const coin = stage.querySelector('.coin-journey__coin');
+  const chapters = [...stage.querySelectorAll('.coin-journey__chapter')];
   const reveal = document.querySelector('.rv-phone-reveal-stage');
   const logoVariants = [...document.querySelectorAll('#header .brand-logo')];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -27,13 +28,15 @@
     const stageBounds = stage.getBoundingClientRect();
     const height = stageBounds.height;
     const scroll = -bounds.top;
-    const entrance = ease((scroll + height * .82) / (height * .82));
-    // Hold on the left while the future copy is read, then join the arc.
-    const holdEnd = height * .48;
+    const arrivalLead = height * .16;
+    const entrance = ease((scroll + height * .72) / (height * .56));
+    const chapterDistance = height * .55;
+    const holdEnd = chapterDistance * chapters.length;
     const arcOffset = bounds.height * .875;
     const dockAt = Math.max(holdEnd + 1, arcOffset - height * .64);
     const docking = ease((scroll - holdEnd) / (dockAt - holdEnd));
     const showcaseScale = 1.24;
+    const revealScale = .78;
     const visibleLogo = logoVariants.find(logo => logo.getClientRects().length);
     const logoLeft = visibleLogo?.getBoundingClientRect().left ?? bounds.left;
     // The visible metal spans about 89% of the original square PNG.
@@ -42,19 +45,28 @@
     const entryX = startX + (showcaseX - startX) * entrance;
     const arcX = bounds.width / 2;
     const arcY = bounds.top + arcOffset - stageBounds.top;
-    const scale = showcaseScale * (.5 + .5 * entrance);
+    const scale = revealScale + (showcaseScale - revealScale) * entrance;
     const revealCopy = Number(reveal?.style.getPropertyValue('--reveal-copy-opacity') || 0);
     const peek = ease((revealCopy - .38) / .60);
-    const startDiameter = coin.offsetWidth * showcaseScale * .5 * .89;
+    const startDiameter = coin.offsetWidth * revealScale * .89;
     const parkedOffset = startDiameter * .30;
     const revealBottom = reveal?.getBoundingClientRect().bottom ?? bounds.top;
     const parkedY = Math.min(bounds.top + parkedOffset, revealBottom + startDiameter * (.55 - .25 * peek));
-    const entryY = parkedY - stageBounds.top + (height * .52 - parkedOffset) * entrance
-      + Math.max(0, scroll);
+    const showcaseY = height * (innerWidth <= 680 ? .28 : .52);
+    const entryY = parkedY - stageBounds.top + (showcaseY - parkedOffset - arrivalLead) * entrance
+      + Math.max(0, scroll + arrivalLead);
 
     coin.style.setProperty('--coin-x', entryX + (arcX - entryX) * docking + 'px');
     coin.style.setProperty('--coin-y', entryY + (arcY - entryY) * docking + 'px');
     coin.style.setProperty('--coin-scale', scale + (1 - scale) * docking);
+
+    for (const [index, chapter] of chapters.entries()) {
+      const progress = (scroll - chapterDistance * index) / chapterDistance;
+      const fadeIn = ease((progress + (index === 0 ? .10 : 0)) / .22);
+      const fadeOut = ease((progress - .78) / .22);
+      chapter.style.setProperty('--chapter-opacity', fadeIn * (1 - fadeOut));
+      chapter.style.setProperty('--chapter-shift', (1 - fadeIn - fadeOut) * 22 + 'px');
+    }
   }
 
   function requestDraw() {

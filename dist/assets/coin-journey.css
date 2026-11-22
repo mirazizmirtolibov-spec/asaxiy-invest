@@ -12,7 +12,7 @@
   --coin-width: min(19%, 248px);
   --arc-step: clamp(18px, 4.2vw, 74px);
   width: min(94%, 1450px);
-  height: clamp(1320px, 225svh, 2280px);
+  height: 470svh;
   margin-inline: auto;
   position: relative;
 }
@@ -44,11 +44,50 @@
   top: var(--coin-y, 87.5%);
   transform: translate(-50%, -50%) scale(var(--coin-scale, 1));
 }
-@media (max-width: 620px) {
-  .coin-journey__canvas { height: clamp(1080px, 185svh, 1650px); }
+.coin-journey__copy {
+  color: #101b1e;
 }
-@media (prefers-reduced-motion: reduce) {
-  .coin-journey__canvas { height: clamp(300px, 76vw, 490px); }
-  .coin-journey__resting,
-  .coin-journey__coin { top: calc(52% + var(--arc-drop, 0) * var(--arc-step)); }
+.coin-journey__chapter h2 {
+  margin: 0 0 .38em;
+  font-size: clamp(2rem, 3.65vw, 3.65rem);
+  line-height: 1.04;
+  letter-spacing: -.04em;
+}
+.coin-journey__chapter p {
+  margin: 0;
+  font-size: clamp(1rem, 1.35vw, 1.3rem);
+  line-height: 1.5;
+}
+.coin-journey__canvas.is-animated .coin-journey__copy {
+  display: grid;
+  position: absolute;
+  left: 49%;
+  right: 5%;
+  top: 52%;
+  transform: translateY(-50%);
+}
+.coin-journey__canvas.is-animated .coin-journey__chapter {
+  grid-area: 1 / 1;
+  align-self: center;
+  opacity: var(--chapter-opacity, 0);
+  transform: translateY(var(--chapter-shift, 0px));
+  pointer-events: none;
+}
+.coin-journey__canvas:not(.is-animated) {
+  height: auto;
+  padding: clamp(210px, 29vw, 420px) 5% 2rem;
+}
+.coin-journey__canvas:not(.is-animated) .coin-journey__stage { position: static; }
+.coin-journey__canvas:not(.is-animated) .coin-journey__coin { z-index: 4; }
+.coin-journey__canvas:not(.is-animated) :is(.coin-journey__coin, .coin-journey__resting) {
+  top: calc(clamp(80px, 12vw, 185px) + var(--arc-drop, 0) * var(--arc-step));
+}
+.coin-journey__canvas:not(.is-animated) .coin-journey__copy {
+  display: grid;
+  gap: 2rem;
+}
+@media (max-width: 680px) {
+  .coin-journey__canvas.is-animated .coin-journey__copy { left: 5%; right: 5%; top: 61%; }
+  .coin-journey__chapter h2 { font-size: clamp(1.55rem, 5.8vw, 2rem); }
+  .coin-journey__chapter p { line-height: 1.42; }
 }

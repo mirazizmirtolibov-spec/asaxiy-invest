@@ -1,3 +1,20 @@
+from html import escape
+
+
+COPY = (
+    ("Siz sarmoya kiritasiz. Jarayon shu yerdan boshlanadi.",
+     "Asaxiy Invest orqali kiritgan mablag‘ingiz shirkat kapitaliga hissa sifatida qo‘shiladi. Shu tariqa siz kommandit shirkatning ishtirokchisiga aylanasiz."),
+    ("Sarmoyalar birlashadi.",
+     "Siz va boshqa investorlar kiritgan mablag‘lar umumiy kapitalni shakllantiradi. Shirkat ushbu mablag‘larni birgalikda boshqarib, savdo faoliyatini moliyalashtirishga yo‘naltiradi."),
+    ("Mablag‘ingiz real savdoga yo‘naltiriladi.",
+     "Yig‘ilgan kapital real mahsulotlar bilan bog‘liq savdo faoliyatini moliyalashtirish uchun ishlatiladi. Bu faoliyat Islomiy moliya tamoyillariga muvofiq, savdo qilishga ruxsat etilgan mahsulotlar asosida olib boriladi."),
+    ("Mahsulotlar sotiladi. Daromad shu yerdan keladi.",
+     "Mahsulotlar xaridorlarga sotiladi va savdodan tushum kelib tushadi. Tushumlar hamda xarajatlar hisobga olinib, shirkatning haqiqiy moliyaviy natijasi aniqlanadi."),
+    ("Foydadan sizning ulushingiz hisoblanadi.",
+     "Foyda olingan taqdirda, sizga tegishli qism kelishilgan shartlar, kiritgan sarmoyangiz miqdori va uning aylanmada bo‘lgan muddatiga qarab hisoblanadi. Hisoblangan foydani olish yoki qayta sarmoya qilish imkoniyati mavjud."),
+)
+
+
 def render_coin_journey():
     asset = '/assets/coin-single-original.png'
     arc_positions = [(12, 1.75, -33, 1), (23.6, 1, -26, 2), (36.8, .25, -11, 3),
@@ -7,12 +24,17 @@ def render_coin_journey():
         f'style="--arc-x:{x}%;--arc-drop:{drop};--arc-angle:{angle}deg;--arc-layer:{layer}">'
         for x, drop, angle, layer in arc_positions
     )
+    chapters = ''.join(
+        f'<article class="coin-journey__chapter"><h2>{escape(title)}</h2><p>{escape(description)}</p></article>'
+        for title, description in COPY
+    )
     return f'''
     <section class="coin-journey" aria-label="Sarmoya sayohati">
-      <div class="coin-journey__canvas" aria-hidden="true">
+      <div class="coin-journey__canvas">
         {arc}
         <div class="coin-journey__stage">
           <img class="coin-journey__coin" src="{asset}" alt="" width="1024" height="1024">
+          <div class="coin-journey__copy">{chapters}</div>
         </div>
       </div>
     </section>'''
