@@ -18,9 +18,11 @@
     frame = 0;
     const rect = canvas.getBoundingClientRect();
     const diameter = coin.offsetWidth * .89; // The original PNG has transparent padding.
-    const routeStart = rect.top + start.y / 1000 * rect.height;
-    const startLine = innerHeight - diameter * .25;
-    const travel = (end.y - start.y) / 1000 * rect.height + startLine - innerHeight * .66;
+    const parkedOffset = diameter * .30;
+    const routeStart = rect.top + parkedOffset;
+    const routeHeight = end.y / 1000 * rect.height - parkedOffset;
+    const startLine = innerHeight - diameter / 2 - 2;
+    const travel = routeHeight + startLine - innerHeight * .66;
     const target = reducedMotion.matches ? 1 : clamp((startLine - routeStart) / travel);
     position ??= target;
     const dt = Math.min(34, time - (previousTime ?? time - 16));
@@ -32,13 +34,15 @@
     const revealOpacity = Number(revealStage?.style.getPropertyValue('--reveal-copy-opacity') || 0);
     const entrance = clamp((revealOpacity - .38) / .60);
     const rise = entrance * entrance * (3 - 2 * entrance);
-    const entryY = (innerHeight + diameter * (.55 - rise * .25) - rect.top) / rect.height * 1000;
-    const vertical = position === 0 ? Math.min(point.y, entryY) : point.y;
+    const revealBottom = Math.min(innerHeight, revealStage?.getBoundingClientRect().bottom ?? innerHeight);
+    const entryOffset = revealBottom + diameter * (.55 - rise * .25) - rect.top;
+    const routeOffset = parkedOffset + (point.y - start.y) / (end.y - start.y) * routeHeight;
+    const vertical = position === 0 ? Math.min(parkedOffset, entryOffset) : routeOffset;
     const settle = clamp((position - .83) / .17);
     const upright = settle * settle * (3 - 2 * settle);
     const roll = (point.x - start.x) * .22 * (1 - upright);
     coin.style.setProperty('--coin-x', point.x / 10 + '%');
-    coin.style.setProperty('--coin-y', vertical / 10 + '%');
+    coin.style.setProperty('--coin-y', vertical + 'px');
     coin.style.setProperty('--coin-angle', roll + 'deg');
     if (position !== target) requestDraw();
   }
