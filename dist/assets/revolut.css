@@ -1111,3 +1111,79 @@ body :is(button, input, textarea, select, h1, h2, h3, h4, h5, h6, p, a, span, sm
   -webkit-backdrop-filter: blur(5px) !important;
   backdrop-filter: blur(5px) !important;
 }
+.home-page .site-header.scrolled.over-image-content:not(.over-phone-reveal):not(.menu-open) {
+  background: rgb(255 255 255 / .79);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+/* App download: two store options around the cropped app screen. */
+.rv-download.rv-download--qr {
+  padding-top: clamp(62px, 8vw, 118px);
+}
+.rv-download--qr > .wrap {
+  max-width: 1540px;
+  padding-inline: clamp(20px, 5vw, 92px);
+}
+.rv-download--qr .rv-center-heading h2 {
+  margin: 0;
+  color: #0b2b2b;
+  font-size: clamp(2.45rem, 5.55vw, 6rem);
+  line-height: 1.02;
+}
+.rv-download--qr .rv-center-heading p {
+  max-width: 680px;
+  margin: clamp(20px, 2.5vw, 42px) auto 0;
+}
+.rv-download-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.12fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 5vw, 88px);
+  margin-top: clamp(23px, 3vw, 50px);
+}
+.rv-download-phone {
+  align-self: end;
+  aspect-ratio: 1 / 1.06;
+  overflow: hidden;
+}
+.rv-download-phone img { display: block; width: 100%; height: auto; }
+.rv-download-option {
+  display: grid;
+  justify-items: center;
+  gap: clamp(16px, 3.3vw, 52px);
+}
+.rv-download-qr {
+  display: block;
+  width: min(100%, clamp(96px, 13vw, 190px));
+  height: auto;
+  aspect-ratio: 1;
+}
+.rv-download-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.1vw, 16px);
+  width: min(100%, 245px);
+  min-height: 48px;
+  padding: clamp(8px, 1vw, 13px);
+  border-radius: 12px;
+  background: #000;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.rv-download-badge svg { width: clamp(21px, 2.9vw, 39px); height: auto; flex: none; }
+.rv-download-badge small, .rv-download-badge strong { display: block; line-height: 1.1; }
+.rv-download-badge small { font-size: clamp(10px, 1.15vw, 16px); }
+.rv-download-badge strong { font-size: clamp(13px, 1.6vw, 23px); }
+.rv-download-badge:focus-visible { outline: 3px solid #007c7c; outline-offset: 4px; }
+@media (max-width: 680px) {
+  .rv-download-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 14px;
+  }
+  .rv-download-phone { grid-column: 1 / -1; grid-row: 2; width: min(84%, 340px); justify-self: center; }
+  .rv-download-option { gap: 12px; }
+  .rv-download-badge { max-width: 185px; }
+}

@@ -51,6 +51,9 @@
     ...hero.querySelectorAll('.rv-hero-content h1, .rv-hero-copy p, .rv-hero-copy .btn'),
     ...stage.querySelectorAll('.rv-phone-reveal-copy'),
   ];
+  const headerImages = [device, ...document.querySelectorAll(
+    '.rv-hero-photo, .coin-journey__coin, .coin-journey__resting, .rv-download-phone'
+  )];
   let queued = false;
   const clamp = value => Math.max(0, Math.min(1, value));
   const update = () => {
@@ -84,8 +87,15 @@
         const content = element.getBoundingClientRect();
         return content.top < bounds.bottom && content.bottom > bounds.top;
       });
+      const overlapsImage = headerImages.some(element => {
+        const image = element.getBoundingClientRect();
+        return image.width > 0 && image.height > 0 &&
+          image.top < bounds.bottom && image.bottom > bounds.top &&
+          image.left < bounds.right && image.right > bounds.left;
+      });
       header.classList.toggle('over-phone-reveal', overDarkScene);
-      header.classList.toggle('over-reveal-content', overDarkScene && (overlapsContent || rect.bottom < bounds.bottom));
+      header.classList.toggle('over-reveal-content', overDarkScene && (overlapsContent || overlapsImage || rect.bottom < bounds.bottom));
+      header.classList.toggle('over-image-content', overlapsImage);
     }
   };
   const request = () => {

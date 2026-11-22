@@ -16,6 +16,21 @@ ICONS={
 'apple':'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 12.8c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.1-1.7-1.3-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.8-.8-1.5 0-2.8.9-3.6 2.2-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.8-.7 1.3 0 1.7.7 2.9.6 1.2 0 1.9-1 2.6-2 .8-1.1 1.2-2.2 1.2-2.3-.1 0-2.3-.9-2.3-3.4ZM15.2 6.3c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.6-1.1 1.7-1 2.8 1 .1 2.1-.5 2.7-1.2Z"/></svg>'}
 APP='https://apps.apple.com/uz/app/asaxiy-invest/id6741020869'
 PLAY='https://play.google.com/store/apps/details?id=uz.asaxiy.invest'
+PLAY_BADGE_ICON = '''<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#00d7ff" d="M4 2.4C3.4 3 3 3.8 3 5v22c0 1.2.4 2 1 2.6L18 16Z"/><path fill="#00c67b" d="M4 2.4c.9-.7 2-.8 3.2-.1L24 12l-6 4Z"/><path fill="#ffca00" d="m24 12 4.2 2.4c1.7 1 1.7 2.2 0 3.2L24 20l-6-4Z"/><path fill="#ff3851" d="M4 29.6c.9.7 2 .8 3.2.1L24 20l-6-4Z"/></svg>'''
+
+def download_option(url, qr, label, store, icon):
+ return f'''<div class="rv-download-option">
+  <img class="rv-download-qr" src="/assets/{qr}" alt="{store} uchun QR-kod" width="180" height="180" loading="lazy">
+  <a class="rv-download-badge" href="{url}" target="_blank" rel="noopener"
+     aria-label="Asaxiy Invest ilovasini {store} orqali yuklab olish">
+    {icon}<span><small>{label}</small><strong>{store}</strong></span>
+  </a>
+ </div>'''
+
+DOWNLOAD_BADGES = (
+ download_option(APP, 'download-app-store-qr.svg', 'Download on the', 'App Store', ICONS['apple']),
+ download_option(PLAY, 'download-google-play-qr.svg', 'GET IT ON', 'Google Play', PLAY_BADGE_ICON),
+)
 def stores():
  return f'<div class="store-links"><a class="store-link" href="{APP}" target="_blank" rel="noopener">{ICONS["apple"]}<span><small>iPhone uchun</small>App Store</span>{AR}</a><a class="store-link" href="{PLAY}" target="_blank" rel="noopener">{ICONS["play"]}<span><small>Android uchun</small>Google Play</span>{AR}</a></div>'
 HEADER=f'''<a class="skip" href="#main">Asosiy mazmunga o‘tish</a><header class="site-header" id="header"><div class="nav-inner"><a href="/" aria-label="Asaxiy Invest — bosh sahifa">{BRAND}</a><nav class="nav-links" id="main-nav" aria-label="Asosiy menyu"><a href="/qanday-ishlaydi/">Qanday ishlaydi</a><a href="/bizneslar/">Mablag‘ yo‘nalishlari</a><a href="/shariy-kengash/">Shar’iy kengash</a></nav><div class="nav-actions"><span class="lang" lang="uz">UZ</span><a class="btn" href="/ilova/">Ilovani yuklash {AR}</a><button class="menu-toggle" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="main-nav"><span></span></button></div></div></header>'''
@@ -76,7 +91,7 @@ for i,o in enumerate(STORIES):
 from revolut_home import make_home
 from coin_journey import render_coin_journey
 PHONE_REVEAL = '''<section class="rv-phone-reveal" aria-label="Sarmoya real bizneslar bilan bog‘lanadi"><div class="rv-phone-reveal-stage"><div class="rv-phone-reveal-copy rv-phone-reveal-copy-left"><p>Real<br> bizneslarga<br> <em>sarmoya<br> kiriting</em></p></div><div class="rv-phone-reveal-device"><img src="/assets/hero-phone.png" alt="Asaxiy Invest ilovasidagi hisob va sarmoya holati" width="1039" height="2048" loading="eager"></div><p class="rv-phone-reveal-copy rv-phone-reveal-copy-right">Sarmoyangiz ortida real mahsulotlar va savdo jarayonlari turadi. Asaxiy Invest bu faoliyatni tashkil etadi, siz esa sarmoyangiz holatini ilovada kuzatib borasiz.</p></div></section>'''
-HOME = make_home(MARK, BRAND, AR, ICONS, stores, faq, contact, coin_story=True)
+HOME = make_home(MARK, BRAND, AR, ICONS, DOWNLOAD_BADGES, faq, contact, coin_story=True)
 HOME = HOME.replace('\n<section class="rv-statement"', '\n' + PHONE_REVEAL + render_coin_journey() + '\n<section class="rv-statement"', 1)
 
 from for_business import make_business
