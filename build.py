@@ -125,7 +125,7 @@ def save(route,title,body,home=False):
  html=html.replace('↗','<svg class="arrow-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
  html=html.replace('</head>', '<link rel="stylesheet" href="/assets/site-navigation.css?v=2"></head>')
  if route == 'coin-preview':
-  html = html.replace('</head>', '<meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/coin-journey.css?v=6"><script src="/assets/coin-journey.js?v=6" defer></script></head>')
+  html = html.replace('</head>', '<meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/coin-journey.css?v=7"><script src="/assets/coin-journey.js?v=7" defer></script></head>')
  path.write_text(html)
 save('', 'Birga o‘sadigan kelajak',HOME,True)
 from coin_journey import render_coin_journey

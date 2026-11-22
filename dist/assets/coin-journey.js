@@ -2,49 +2,48 @@
   const canvas = document.querySelector('.coin-journey__canvas');
   if (!canvas) return;
 
-  const path = canvas.querySelector('.coin-journey__path');
-  const coin = canvas.querySelector('.coin-journey__coin');
-  const revealStage = document.querySelector('.rv-phone-reveal-stage');
+  const stage = canvas.querySelector('.coin-journey__stage');
+  const coin = stage.querySelector('.coin-journey__coin');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const length = path.getTotalLength();
-  const start = path.getPointAtLength(0);
-  const end = path.getPointAtLength(length);
-  let position;
   let frame = 0;
-  let previousTime;
-  const clamp = value => Math.max(0, Math.min(1, value));
 
-  function draw(time = performance.now()) {
+  function ease(value) {
+    const progress = Math.max(0, Math.min(1, value));
+    return progress * progress * (3 - 2 * progress);
+  }
+
+  function draw() {
     frame = 0;
-    const rect = canvas.getBoundingClientRect();
-    const diameter = coin.offsetWidth * .89; // The original PNG has transparent padding.
-    const parkedOffset = diameter * .30;
-    const routeStart = rect.top + parkedOffset;
-    const routeHeight = end.y / 1000 * rect.height - parkedOffset;
-    const startLine = innerHeight - diameter / 2 - 2;
-    const travel = routeHeight + startLine - innerHeight * .66;
-    const target = reducedMotion.matches ? 1 : clamp((startLine - routeStart) / travel);
-    position ??= target;
-    const dt = Math.min(34, time - (previousTime ?? time - 16));
-    previousTime = time;
-    position += (target - position) * (1 - Math.exp(-dt / 185));
-    if (Math.abs(target - position) < .0003 || reducedMotion.matches) position = target;
+    const animate = !reducedMotion.matches;
+    canvas.classList.toggle('is-animated', animate);
+    if (!animate) {
+      for (const name of ['--coin-x', '--coin-y', '--coin-scale']) coin.style.removeProperty(name);
+      return;
+    }
 
-    const point = path.getPointAtLength(length * position);
-    const revealOpacity = Number(revealStage?.style.getPropertyValue('--reveal-copy-opacity') || 0);
-    const entrance = clamp((revealOpacity - .38) / .60);
-    const rise = entrance * entrance * (3 - 2 * entrance);
-    const revealBottom = Math.min(innerHeight, revealStage?.getBoundingClientRect().bottom ?? innerHeight);
-    const entryOffset = revealBottom + diameter * (.55 - rise * .25) - rect.top;
-    const routeOffset = parkedOffset + (point.y - start.y) / (end.y - start.y) * routeHeight;
-    const vertical = position === 0 ? Math.min(parkedOffset, entryOffset) : routeOffset;
-    const settle = clamp((position - .83) / .17);
-    const upright = settle * settle * (3 - 2 * settle);
-    const roll = (point.x - start.x) * .22 * (1 - upright);
-    coin.style.setProperty('--coin-x', point.x / 10 + '%');
-    coin.style.setProperty('--coin-y', vertical + 'px');
-    coin.style.setProperty('--coin-angle', roll + 'deg');
-    if (position !== target) requestDraw();
+    const bounds = canvas.getBoundingClientRect();
+    const stageBounds = stage.getBoundingClientRect();
+    const height = stageBounds.height;
+    const scroll = -bounds.top;
+    const entrance = ease((scroll + height * .53) / (height * .53));
+    // Hold on the left while the future copy is read, then join the arc.
+    const holdEnd = height * .48;
+    const arcOffset = bounds.height * .875;
+    const dockAt = Math.max(holdEnd + 1, arcOffset - height * .64);
+    const docking = ease((scroll - holdEnd) / (dockAt - holdEnd));
+    const showcaseScale = 1.24;
+    const leftMargin = Math.max(innerWidth * .12, coin.offsetWidth * showcaseScale / 2 + 16);
+    const showcaseX = leftMargin - bounds.left;
+    const startX = -coin.offsetWidth / 2 - bounds.left;
+    const entryX = startX + (showcaseX - startX) * entrance;
+    const arcX = bounds.width / 2;
+    const arcY = bounds.top + arcOffset - stageBounds.top;
+    const showcaseY = Math.max(stageBounds.top, 0) - stageBounds.top + height * .52;
+    const scale = showcaseScale * (.5 + .5 * entrance);
+
+    coin.style.setProperty('--coin-x', entryX + (arcX - entryX) * docking + 'px');
+    coin.style.setProperty('--coin-y', showcaseY + (arcY - showcaseY) * docking + 'px');
+    coin.style.setProperty('--coin-scale', scale + (1 - scale) * docking);
   }
 
   function requestDraw() {
