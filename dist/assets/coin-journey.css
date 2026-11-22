@@ -22,6 +22,15 @@
   inset: 0;
   z-index: 4;
 }
+.coin-journey__start {
+  position: absolute;
+  top: clamp(210px, 29vw, 420px);
+  left: 0;
+}
+.coin-journey__canvas.is-animated .coin-journey__start {
+  /* Offset the site's 105px anchor padding to reveal the full first chapter. */
+  top: calc(18svh + 105px);
+}
 .coin-journey__canvas.is-animated .coin-journey__stage {
   position: sticky;
   inset: 0 auto auto;

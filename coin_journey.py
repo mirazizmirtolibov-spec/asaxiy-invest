@@ -44,6 +44,7 @@ def render_coin_journey():
     return f'''
     <section class="coin-journey" aria-label="Sarmoya sayohati">
       <div class="coin-journey__canvas">
+        <span class="coin-journey__start" id="sarmoya-jarayoni" aria-hidden="true"></span>
         {arc}
         <div class="coin-journey__stage">
           <img class="coin-journey__coin" src="{asset}" alt="" width="1024" height="1024">

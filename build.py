@@ -33,7 +33,7 @@ DOWNLOAD_BADGES = (
 )
 def stores():
  return f'<div class="store-links"><a class="store-link" href="{APP}" target="_blank" rel="noopener">{ICONS["apple"]}<span><small>iPhone uchun</small>App Store</span>{AR}</a><a class="store-link" href="{PLAY}" target="_blank" rel="noopener">{ICONS["play"]}<span><small>Android uchun</small>Google Play</span>{AR}</a></div>'
-HEADER=f'''<a class="skip" href="#main">Asosiy mazmunga o‘tish</a><header class="site-header" id="header"><div class="nav-inner"><a href="/" aria-label="Asaxiy Invest — bosh sahifa">{BRAND}</a><nav class="nav-links" id="main-nav" aria-label="Asosiy menyu"><a href="/qanday-ishlaydi/">Qanday ishlaydi</a><a href="/bizneslar/">Mablag‘ yo‘nalishlari</a><a href="/shariy-kengash/">Shar’iy kengash</a></nav><div class="nav-actions"><span class="lang" lang="uz">UZ</span><a class="btn" href="/ilova/">Ilovani yuklash {AR}</a><button class="menu-toggle" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="main-nav"><span></span></button></div></div></header>'''
+HEADER=f'''<a class="skip" href="#main">Asosiy mazmunga o‘tish</a><header class="site-header" id="header"><div class="nav-inner"><a href="/" aria-label="Asaxiy Invest — bosh sahifa">{BRAND}</a><nav class="nav-links" id="main-nav" aria-label="Asosiy menyu"><a href="/#sarmoya-jarayoni">Qanday ishlaydi?</a><a href="/shariy-kengash/">Shar’iy muvofiqlik</a><a href="__NAV_CALCULATOR__">Kalkulyator</a></nav><div class="nav-actions"><span class="lang" lang="uz">UZ</span><a class="btn" href="/ilova/">Ilovani yuklash {AR}</a><button class="menu-toggle" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="main-nav"><span></span></button></div></div></header>'''
 HEADER=HEADER.replace('/assets/asaxiy-logo-dark.svg','/assets/asaxiy-logo-teal.svg')
 FOOTER=f'''<footer class="site-footer"><div class="wrap">{CALCULATOR}<div class="footer-top"><div class="footer-brand"><a href="/" aria-label="Bosh sahifa">{BRAND}</a></div><div class="footer-columns"><div class="footer-col"><h3>Kompaniya</h3><a href="/biz-haqimizda/">Bizning hikoyamiz</a><a href="/tasir/">Jamiyatga ta’sir</a><a href="/aloqa/">Biz bilan aloqa</a></div><div class="footer-col"><h3>Sarmoyador uchun</h3><a href="/qanday-ishlaydi/">Qanday ishlaydi</a><a href="/shariy-kengash/">Shar’iy kengash</a><a href="/xavflar/">Xavflarni tushunish</a><a href="/hisobotlar/">Natijalar va hisobotlar</a><a href="#kalkulyator">Sarmoya kalkulyatori</a><a href="/savollar/">Savol-javob</a></div><div class="footer-col"><h3>Bizneslar uchun</h3><a href="/bizneslar-uchun/">Bizneslar uchun</a><a href="/bizneslar/">Biznes hikoyalari</a></div><div class="footer-col"><h3>Hujjatlar va aloqa</h3><a href="/hujjatlar/">Ommaviy oferta</a><a href="tel:+998785550522">+998 78 555 05 22</a><a href="mailto:support@asaxiyinvest.com">support@asaxiyinvest.com</a></div></div></div><div class="footer-line"><span>© 2026 Asaxiy Invest</span><a href="#top">Yuqoriga ↑</a></div><p class="footer-risk">Investitsiya tavakkalchilik bilan bog‘liq. Daromad hamda kiritilgan mablag‘ning saqlanishi kafolatlanmaydi. Qaror qabul qilishdan avval amaldagi shartnoma va xavflar bilan tanishing.</p></div><div class="footer-wordmark-window" aria-hidden="true"><div class="footer-wordmark">asaxiy invest</div></div></footer><div class="page-progress" aria-hidden="true"></div>'''
 from faq_content import FAQS, HOME_FAQ_NUMBERS
@@ -91,8 +91,9 @@ for i,o in enumerate(STORIES):
 from revolut_home import make_home
 from coin_journey import render_coin_journey
 PHONE_REVEAL = '''<section class="rv-phone-reveal" aria-label="Sarmoya real bizneslar bilan bog‘lanadi"><div class="rv-phone-reveal-stage"><div class="rv-phone-reveal-copy rv-phone-reveal-copy-left"><p>Real<br> bizneslarga<br> <em>sarmoya<br> kiriting</em></p></div><div class="rv-phone-reveal-device"><img src="/assets/hero-phone.png" alt="Asaxiy Invest ilovasidagi hisob va sarmoya holati" width="1039" height="2048" loading="eager"></div><div class="rv-phone-reveal-copy rv-phone-reveal-copy-right"><p>Sarmoyangiz ortida real mahsulotlar va savdo jarayonlari turadi. Asaxiy Invest bu faoliyatni tashkil etadi, siz esa sarmoyangiz holatini ilovada kuzatib borasiz.</p><a class="btn rv-phone-reveal-cta" href="#ilovani-yuklash">Ilovani yuklash</a></div></div></section>'''
-HOME = make_home(MARK, BRAND, AR, ICONS, DOWNLOAD_BADGES, faq, contact, coin_story=True)
-HOME = HOME.replace('\n<section class="rv-statement"', '\n' + PHONE_REVEAL + render_coin_journey() + '\n<section class="rv-statement"', 1)
+HOME = make_home(
+ MARK, BRAND, AR, ICONS, DOWNLOAD_BADGES, faq, contact,
+ opening=PHONE_REVEAL + render_coin_journey(), calculator=CALCULATOR, coin_story=True)
 
 from for_business import make_business
 PAGES['bizneslar-uchun']=('Bizneslar uchun',make_business(AR,ICONS))
@@ -106,7 +107,8 @@ def save(route,title,body,home=False):
  import hashlib
  motion_css=hashlib.sha256((D/'assets/revolut.css').read_bytes()).hexdigest()[:12]
  motion_js=hashlib.sha256((D/'assets/revolut.js').read_bytes()).hexdigest()[:12]
- html=f'''<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} — Asaxiy Invest</title><meta name="description" content="{desc}"><meta name="theme-color" content="#007c7c"><meta property="og:title" content="{title} — Asaxiy Invest"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:image" content="https://asaxiy-invest-hikoya.mirazizmirtolibov.chatgpt.site/assets/city-life.jpg"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="/assets/style.css?v=71"><link rel="stylesheet" href="/assets/revolut.css?v={motion_css}"><script src="/assets/app.js" defer></script><script src="/assets/revolut.js?v={motion_js}" defer></script></head><body id="top" class="{'home-page' if home else 'inner-page'}">{HEADER}{body}{FOOTER}</body></html>'''
+ footer = FOOTER.replace(CALCULATOR, '', 1) if home else FOOTER
+ html=f'''<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} — Asaxiy Invest</title><meta name="description" content="{desc}"><meta name="theme-color" content="#007c7c"><meta property="og:title" content="{title} — Asaxiy Invest"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:image" content="https://asaxiy-invest-hikoya.mirazizmirtolibov.chatgpt.site/assets/city-life.jpg"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="/assets/style.css?v=71"><link rel="stylesheet" href="/assets/revolut.css?v={motion_css}"><script src="/assets/app.js" defer></script><script src="/assets/revolut.js?v={motion_js}" defer></script></head><body id="top" class="{'home-page' if home else 'inner-page'}">{HEADER}{body}{footer}</body></html>'''
  if route=='qanday-ishlaydi':
   import re
   html=re.sub(r'<section class="next-section">.*?</section>', '', html, count=1, flags=re.S)
@@ -136,6 +138,14 @@ def save(route,title,body,home=False):
   html=html.replace('</head>', '<link rel="stylesheet" href="/assets/about.css?v=33"></head>')
   html=html.replace('Biznes hikoyalari va stock tasvirlar tushuntirish uchun tanlangan; ular haqiqiy hamkorlik yoki natijani tasdiqlamaydi.', 'Ushbu sahifadagi Asaxiy do‘konlari suratlari va tarixiy raqamlar manbalari yuqorida keltirilgan. Boshqa sahifalardagi namuna biznes hikoyalari haqiqiy hamkorlikni tasdiqlamaydi.')
  html=html.replace('href="/ilova/"', 'href="/#ilovani-yuklash"')
+ if 'id="kalkulyator"' in html:
+  calculator_href = '#kalkulyator'
+ elif 'id="murobaha-kalkulyator"' in html:
+  calculator_href = '#murobaha-kalkulyator'
+ else:
+  calculator_href = '/#kalkulyator'
+ html = html.replace('__NAV_CALCULATOR__', calculator_href)
+ if home: html = html.replace('href="/#sarmoya-jarayoni"', 'href="#sarmoya-jarayoni"')
  if home: html=html.replace('href="/#ilovani-yuklash"','href="#ilovani-yuklash"').replace('/assets/city-life.jpg"','/assets/city-life-fast.jpg"')
  if route not in ('biz-haqimizda','tasir','bizneslar-uchun'): html=html.replace('</head>','<script src="/assets/calculator.js?v=49" defer></script></head>')
  if home:
@@ -144,7 +154,7 @@ def save(route,title,body,home=False):
  html=html.replace('↗','<svg class="arrow-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
  html=html.replace('</head>', '<link rel="stylesheet" href="/assets/site-navigation.css?v=2"></head>')
  if home:
-  html = html.replace('</head>', '<link rel="stylesheet" href="/assets/coin-journey.css?v=12"><script src="/assets/coin-journey.js?v=12" defer></script></head>')
+  html = html.replace('</head>', '<link rel="stylesheet" href="/assets/coin-journey.css?v=13"><script src="/assets/coin-journey.js?v=12" defer></script></head>')
  if route == 'coin-preview':
   html = html.replace('</head>', '<meta name="robots" content="noindex"></head>')
  path.write_text(html)
