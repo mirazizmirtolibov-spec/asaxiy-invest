@@ -14,6 +14,19 @@ COPY = (
      "Foyda olingan taqdirda, sizga tegishli qism kelishilgan shartlar, kiritgan sarmoyangiz miqdori va uning aylanmada bo‘lgan muddatiga qarab hisoblanadi. Hisoblangan foydani olish yoki qayta sarmoya qilish imkoniyati mavjud."),
 )
 
+TITLE_ACCENTS = (
+    "sarmoya kiritasiz",
+    "birlashadi",
+    "real savdoga",
+    "Daromad",
+    "sizning ulushingiz",
+)
+
+
+def accent_title(title, phrase):
+    before, after = title.split(phrase, 1)
+    return f'{escape(before)}<span class="coin-journey__accent">{escape(phrase)}</span>{escape(after)}'
+
 
 def render_coin_journey():
     asset = '/assets/coin-single-original.png'
@@ -25,8 +38,8 @@ def render_coin_journey():
         for x, drop, angle, layer in arc_positions
     )
     chapters = ''.join(
-        f'<article class="coin-journey__chapter"><h2>{escape(title)}</h2><p>{escape(description)}</p></article>'
-        for title, description in COPY
+        f'<article class="coin-journey__chapter"><h2>{accent_title(title, phrase)}</h2><p>{escape(description)}</p></article>'
+        for (title, description), phrase in zip(COPY, TITLE_ACCENTS, strict=True)
     )
     return f'''
     <section class="coin-journey" aria-label="Sarmoya sayohati">
