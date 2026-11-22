@@ -829,7 +829,8 @@
   max-width: none;
   margin-top: 39svh;
   white-space: normal;
-  letter-spacing: normal;
+  letter-spacing: -.022em;
+  font-weight: 700;
   font-size: clamp(52px, 5vw, 82px);
   line-height: 1;
 }
