@@ -1253,3 +1253,6 @@ html:has(.rv-download--qr:target) { scroll-padding-top: var(--download-nav-heigh
   .rv-download--qr .rv-center-heading p { margin-top: 7px; }
   .rv-download-qr { width: min(100%, 64px); }
 }
+
+.home-page .rv-sharia + .rv-faq { padding-top: clamp(42px, 6vw, 80px); }
+.home-page .rv-download + .contact { padding-top: clamp(48px, 6vw, 90px); }
