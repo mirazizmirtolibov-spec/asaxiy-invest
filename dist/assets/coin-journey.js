@@ -32,7 +32,7 @@
     const entrance = ease((scroll + height * .72) / (height * .56));
     const chapterDistance = height * .55;
     const holdEnd = chapterDistance * chapters.length;
-    const arcOffset = bounds.height * .875;
+    const arcOffset = bounds.height * .915;
     const dockAt = Math.max(holdEnd + 1, arcOffset - height * .64);
     const docking = ease((scroll - holdEnd) / (dockAt - holdEnd));
     const showcaseScale = innerWidth <= 680 ? 1.46 : 1.58;
