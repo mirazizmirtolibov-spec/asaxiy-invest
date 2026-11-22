@@ -8,57 +8,39 @@
   height: clamp(940px, 155svh, 1500px);
   margin-inline: auto;
   position: relative;
-  perspective: 1100px;
 }
-.coin-journey__guide { display: none; }
-.coin-journey__coin {
-  --coin-depth: clamp(3px, .6vw, 7px);
+.coin-journey__guide {
   position: absolute;
-  width: 19.5%;
-  aspect-ratio: 1;
-  left: var(--coin-x);
-  top: var(--coin-y);
-  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+}
+.coin-journey__path { visibility: hidden; }
+.coin-journey__arc {
+  position: absolute;
+  left: 52.5%;
+  top: 87.5%;
+  width: 56%;
+  height: auto;
+  transform: translate(-56.2%, -38.4%);
   pointer-events: none;
 }
-.coin-journey__coin--moving { z-index: 1; }
-.coin-journey__solid {
-  width: 100%;
-  height: 100%;
-  position: relative;
-  transform-style: preserve-3d;
-  transform: rotateX(var(--coin-pitch, -7deg)) rotateY(var(--coin-yaw, 0deg)) rotateZ(var(--coin-angle));
+.coin-journey__canvas.is-rolling .coin-journey__arc {
+  clip-path: url(#coin-arc-empty-slot);
 }
-.coin-journey__edge,
-.coin-journey__face {
+.coin-journey__coin {
+  display: none;
   position: absolute;
-  inset: 0;
-  border-radius: 50%;
+  width: 20.5%;
+  height: auto;
+  left: var(--coin-x, 15.6%);
+  top: var(--coin-y, 1.6%);
+  opacity: var(--coin-visibility, 0);
+  transform: translate(-50%, -50%) rotate(var(--coin-angle, 0deg));
+  pointer-events: none;
 }
-.coin-journey__edge {
-  border: 1px solid #a69889;
-  background: repeating-conic-gradient(#776758 0deg 1deg, #ccbfb1 1deg 2.5deg);
-  box-shadow: 0 1px #a89988, 0 2px #938374, 0 3px #7c6b5e,
-    0 -1px #e1d3c2, 0 -2px #c4b5a4, 1px 0 #9e8e7e, -1px 0 #b9aa99;
-}
-.coin-journey__face {
-  display: grid;
-  place-items: center;
-  color: #786759;
-  background:
-    radial-gradient(circle, transparent 64%, #9b8c7b 64.5% 65%, #f8eddf 65.5% 66%, transparent 66.5% 68%, #a59888 68.5% 69%, #e7d8c6 69.5%),
-    linear-gradient(140deg, #f2e9db, #baa997 53%, #e6d9c9 76%, #a89988);
-  border: 1px solid #a69786;
-  box-shadow: inset 0 0 0 2px #eadfce, inset 0 0 0 4px #ab9b8a;
-  backface-visibility: hidden;
-}
-.coin-journey__face--front { transform: translateZ(var(--coin-depth)); }
-.coin-journey__face--back { transform: rotateY(180deg) translateZ(var(--coin-depth)); }
-.coin-journey__face svg {
-  width: 49%;
-  height: 49%;
-  filter: drop-shadow(0 1px 0 #fbf0e2) drop-shadow(0 -1px 0 #68594d);
-}
+.coin-journey__canvas.is-rolling .coin-journey__coin { display: block; }
 @media (max-width: 620px) {
   .coin-journey__canvas { height: clamp(770px, 135svh, 1150px); }
+  .coin-journey__arc { width: 76%; }
+  .coin-journey__coin { width: 27.8%; }
 }

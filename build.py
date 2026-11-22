@@ -125,11 +125,11 @@ def save(route,title,body,home=False):
  html=html.replace('↗','<svg class="arrow-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
  html=html.replace('</head>', '<link rel="stylesheet" href="/assets/site-navigation.css?v=2"></head>')
  if route == 'coin-preview':
-  html = html.replace('</head>', '<meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/coin-journey.css"><script src="/assets/coin-journey.js" defer></script></head>')
+  html = html.replace('</head>', '<meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/coin-journey.css?v=2"><script src="/assets/coin-journey.js?v=2" defer></script></head>')
  path.write_text(html)
 save('', 'Birga o‘sadigan kelajak',HOME,True)
 from coin_journey import render_coin_journey
-coin_preview = render_coin_journey(MARK)
+coin_preview = render_coin_journey()
 save('coin-preview', 'Coin animatsiyasi', HOME.replace(PHONE_REVEAL, PHONE_REVEAL + coin_preview, 1), True)
 for route,(title,body) in PAGES.items():save(route,title,body)
 (D/'404.html').write_text('<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/assets/style.css?v=71"><title>Sahifa topilmadi — Asaxiy Invest</title><main class="wrap section"><p class="eyebrow">404</p><h1 style="font-size:clamp(50px,8vw,100px);margin:40px 0">Bu sahifa<br>topilmadi.</h1><a class="btn" href="/">Bosh sahifaga qaytish ↗</a></main></html>')
