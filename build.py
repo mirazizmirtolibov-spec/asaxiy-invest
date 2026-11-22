@@ -1,6 +1,6 @@
 from pathlib import Path
 import json
-from calculator import CALCULATOR
+from calculator import CALCULATOR, HOME_CALCULATOR
 ROOT=Path(__file__).parent
 D=ROOT/'dist'
 MARK='<svg viewBox="0 0 2293 2486" fill="currentColor" aria-hidden="true"><path d="M1934.68 2462.62l357.66 -162.62 -844.25 -1836.12 -217.92 464.96 704.92 1533.78 -0.42 0zm-1777.49 -455.81c31.61,-13.72 148.9,-102.72 324.4,-173.42 68.61,-27.04 157.2,-56.15 225.82,-72.37l641.29 -1408.19 -428.36 0 -750.66 1626.95c-4.99,9.56 -9.99,18.3 -12.47,27.03l-0.02 0zm-157.2 309.01l367.64 169.68c155.55,-184.24 511.54,-275.74 730.3,-274.08 389.68,2.91 544.81,96.89 631.31,136.83l-220.41 -476.61c-507.8,-115.62 -999.79,-2.91 -1377,321.48 -22.87,18.71 -126.84,107.71 -131.83,122.27l-0.01 0.42zm899.97 -675.82c0,87.34 99.81,60.3 124.34,60.3 71.11,0 111.46,-7.9 195.05,3.74 64.47,8.32 147.23,34.51 182.57,-38.69 22.87,-53.23 -12.47,-98.56 -40.76,-160.96l-139.31 -301.09c-35.35,-47.83 -111.46,-48.24 -141.83,25.79 -24.96,57.8 -180.07,378.03 -180.07,410.48l0 0.42z"/></svg>'
@@ -93,7 +93,7 @@ from coin_journey import render_coin_journey
 PHONE_REVEAL = '''<section class="rv-phone-reveal" aria-label="Sarmoya real bizneslar bilan bog‘lanadi"><div class="rv-phone-reveal-stage"><div class="rv-phone-reveal-copy rv-phone-reveal-copy-left"><p>Real<br> bizneslarga<br> <em>sarmoya<br> kiriting</em></p></div><div class="rv-phone-reveal-device"><img src="/assets/hero-phone.png" alt="Asaxiy Invest ilovasidagi hisob va sarmoya holati" width="1039" height="2048" loading="eager"></div><div class="rv-phone-reveal-copy rv-phone-reveal-copy-right"><p>Sarmoyangiz ortida real mahsulotlar va savdo jarayonlari turadi. Asaxiy Invest bu faoliyatni tashkil etadi, siz esa sarmoyangiz holatini ilovada kuzatib borasiz.</p><a class="btn rv-phone-reveal-cta" href="#ilovani-yuklash">Ilovani yuklash</a></div></div></section>'''
 HOME = make_home(
  MARK, BRAND, AR, ICONS, DOWNLOAD_BADGES, faq, contact,
- opening=PHONE_REVEAL + render_coin_journey(), calculator=CALCULATOR, coin_story=True)
+ opening=PHONE_REVEAL + render_coin_journey(), calculator=HOME_CALCULATOR, coin_story=True)
 
 from for_business import make_business
 PAGES['bizneslar-uchun']=('Bizneslar uchun',make_business(AR,ICONS))
@@ -147,14 +147,14 @@ def save(route,title,body,home=False):
  html = html.replace('__NAV_CALCULATOR__', calculator_href)
  if home: html = html.replace('href="/#sarmoya-jarayoni"', 'href="#sarmoya-jarayoni"')
  if home: html=html.replace('href="/#ilovani-yuklash"','href="#ilovani-yuklash"').replace('/assets/city-life.jpg"','/assets/city-life-fast.jpg"')
- if route not in ('biz-haqimizda','tasir','bizneslar-uchun'): html=html.replace('</head>','<script src="/assets/calculator.js?v=49" defer></script></head>')
+ if route not in ('biz-haqimizda','tasir','bizneslar-uchun'): html=html.replace('</head>','<script src="/assets/calculator.js?v=50" defer></script></head>')
  if home:
   preload_images = ['city-life', 'goal-home']
   html=html.replace('</head>', ''.join('<link rel="preload" as="image" href="/assets/'+n+'-fast.jpg">' for n in preload_images)+'</head>')
  html=html.replace('↗','<svg class="arrow-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
  html=html.replace('</head>', '<link rel="stylesheet" href="/assets/site-navigation.css?v=2"></head>')
  if home:
-  html = html.replace('</head>', '<link rel="stylesheet" href="/assets/coin-journey.css?v=13"><script src="/assets/coin-journey.js?v=12" defer></script></head>')
+  html = html.replace('</head>', '<link rel="stylesheet" href="/assets/coin-journey.css?v=13"><script src="/assets/coin-journey.js?v=12" defer></script><link rel="stylesheet" href="/assets/calculator-panel.css?v=1"></head>')
  if route == 'coin-preview':
   html = html.replace('</head>', '<meta name="robots" content="noindex"></head>')
  path.write_text(html)

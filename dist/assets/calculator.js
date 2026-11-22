@@ -15,6 +15,7 @@ if(typeof document==='undefined')return;
 const form=document.querySelector('#investment-form');if(!form)return;
 const $=s=>document.querySelector(s),money=n=>Math.round(n).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ');
 const initial=$('#calc-initial'),monthly=$('#calc-monthly'),range=$('#calc-months'),number=$('#calc-months-number'),reinvest=$('#calc-reinvest'),error=$('#calc-error');
+const chartTicks=$('#calc-chart-ticks');
 const amount=el=>Number(el.value.replace(/\s/g,''));
 function invalid(el,message){el.setCustomValidity(message);el.setAttribute('aria-invalid','true');error.textContent=message;error.hidden=false;return false;}
 function render(){
@@ -23,26 +24,47 @@ function render(){
  if(!/^\d[\d\s]*$/.test(initial.value)||!Number.isSafeInteger(start)||start<200000||start>50000000000)return invalid(initial,'Boshlang‘ich sarmoyani 200 mingdan 50 milliard so‘mgacha kiriting.');
  if(!/^\d[\d\s]*$/.test(monthly.value)||!Number.isSafeInteger(extra)||extra<0||extra>50000000000)return invalid(monthly,'Oylik qo‘shimchani 0 dan 50 milliard so‘mgacha kiriting.');
  if(!Number.isInteger(months)||months<1||months>60)return invalid(number,'Muddatni 1 dan 60 oygacha kiriting.');
- range.style.setProperty('--calc-range-progress',((months-1)/59*100)+'%');
+ range?.style.setProperty('--calc-range-progress',((months-1)/59*100)+'%');
  document.querySelectorAll('[data-month-step]').forEach(b=>b.disabled=(months===1&&Number(b.dataset.monthStep)<0)||(months===60&&Number(b.dataset.monthStep)>0));
  const result=projectInvestment(start,extra,months,reinvest.checked);
- $('#calc-total').value=money(result.total);$('#calc-invested').textContent=money(result.invested)+' so‘m';$('#calc-profit').textContent='+'+money(result.profit)+' so‘m';$('#calc-yield').textContent=result.percentage.toLocaleString('uz-UZ',{maximumFractionDigits:2})+'%';
- $('#calc-status').textContent=months+' oy davomida · '+(reinvest.checked?'reinvestitsiya bilan':'foydani qayta kiritmasdan');$('#calc-chart-end').textContent=months+' oy';
+ $('#calc-invested').textContent=money(result.invested)+' so‘m';
+ $('#calc-profit').textContent='+'+money(result.profit)+' so‘m';
+ if(!chartTicks){
+  $('#calc-total').value=money(result.total);
+  $('#calc-yield').textContent=result.percentage.toLocaleString('uz-UZ',{maximumFractionDigits:2})+'%';
+  $('#calc-status').textContent=months+' oy davomida · '+(reinvest.checked?'reinvestitsiya bilan':'foydani qayta kiritmasdan');$('#calc-chart-end').textContent=months+' oy';
+ }
  const chart=$('#calc-chart');chart.replaceChildren();
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 520 190');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
- const top=Math.max(result.total,1)*1.08,bottom=Math.max(0,Math.min(start,result.invested)*.65),span=top-bottom;
+ const top=Math.max(result.total,1)*1.08,bottom=chartTicks?0:Math.max(0,Math.min(start,result.invested)*.65),span=top-bottom;
  const x=i=>8+i/months*504,y=v=>180-(v-bottom)/span*168;
  const path=key=>result.points.map((p,i)=>(i?'L':'M')+x(i).toFixed(2)+','+y(p[key]).toFixed(2)).join(' ');
  const add=(d,cls)=>{const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('class',cls);svg.append(p)};
- [44,108,180].forEach(v=>add('M8 '+v+'H512','calc-gridline'));
- add(path('total')+' L512 180 L8 180 Z','calc-area');add(path('invested'),'calc-capital-line');add(path('total'),'calc-total-line');
+ (chartTicks?[12,54,96,138,180]:[44,108,180]).forEach(v=>add('M8 '+v+'H512','calc-gridline'));
+ if(chartTicks){
+  const reverseCapital=result.points.map((p,i)=>'L'+x(i)+','+y(p.invested)).reverse().join(' ');
+  add(path('invested')+' L512 180 L8 180 Z','calc-area');
+  add(path('total')+' '+reverseCapital+' Z','calc-profit-area');
+  const intervals=Math.min(5,months);
+  const ticks=Array.from({length:intervals+1},(_,i)=>{
+   const month=Math.round(i*months/intervals);
+   const tick=document.createElement('span');
+   tick.style.left=(x(month)/520*100)+'%';
+   tick.textContent=month?month+' oy':'Bugun';
+   return tick;
+  });
+  chartTicks.replaceChildren(...ticks);
+ }else{
+  add(path('total')+' L512 180 L8 180 Z','calc-area');
+ }
+ add(path('invested'),'calc-capital-line');add(path('total'),'calc-total-line');
  const dot=document.createElementNS(ns,'circle');dot.setAttribute('cx','512');dot.setAttribute('cy',y(result.total));dot.setAttribute('r','4');dot.setAttribute('class','calc-endpoint');svg.append(dot);chart.append(svg);
  document.querySelectorAll('[data-calc-preset]').forEach(b=>{const active=amount($('#'+b.dataset.calcTarget))===Number(b.dataset.calcPreset);b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active))});
  chart.setAttribute('aria-label',months+' oyda kiritilgan mablag‘ '+money(result.invested)+' so‘m, taxminiy foyda '+money(result.profit)+' so‘m.');
  return true;
 }
-[initial,monthly].forEach(el=>{el.addEventListener('input',()=>{el.setCustomValidity('');el.removeAttribute('aria-invalid')});el.addEventListener('blur',()=>{if(/^\d[\d\s]*$/.test(el.value)&&Number.isSafeInteger(amount(el)))el.value=money(amount(el));render()})});
-range.addEventListener('input',()=>{number.value=range.value;render()});number.addEventListener('input',()=>{if(Number(number.value)>=1&&Number(number.value)<=60)range.value=number.value;render()});reinvest.addEventListener('change',render);
+[initial,monthly].forEach(el=>{el.addEventListener('input',()=>{el.setCustomValidity('');el.removeAttribute('aria-invalid');if(chartTicks&&el.value.trim())render()});el.addEventListener('blur',()=>{if(/^\d[\d\s]*$/.test(el.value)&&Number.isSafeInteger(amount(el)))el.value=money(amount(el));render()})});
+range?.addEventListener('input',()=>{number.value=range.value;render()});number.addEventListener('input',()=>{if(range&&Number(number.value)>=1&&Number(number.value)<=60)range.value=number.value;render()});reinvest.addEventListener('change',render);
 document.querySelectorAll('[data-calc-preset]').forEach(b=>b.addEventListener('click',()=>{$('#'+b.dataset.calcTarget).value=money(Number(b.dataset.calcPreset));render()}));
 document.querySelectorAll('[data-month-step]').forEach(b=>b.addEventListener('click',()=>{const value=Math.max(1,Math.min(60,(Number(number.value)||1)+Number(b.dataset.monthStep)));number.value=value;range.value=value;render()}));
 form.addEventListener('submit',e=>{e.preventDefault();if(!render())form.reportValidity()});
