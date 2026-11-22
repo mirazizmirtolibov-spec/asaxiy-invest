@@ -11,7 +11,7 @@
   --coin-width: min(19%, 248px);
   --arc-step: clamp(18px, 4.2vw, 74px);
   width: min(94%, 1450px);
-  height: clamp(1120px, 190svh, 1940px);
+  height: clamp(1320px, 225svh, 2280px);
   margin-inline: auto;
   position: relative;
 }
@@ -29,17 +29,18 @@
   pointer-events: none;
 }
 .coin-journey__resting {
+  z-index: var(--arc-layer);
   left: var(--arc-x);
   top: calc(87.5% + var(--arc-drop) * var(--arc-step));
   transform: translate(-50%, -50%) rotate(var(--arc-angle));
 }
 .coin-journey__coin {
-  z-index: 1;
-  left: var(--coin-x, 52.5%);
+  z-index: 4;
+  left: var(--coin-x, 50%);
   top: var(--coin-y, 87.5%);
   opacity: var(--coin-visibility, 1);
   transform: translate(-50%, -50%) rotate(var(--coin-angle, 0deg));
 }
 @media (max-width: 620px) {
-  .coin-journey__canvas { height: clamp(880px, 155svh, 1380px); }
+  .coin-journey__canvas { height: clamp(1080px, 185svh, 1650px); }
 }
