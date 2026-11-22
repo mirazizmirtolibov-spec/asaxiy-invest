@@ -154,7 +154,7 @@ def save(route,title,body,home=False):
  html=html.replace('↗','<svg class="arrow-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
  html=html.replace('</head>', '<link rel="stylesheet" href="/assets/site-navigation.css?v=2"></head>')
  if home:
-  html = html.replace('</head>', '<link rel="stylesheet" href="/assets/coin-journey.css?v=13"><script src="/assets/coin-journey.js?v=12" defer></script><link rel="stylesheet" href="/assets/calculator-panel.css?v=2"></head>')
+  html = html.replace('</head>', '<link rel="stylesheet" href="/assets/coin-journey.css?v=13"><script src="/assets/coin-journey.js?v=12" defer></script><link rel="stylesheet" href="/assets/calculator-panel.css?v=3"></head>')
  if route == 'coin-preview':
   html = html.replace('</head>', '<meta name="robots" content="noindex"></head>')
  path.write_text(html)
