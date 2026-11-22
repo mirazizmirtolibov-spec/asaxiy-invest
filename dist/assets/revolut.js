@@ -47,13 +47,6 @@
   const device = section.querySelector('.rv-phone-reveal-device');
   const header = document.querySelector('.home-page .site-header');
   const hero = document.querySelector('.home-page .rv-hero');
-  const headerOverlapTargets = [
-    ...hero.querySelectorAll('.rv-hero-content h1, .rv-hero-copy p, .rv-hero-copy .btn'),
-    ...stage.querySelectorAll('.rv-phone-reveal-copy'),
-  ];
-  const headerImages = [device, ...document.querySelectorAll(
-    '.rv-hero-photo, .coin-journey__coin, .coin-journey__resting, .rv-download-phone'
-  )];
   let queued = false;
   const clamp = value => Math.max(0, Math.min(1, value));
   const update = () => {
@@ -77,25 +70,13 @@
     stage.style.setProperty('--reveal-half-phone', (finalWidth / 2).toFixed(2) + 'px');
     stage.style.setProperty('--reveal-copy-opacity', copy.toFixed(3));
     stage.style.setProperty('--reveal-copy-shift', ((1 - copy) * 28).toFixed(1) + 'px');
+    stage.style.setProperty('--reveal-cta-visibility', copy > .1 ? 'visible' : 'hidden');
     if (header) {
       const bounds = header.getBoundingClientRect();
       const midpoint = (bounds.top + bounds.bottom) / 2;
       const overDarkScene = heroRect.bottom > midpoint ||
         (rect.top <= midpoint && rect.bottom > midpoint);
-      const overlapsContent = headerOverlapTargets.some(element => {
-        if (stage.contains(element) && copy === 0) return false;
-        const content = element.getBoundingClientRect();
-        return content.top < bounds.bottom && content.bottom > bounds.top;
-      });
-      const overlapsImage = headerImages.some(element => {
-        const image = element.getBoundingClientRect();
-        return image.width > 0 && image.height > 0 &&
-          image.top < bounds.bottom && image.bottom > bounds.top &&
-          image.left < bounds.right && image.right > bounds.left;
-      });
       header.classList.toggle('over-phone-reveal', overDarkScene);
-      header.classList.toggle('over-reveal-content', overDarkScene && (overlapsContent || overlapsImage || rect.bottom < bounds.bottom));
-      header.classList.toggle('over-image-content', overlapsImage);
     }
   };
   const request = () => {
@@ -104,4 +85,85 @@
   addEventListener('scroll', request, { passive: true });
   addEventListener('resize', request);
   update();
+})();
+
+(() => {
+  const header = document.querySelector('.home-page .site-header');
+  const main = document.querySelector('.home-page main');
+  if (!header || !main) return;
+
+  const targets = [...main.querySelectorAll('img, h1, h2, h3, p, .rv-kicker, .btn')];
+  const textRange = document.createRange();
+  let frame = 0;
+  const intersects = (a, b) => a.width > 0 && a.height > 0 &&
+    a.top < b.bottom && a.bottom > b.top && a.left < b.right && a.right > b.left;
+
+  function visible(element) {
+    for (let node = element; node && node !== main; node = node.parentElement) {
+      const style = getComputedStyle(node);
+      if (style.display === 'none' || style.visibility !== 'visible' || Number(style.opacity) < .05) return false;
+    }
+    return true;
+  }
+
+  function update() {
+    frame = 0;
+    const bounds = header.getBoundingClientRect();
+    const overlaps = targets.some(element => {
+      const box = element.closest('.rv-download-phone') ?? element;
+      if (!intersects(box.getBoundingClientRect(), bounds) || !visible(element)) return false;
+      if (element.tagName === 'IMG') return true;
+      textRange.selectNodeContents(element);
+      return [...textRange.getClientRects()].some(rect => intersects(rect, bounds));
+    });
+    header.classList.toggle('over-page-content', overlaps);
+  }
+
+  function request() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+  addEventListener('scroll', request, { passive: true });
+  addEventListener('resize', request);
+  request();
+})();
+
+(() => {
+  const sections = [...document.querySelectorAll('.home-page main > section, .home-page footer')];
+  if (!sections.length) return;
+  const header = document.querySelector('.home-page .site-header');
+  const readingLine = () => (header?.getBoundingClientRect().bottom ?? 0) + 2;
+
+  let width = innerWidth;
+  let density = devicePixelRatio;
+  let anchor;
+  let resizeFrame = 0;
+
+  function remember() {
+    if (resizeFrame || innerWidth !== width || devicePixelRatio !== density) return;
+    const line = readingLine();
+    const section = sections.find(node => {
+      const bounds = node.getBoundingClientRect();
+      return bounds.top <= line && bounds.bottom > line;
+    });
+    const bounds = section?.getBoundingClientRect();
+    anchor = bounds ? { section, progress: (line - bounds.top) / bounds.height } : undefined;
+  }
+
+  addEventListener('scroll', remember, { passive: true });
+  addEventListener('resize', () => {
+    if (innerWidth === width && devicePixelRatio === density) return;
+    width = innerWidth;
+    density = devicePixelRatio;
+    if (resizeFrame) cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(() => {
+      resizeFrame = 0;
+      if (anchor && (window.visualViewport?.scale ?? 1) === 1) {
+        const bounds = anchor.section.getBoundingClientRect();
+        const adjustment = bounds.top + bounds.height * anchor.progress - readingLine();
+        if (Math.abs(adjustment) > 2) scrollTo({ top: scrollY + adjustment, behavior: 'instant' });
+      }
+      remember();
+    });
+  });
+  remember();
 })();
