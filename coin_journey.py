@@ -11,7 +11,7 @@ def render_coin_journey():
     <section class="coin-journey" aria-label="Sarmoya aylanishi animatsiyasi">
       <div class="coin-journey__canvas" aria-hidden="true">
         <svg class="coin-journey__guide" viewBox="0 0 1000 1000" focusable="false">
-          <path class="coin-journey__path" d="M156 16 C122 56 130 108 225 123 C438 138 838 136 845 240 C851 345 142 252 130 353 C119 441 864 408 864 529 C864 613 153 545 153 623 C153 776 770 696 770 796 C770 847 613 856 525 875"/>
+          <path class="coin-journey__path" d="M156 16 C122 56 130 108 225 123 C438 138 838 136 845 240 C851 345 142 252 130 353 C119 441 864 408 864 529 C864 613 153 545 153 623 C153 719 272 713 342 747 C417 783 488 827 525 875"/>
         </svg>
         {arc}
         <img class="coin-journey__coin" src="{asset}" alt="" width="1024" height="1024">

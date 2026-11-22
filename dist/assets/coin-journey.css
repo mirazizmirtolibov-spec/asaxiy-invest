@@ -4,11 +4,14 @@
   background: #fff;
   padding-bottom: clamp(40px, 10vw, 170px);
 }
+@media (prefers-reduced-motion: no-preference) {
+  .rv-phone-reveal:has(+ .coin-journey) { height: 138svh; }
+}
 .coin-journey__canvas {
   --coin-width: min(19%, 248px);
   --arc-step: clamp(18px, 4.2vw, 74px);
   width: min(94%, 1450px);
-  height: clamp(1040px, 174svh, 1780px);
+  height: clamp(1120px, 190svh, 1940px);
   margin-inline: auto;
   position: relative;
 }
@@ -38,5 +41,5 @@
   transform: translate(-50%, -50%) rotate(var(--coin-angle, 0deg));
 }
 @media (max-width: 620px) {
-  .coin-journey__canvas { height: clamp(820px, 143svh, 1280px); }
+  .coin-journey__canvas { height: clamp(880px, 155svh, 1380px); }
 }
