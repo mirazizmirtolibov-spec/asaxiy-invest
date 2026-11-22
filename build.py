@@ -148,7 +148,8 @@ def save(route,title,body,home=False):
  else:
   calculator_href = '/#kalkulyator'
  html = html.replace('__NAV_CALCULATOR__', calculator_href)
- if home: html = html.replace('href="/#sarmoya-jarayoni"', 'href="#sarmoya-jarayoni"')
+ how_href = '#sarmoya-jarayoni' if home else '/qanday-ishlaydi/'
+ html = html.replace('href="/#sarmoya-jarayoni"', f'href="{how_href}"', 1)
  if home: html=html.replace('href="/#ilovani-yuklash"','href="#ilovani-yuklash"').replace('/assets/city-life.jpg"','/assets/city-life-fast.jpg"')
  if has_investment_calculator:
   html = html.replace('</head>', '<script src="/assets/calculator.js?v=50" defer></script></head>')

@@ -1289,3 +1289,4 @@ html:has(.rv-download--qr:target) { scroll-padding-top: var(--download-nav-heigh
   }
 }
 .home-page .rv-download + .contact { padding-top: clamp(48px, 6vw, 90px); }
+.inner-page :is(.home-calculator, .biz-murabaha) { border-top: 1px solid #dce5e2; }
