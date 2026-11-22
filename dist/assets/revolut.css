@@ -828,7 +828,8 @@
 .rv-hero:has(.rv-triangle-light) .rv-hero-content h1 {
   max-width: none;
   margin-top: 39svh;
-  white-space: nowrap;
+  white-space: normal;
+  letter-spacing: normal;
   font-size: clamp(52px, 5vw, 82px);
   line-height: 1;
 }
