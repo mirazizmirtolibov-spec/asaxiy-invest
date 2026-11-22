@@ -1119,44 +1119,67 @@ body :is(button, input, textarea, select, h1, h2, h3, h4, h5, h6, p, a, span, sm
 }
 
 /* App download: two store options around the cropped app screen. */
+html:has(.rv-download--qr) { --download-nav-height: 72px; }
+html:has(.rv-download--qr:target) { scroll-padding-top: var(--download-nav-height); }
+@media (max-width: 800px) {
+  html:has(.rv-download--qr) { --download-nav-height: 64px; }
+}
 .rv-download.rv-download--qr {
-  padding-top: clamp(62px, 8vw, 118px);
+  box-sizing: border-box;
+  block-size: max(350px, calc(100svh - var(--download-nav-height)));
+  padding-top: clamp(18px, 6svh, 94px);
 }
 .rv-download--qr > .wrap {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
   max-width: 1540px;
   padding-inline: clamp(20px, 5vw, 92px);
 }
+.rv-download--qr .rv-center-heading { margin: 0; text-align: center; }
 .rv-download--qr .rv-center-heading h2 {
   margin: 0;
   color: #0b2b2b;
-  font-size: clamp(2.45rem, 5.55vw, 6rem);
+  font-size: clamp(1.9rem, min(5.55vw, 8svh), 6rem);
   line-height: 1.02;
 }
 .rv-download--qr .rv-center-heading p {
   max-width: 680px;
-  margin: clamp(20px, 2.5vw, 42px) auto 0;
+  margin: clamp(10px, 2.3svh, 34px) auto 0;
+  font-size: clamp(.82rem, 1.7svh, 1.1rem);
+  line-height: 1.5;
 }
 .rv-download-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.12fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(12px, 5vw, 88px);
-  margin-top: clamp(23px, 3vw, 50px);
+  min-height: 0;
+  margin-top: clamp(10px, 2.4svh, 42px);
 }
 .rv-download-phone {
-  align-self: end;
-  aspect-ratio: 1 / 1.06;
+  align-self: stretch;
+  min-height: 0;
+  position: relative;
   overflow: hidden;
 }
-.rv-download-phone img { display: block; width: 100%; height: auto; }
+.rv-download-phone img {
+  display: block;
+  position: absolute;
+  inset: 0 auto auto 50%;
+  width: 100%;
+  max-width: 55svh;
+  height: auto;
+  transform: translateX(-50%);
+}
 .rv-download-option {
   display: grid;
   justify-items: center;
-  gap: clamp(16px, 3.3vw, 52px);
+  gap: clamp(8px, 3svh, 44px);
 }
 .rv-download-qr {
   display: block;
-  width: min(100%, clamp(96px, 13vw, 190px));
+  width: min(100%, clamp(72px, min(13vw, 19svh), 190px));
   height: auto;
   aspect-ratio: 1;
 }
@@ -1180,11 +1203,26 @@ body :is(button, input, textarea, select, h1, h2, h3, h4, h5, h6, p, a, span, sm
 .rv-download-badge strong { font-size: clamp(13px, 1.6vw, 23px); }
 .rv-download-badge:focus-visible { outline: 3px solid #007c7c; outline-offset: 4px; }
 @media (max-width: 680px) {
+  .rv-download--qr .rv-center-heading h2 {
+    font-size: clamp(1.7rem, min(7.2vw, 5.8svh), 2.65rem);
+  }
   .rv-download-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 26px 14px;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: clamp(8px, 2svh, 20px) 14px;
   }
-  .rv-download-phone { grid-column: 1 / -1; grid-row: 2; width: min(84%, 340px); justify-self: center; }
-  .rv-download-option { gap: 12px; }
+  .rv-download-phone {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: min(84%, 340px);
+    justify-self: center;
+  }
+  .rv-download-qr { width: min(100%, clamp(66px, 14svh, 126px)); }
+  .rv-download-option { gap: clamp(6px, 1.5svh, 12px); }
   .rv-download-badge { max-width: 185px; }
+}
+@media (max-width: 680px) and (max-height: 510px) {
+  .rv-download.rv-download--qr { padding-top: 10px; }
+  .rv-download--qr .rv-center-heading p { margin-top: 7px; }
+  .rv-download-qr { width: min(100%, 64px); }
 }
