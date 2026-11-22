@@ -35,7 +35,7 @@
     const arcOffset = bounds.height * .875;
     const dockAt = Math.max(holdEnd + 1, arcOffset - height * .64);
     const docking = ease((scroll - holdEnd) / (dockAt - holdEnd));
-    const showcaseScale = 1.24;
+    const showcaseScale = innerWidth <= 680 ? 1.46 : 1.58;
     const revealScale = .78;
     const visibleLogo = logoVariants.find(logo => logo.getClientRects().length);
     const logoLeft = visibleLogo?.getBoundingClientRect().left ?? bounds.left;
@@ -62,10 +62,15 @@
 
     for (const [index, chapter] of chapters.entries()) {
       const progress = (scroll - chapterDistance * index) / chapterDistance;
-      const fadeIn = ease((progress + (index === 0 ? .10 : 0)) / .22);
+      const fadeIn = ease(progress / (index === 0 ? .30 : .22));
       const fadeOut = ease((progress - .78) / .22);
       chapter.style.setProperty('--chapter-opacity', fadeIn * (1 - fadeOut));
-      chapter.style.setProperty('--chapter-shift', (1 - fadeIn - fadeOut) * 22 + 'px');
+      if (index === 0) {
+        chapter.style.setProperty('--chapter-shift-x', (1 - fadeIn) * Math.min(200, innerWidth * .14) + 'px');
+        chapter.style.setProperty('--chapter-shift', -fadeOut * 22 + 'px');
+      } else {
+        chapter.style.setProperty('--chapter-shift', (1 - fadeIn - fadeOut) * 22 + 'px');
+      }
     }
   }
 

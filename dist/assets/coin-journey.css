@@ -70,7 +70,7 @@
   grid-area: 1 / 1;
   align-self: center;
   opacity: var(--chapter-opacity, 0);
-  transform: translateY(var(--chapter-shift, 0px));
+  transform: translate(var(--chapter-shift-x, 0px), var(--chapter-shift, 0px));
   pointer-events: none;
 }
 .coin-journey__canvas:not(.is-animated) {
