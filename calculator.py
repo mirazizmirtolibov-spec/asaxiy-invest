@@ -31,7 +31,7 @@ HOME_CALCULATOR = '''<section class="investment-calculator calc-panel" id="kalku
   </form>
   <div class="calc-panel-results">
     <div class="calc-panel-graph">
-      <div class="calc-panel-graph-title"><strong>Sarmoya va foyda tarkibi</strong><span>Namunaviy ssenariy</span></div>
+      <div class="calc-panel-graph-title"><strong>Sarmoya va foyda tarkibi</strong></div>
       <div class="calc-panel-legend"><span>Kiritilgan mablag‘</span><span>Taxminiy foyda</span></div>
       <div class="calc-panel-chart" id="calc-chart" role="img" aria-label="Kiritilgan mablag‘ va taxminiy natija grafigi"></div>
       <div class="calc-panel-ticks" id="calc-chart-ticks" aria-hidden="true"></div>

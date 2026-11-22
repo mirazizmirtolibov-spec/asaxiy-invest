@@ -131,20 +131,19 @@
   text-transform: uppercase;
   margin-bottom: 12px;
 }
-.calc-panel-graph-title > span { font-size: .82em; }
 .calc-panel-legend span { display: inline-flex; align-items: center; gap: 7px; }
 .calc-panel-legend span::before {
   content: '';
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #000;
+  background: #a6c2b9;
 }
 .calc-panel-legend span + span::before { background: var(--calc-accent); }
 .calc-panel-chart { height: clamp(108px, 11vw, 155px); margin-top: 10px; }
 .calc-panel-chart svg { width: 100%; height: 100%; }
 .calc-panel-chart .calc-gridline { stroke: #d4e0dc; stroke-width: 1; }
-.calc-panel-chart .calc-area { fill: #000; }
+.calc-panel-chart .calc-area { fill: #c2d8d1; }
 .calc-panel-chart .calc-profit-area { fill: var(--calc-accent); }
 .calc-panel-chart :is(.calc-capital-line, .calc-total-line) {
   fill: none;
@@ -152,7 +151,7 @@
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
-.calc-panel-chart .calc-capital-line { stroke: #000; stroke-width: 1.5; }
+.calc-panel-chart .calc-capital-line { stroke: #91b5aa; stroke-width: 1.5; }
 .calc-panel-chart .calc-total-line { stroke: var(--calc-accent); stroke-width: 3; }
 .calc-panel-chart .calc-endpoint { fill: var(--calc-accent); stroke: none; }
 .calc-panel-ticks { position: relative; height: 1.25rem; color: #425f59; font-size: .72rem; }
