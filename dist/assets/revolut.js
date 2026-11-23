@@ -54,19 +54,27 @@
   const update = () => {
     queued = false;
     const rect = section.getBoundingClientRect();
-    const stageHeight = stage.offsetHeight;
     const heroRect = hero.getBoundingClientRect();
-    const scrolled = Math.max(0, -heroRect.top);
-    const progress = clamp(scrolled / (hero.offsetHeight * 1.18));
+    const midpoint = (header?.offsetHeight ?? 0) / 2;
+    header?.classList.toggle('over-phone-reveal', heroRect.bottom > midpoint ||
+      (rect.top <= midpoint && rect.bottom > midpoint));
+
+    const staticScene = reducedMotion.matches || shortScreen.matches;
+    if (staticScene || rect.bottom <= 0) {
+      device.classList.remove('is-scroll-driven');
+      return;
+    }
+    device.classList.add('is-scroll-driven');
+    const stageHeight = stage.offsetHeight;
+    const progress = clamp(Math.max(0, -heroRect.top) / (heroRect.height * 1.18));
     const eased = progress * (2 - progress);
     const copy = clamp((progress - .65) / .32);
     const baseWidth = device.offsetWidth;
     const phoneRatio = 2048 / 1039;
     const compact = innerWidth <= 800;
-    const staticScene = reducedMotion.matches || shortScreen.matches;
     let finalWidth = Math.min(baseWidth * .46, stageHeight * .70 / phoneRatio);
     let finalTop = stageHeight * .54 - finalWidth * phoneRatio / 2;
-    if (compact && !staticScene) {
+    if (compact) {
       // Reserve the actual text height, including larger browser font settings.
       const left = stage.querySelector('.rv-phone-reveal-copy-left');
       const right = stage.querySelector('.rv-phone-reveal-copy-right');
@@ -78,23 +86,14 @@
     }
     const copyBottom = hero.querySelector('.rv-hero-copy').getBoundingClientRect().bottom - heroRect.top;
     const startTop = compact ? Math.max(stageHeight * .68, copyBottom + 40) : stageHeight * .80;
-    device.style.setProperty('--reveal-scale', (1 - eased * (1 - finalWidth / baseWidth)).toFixed(4));
     const stageExitOffset = Math.min(0, rect.bottom - stageHeight);
+    device.style.setProperty('--reveal-scale', (1 - eased * (1 - finalWidth / baseWidth)).toFixed(4));
     device.style.setProperty('--reveal-top', (startTop + eased * (finalTop - startTop) + stageExitOffset).toFixed(2) + 'px');
     stage.style.setProperty('--reveal-half-phone', (finalWidth / 2).toFixed(2) + 'px');
     stage.style.setProperty('--reveal-copy-opacity', copy.toFixed(3));
     stage.style.setProperty('--reveal-copy-shift', ((1 - copy) * 28).toFixed(1) + 'px');
     stage.style.setProperty('--reveal-cta-visibility', copy > .1 ? 'visible' : 'hidden');
-    if (staticScene) {
-      for (const property of ['--reveal-scale', '--reveal-top']) device.style.removeProperty(property);
-    }
-    if (header) {
-      const bounds = header.getBoundingClientRect();
-      const midpoint = (bounds.top + bounds.bottom) / 2;
-      const overDarkScene = heroRect.bottom > midpoint ||
-        (rect.top <= midpoint && rect.bottom > midpoint);
-      header.classList.toggle('over-phone-reveal', overDarkScene);
-    }
+
   };
   const request = () => {
     if (!queued) { queued = true; requestAnimationFrame(update); }
@@ -113,6 +112,7 @@
   if (!header || !main) return;
 
   const targets = [...main.querySelectorAll('img, h1, h2, h3, p, .rv-kicker, .btn')];
+  const compact = matchMedia('(max-width: 800px)');
   const textRange = document.createRange();
   let frame = 0;
   const intersects = (a, b) => a.width > 0 && a.height > 0 &&
@@ -128,6 +128,10 @@
 
   function update() {
     frame = 0;
+    if (compact.matches) {
+      header.classList.remove('over-page-content');
+      return;
+    }
     const bounds = header.getBoundingClientRect();
     const overlaps = targets.some(element => {
       const box = element.closest('.rv-download-phone') ?? element;

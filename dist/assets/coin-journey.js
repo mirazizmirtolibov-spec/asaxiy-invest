@@ -12,6 +12,8 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const shortScreen = matchMedia('(max-width: 900px) and (max-height: 520px)');
   let frame = 0;
+  let geometryDirty = true;
+  let maxCopyHeight = 0;
   let arcFrame = 0;
   let orbit = null;
   let orbitStarted = null;
@@ -65,7 +67,10 @@
   function draw() {
     frame = 0;
     // A tall paragraph must fit below the coin at the visitor's text size.
-    const maxCopyHeight = Math.max(...chapters.map(chapter => chapter.offsetHeight));
+    if (geometryDirty) {
+      maxCopyHeight = Math.max(...chapters.map(chapter => chapter.offsetHeight));
+      geometryDirty = false;
+    }
     const animate = !reducedMotion.matches && !shortScreen.matches
       && (innerWidth > 800 || maxCopyHeight < innerHeight * .58);
     canvas.classList.toggle('is-animated', animate);
@@ -76,6 +81,10 @@
     }
 
     const bounds = canvas.getBoundingClientRect();
+    if (bounds.top > innerHeight * 1.8 || bounds.bottom < 0) {
+      clearArc();
+      return;
+    }
     const stageBounds = stage.getBoundingClientRect();
     const height = stageBounds.height;
     const scroll = -bounds.top;
@@ -104,7 +113,7 @@
     const lift = radiusY * .36 + Math.min(height * .045, margin * .38);
     if ((docking === 1 || (orbit && docking > .90))
       && arcTop - lift + radiusY > -margin && arcTop - lift - radiusY < innerHeight + margin) {
-      const slots = arc.map(piece => piece === coin
+      const slots = orbit?.slots ?? arc.map(piece => piece === coin
         ? [0, 0]
         : [piece.offsetLeft - arcX, piece.offsetTop - arcOffset]);
       orbit = { radiusX, radiusY, lift, slots, blend: ease((docking - .90) / .10) };
@@ -150,14 +159,19 @@
   }
 
   addEventListener('scroll', requestDraw, { passive: true });
-  addEventListener('resize', requestDraw);
+  function refreshGeometry() {
+    geometryDirty = true;
+    clearArc();
+    requestDraw();
+  }
+  addEventListener('resize', refreshGeometry);
   reducedMotion.addEventListener('change', requestDraw);
   shortScreen.addEventListener('change', requestDraw);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { cancelAnimationFrame(arcFrame); arcFrame = 0; }
     else requestDraw();
   });
-  document.fonts?.ready.then(requestDraw);
+  document.fonts?.ready.then(refreshGeometry);
   draw();
   // Apply the deep link after the browser restores its scroll position.
   addEventListener('pageshow', event => {

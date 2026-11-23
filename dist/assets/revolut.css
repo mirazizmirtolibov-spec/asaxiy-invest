@@ -908,7 +908,7 @@
   width: min(61vw, 780px);
   transform: translateX(-50%) scale(var(--reveal-scale));
   transform-origin: center top;
-  will-change: top, transform;
+  will-change: transform;
 }
 .rv-phone-reveal-device img { width: 100%; height: auto; }
 .rv-phone-reveal-copy {
@@ -1435,4 +1435,10 @@ html:has(.rv-download--qr:target) { scroll-padding-top: var(--download-nav-heigh
 }
 @media (max-width: 360px) {
   .site-footer .footer-columns { grid-template-columns: minmax(0, 1fr); }
+}
+
+.rv-phone-reveal-device.is-scroll-driven {
+  top: 0;
+  transform: translate3d(-50%, var(--reveal-top), 0) scale(var(--reveal-scale));
+  pointer-events: none;
 }

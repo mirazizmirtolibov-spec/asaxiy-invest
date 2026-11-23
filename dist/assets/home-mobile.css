@@ -242,3 +242,9 @@
     overflow-wrap: anywhere;
   }
 }
+
+@media (max-width: 800px) {
+  .home-page .site-header.scrolled.over-phone-reveal:not(.menu-open) {
+    background: rgb(8 20 20 / 90%) !important;
+  }
+}
