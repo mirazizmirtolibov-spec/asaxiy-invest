@@ -49,61 +49,94 @@
   const device = section.querySelector('.rv-phone-reveal-device');
   const header = document.querySelector('.home-page .site-header');
   const hero = document.querySelector('.home-page .rv-hero');
-  let queued = false;
+  let frame = 0;
+  let geometry;
+  let progress;
+  let lastTime;
+  let lastPose = '';
   const clamp = value => Math.max(0, Math.min(1, value));
-  const update = () => {
-    queued = false;
+
+  function measure(heroRect) {
+    const height = stage.offsetHeight;
+    const width = device.offsetWidth;
+    const ratio = 2048 / 1039;
+    const compact = innerWidth <= 800;
+    let finalWidth = Math.min(width * .46, height * .70 / ratio);
+    let finalTop = height * .54 - finalWidth * ratio / 2;
+    if (compact) {
+      const left = stage.querySelector('.rv-phone-reveal-copy-left');
+      const right = stage.querySelector('.rv-phone-reveal-copy-right');
+      const start = left.offsetTop + left.offsetHeight + 20;
+      const end = right.offsetTop - 20;
+      const phoneHeight = Math.max(0, Math.min(height * .42, end - start));
+      finalWidth = phoneHeight / ratio;
+      finalTop = (start + end - phoneHeight) / 2;
+    }
+    const copyBottom = hero.querySelector('.rv-hero-copy').getBoundingClientRect().bottom - heroRect.top;
+    return {
+      distance: heroRect.height * 1.18,
+      finalWidth, finalTop, width,
+      startTop: compact ? Math.max(height * .68, copyBottom + 40) : height * .80
+    };
+  }
+
+  function paint(now) {
+    frame = 0;
     const rect = section.getBoundingClientRect();
     const heroRect = hero.getBoundingClientRect();
     const midpoint = (header?.offsetHeight ?? 0) / 2;
     header?.classList.toggle('over-phone-reveal', heroRect.bottom > midpoint ||
       (rect.top <= midpoint && rect.bottom > midpoint));
 
-    const staticScene = reducedMotion.matches || shortScreen.matches;
-    if (staticScene || rect.bottom <= 0) {
-      device.classList.remove('is-scroll-driven');
+    if (reducedMotion.matches || shortScreen.matches) {
+      device.classList.remove('is-scroll-driven', 'is-settled');
+      progress = undefined;
       return;
     }
-    device.classList.add('is-scroll-driven');
-    const stageHeight = stage.offsetHeight;
-    const progress = clamp(Math.max(0, -heroRect.top) / (heroRect.height * 1.18));
+
+    geometry ??= measure(heroRect);
+    const { distance, finalWidth, finalTop, width, startTop } = geometry;
+    const target = clamp(-heroRect.top / distance);
+    const elapsed = Math.min(32, now - (lastTime ?? now - 16));
+    lastTime = now;
+    const exited = stage.getBoundingClientRect().top < 0;
+    if (progress === undefined || exited || Math.abs(progress - target) > .45) progress = target;
+    else progress += (target - progress) * (1 - Math.exp(-elapsed / 28));
+    if (Math.abs(target - progress) < .001) progress = target;
+
+    const settled = progress === 1;
     const eased = progress * (2 - progress);
     const copy = clamp((progress - .65) / .32);
-    const baseWidth = device.offsetWidth;
-    const phoneRatio = 2048 / 1039;
-    const compact = innerWidth <= 800;
-    let finalWidth = Math.min(baseWidth * .46, stageHeight * .70 / phoneRatio);
-    let finalTop = stageHeight * .54 - finalWidth * phoneRatio / 2;
-    if (compact) {
-      // Reserve the actual text height, including larger browser font settings.
-      const left = stage.querySelector('.rv-phone-reveal-copy-left');
-      const right = stage.querySelector('.rv-phone-reveal-copy-right');
-      const phoneStart = left.offsetTop + left.offsetHeight + 20;
-      const phoneEnd = right.offsetTop - 20;
-      const phoneHeight = Math.max(0, Math.min(stageHeight * .42, phoneEnd - phoneStart));
-      finalWidth = phoneHeight / phoneRatio;
-      finalTop = phoneStart + (phoneEnd - phoneStart - phoneHeight) / 2;
+    const pose = [progress, finalWidth, finalTop, width, startTop].join(':');
+    if (pose !== lastPose || !device.classList.contains('is-scroll-driven')) {
+      lastPose = pose;
+      stage.style.setProperty('--reveal-half-phone', (finalWidth / 2) + 'px');
+      stage.style.setProperty('--reveal-copy-opacity', copy.toFixed(3));
+      stage.style.setProperty('--reveal-copy-shift', ((1 - copy) * 28).toFixed(1) + 'px');
+      stage.style.setProperty('--reveal-cta-visibility', copy > .1 ? 'visible' : 'hidden');
+      device.style.setProperty('--reveal-scale', (1 - eased * (1 - finalWidth / width)).toFixed(4));
+      device.style.setProperty('--reveal-top', (startTop + eased * (finalTop - startTop)).toFixed(2) + 'px');
+      device.classList.add('is-scroll-driven');
+      device.classList.toggle('is-settled', settled);
     }
-    const copyBottom = hero.querySelector('.rv-hero-copy').getBoundingClientRect().bottom - heroRect.top;
-    const startTop = compact ? Math.max(stageHeight * .68, copyBottom + 40) : stageHeight * .80;
-    const stageExitOffset = Math.min(0, rect.bottom - stageHeight);
-    device.style.setProperty('--reveal-scale', (1 - eased * (1 - finalWidth / baseWidth)).toFixed(4));
-    device.style.setProperty('--reveal-top', (startTop + eased * (finalTop - startTop) + stageExitOffset).toFixed(2) + 'px');
-    stage.style.setProperty('--reveal-half-phone', (finalWidth / 2).toFixed(2) + 'px');
-    stage.style.setProperty('--reveal-copy-opacity', copy.toFixed(3));
-    stage.style.setProperty('--reveal-copy-shift', ((1 - copy) * 28).toFixed(1) + 'px');
-    stage.style.setProperty('--reveal-cta-visibility', copy > .1 ? 'visible' : 'hidden');
+    if (progress !== target) request();
+  }
 
-  };
-  const request = () => {
-    if (!queued) { queued = true; requestAnimationFrame(update); }
-  };
+  function request() {
+    if (!frame) frame = requestAnimationFrame(paint);
+  }
+
+  function refresh() {
+    geometry = undefined;
+    request();
+  }
+
   addEventListener('scroll', request, { passive: true });
-  addEventListener('resize', request);
-  reducedMotion.addEventListener('change', request);
-  shortScreen.addEventListener('change', request);
-  document.fonts?.ready.then(request);
-  update();
+  addEventListener('resize', refresh);
+  reducedMotion.addEventListener('change', refresh);
+  shortScreen.addEventListener('change', refresh);
+  document.fonts?.ready.then(refresh);
+  request();
 })();
 
 (() => {

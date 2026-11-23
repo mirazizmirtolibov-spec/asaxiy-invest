@@ -263,3 +263,9 @@
     outline-offset: 3px;
   }
 }
+
+@media (max-width: 800px) {
+  /* Keep the rotating faces, using half as many rim layers on mobile. */
+  .coin-journey__canvas.is-orbiting .coin-journey__rim:nth-of-type(2n + 3) { display: none; }
+  .coin-journey__canvas.is-orbiting .coin-journey__rim { width: 17.6cqw; }
+}

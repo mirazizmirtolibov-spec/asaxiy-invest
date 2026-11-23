@@ -1442,3 +1442,6 @@ html:has(.rv-download--qr:target) { scroll-padding-top: var(--download-nav-heigh
   transform: translate3d(-50%, var(--reveal-top), 0) scale(var(--reveal-scale));
   pointer-events: none;
 }
+
+/* Once the phone settles, let the sticky stage carry it out with native scrolling. */
+.rv-phone-reveal-device.is-scroll-driven.is-settled { position: absolute; }
