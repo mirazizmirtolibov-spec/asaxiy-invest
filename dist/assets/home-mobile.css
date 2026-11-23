@@ -273,14 +273,9 @@
       var(--orbit-offset, translate(0)) scale(var(--coin-scale, 1));
   }
 
-  /* The coin uses one double-sided texture during mobile rotation. */
-  .coin-journey__canvas.is-orbiting .coin-journey__face {
-    backface-visibility: visible;
-    transform: none;
-  }
-  .coin-journey__canvas.is-orbiting :is(.coin-journey__face--back, .coin-journey__rim) {
-    display: none;
-  }
+  /* Keep both faces and the 3D edge with fewer rim pieces on mobile. */
+  .coin-journey__canvas.is-orbiting .coin-journey__rim:nth-of-type(2n + 3) { display: none; }
+  .coin-journey__canvas.is-orbiting .coin-journey__rim { width: 17.6cqw; }
 
   .home-page .menu-toggle span,
   .home-page .menu-toggle span::before,

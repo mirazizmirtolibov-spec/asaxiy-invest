@@ -44,10 +44,6 @@
       // Fade the orientation back to the front face before handing the coin back to scroll.
       const nearestTurn = turn - 360 * Math.round(turn / 360);
       const rotation = turn - nearestTurn * (1 - motion);
-      if (innerWidth <= 800) {
-        piece.style.setProperty('--coin-turn', `rotateY(${rotation}deg)`);
-        continue;
-      }
       const lean = 23 * Math.sin(angle + .3) * motion;
       piece.style.setProperty('--coin-turn', `rotateZ(${lean}deg) rotateY(${rotation}deg) rotateX(${lean * .8}deg)`);
     }
@@ -111,7 +107,7 @@
     const showcaseX = innerWidth <= 800 ? bounds.width * .5
       : logoLeft - bounds.left + coin.offsetWidth * showcaseScale * .89 / 2;
     const startX = bounds.width * .156;
-    const entryX = startX + (showcaseX - startX) * entrance;
+    const entryX = mobile ? showcaseX : startX + (showcaseX - startX) * entrance;
     const arcX = bounds.width / 2;
     const arcY = bounds.top + arcOffset - stageTop;
     const arcTop = bounds.top + arcOffset;
@@ -130,7 +126,7 @@
     } else {
       clearArc();
     }
-    const scale = revealScale + (showcaseScale - revealScale) * entrance;
+    const scale = mobile ? showcaseScale : revealScale + (showcaseScale - revealScale) * entrance;
     const revealCopy = Number(reveal?.style.getPropertyValue('--reveal-copy-opacity') || 0);
     const peek = ease((revealCopy - .38) / .60);
     const startDiameter = coin.offsetWidth * revealScale * .89;
@@ -138,8 +134,11 @@
     const revealBottom = mobile ? bounds.top : (reveal?.getBoundingClientRect().bottom ?? bounds.top);
     const parkedY = Math.min(bounds.top + parkedOffset, revealBottom + startDiameter * (.55 - .25 * peek));
     const showcaseY = height * (innerWidth <= 800 ? .27 : .52);
-    const entryY = parkedY - stageTop + (showcaseY - parkedOffset - arrivalLead) * entrance
-      + Math.max(0, scroll + arrivalLead);
+    // On mobile, native sticky scrolling handles the entrance and pinning.
+    // Avoid counter-moving the coin against the browser's scroll layer.
+    const entryY = mobile ? showcaseY
+      : parkedY - stageTop + (showcaseY - parkedOffset - arrivalLead) * entrance
+        + Math.max(0, scroll + arrivalLead);
 
     coin.style.setProperty('--coin-x', entryX + (arcX - entryX) * docking + 'px');
     coin.style.setProperty('--coin-y', entryY + (arcY - entryY) * docking + 'px');
