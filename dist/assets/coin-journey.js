@@ -17,8 +17,6 @@
   let arcFrame = 0;
   let orbit = null;
   let orbitStarted = null;
-  let mobileDockY;
-  let lastMobileFrame;
   const mobileStyles = new WeakMap();
   const fullTurn = 2 * Math.PI;
 
@@ -77,7 +75,7 @@
     element.style.setProperty(name, value);
   }
 
-  function draw(now = performance.now()) {
+  function draw() {
     frame = 0;
     // A tall paragraph must fit below the coin at the visitor's text size.
     if (geometryDirty) {
@@ -89,7 +87,6 @@
       (!shortScreen.matches && maxCopyHeight < innerHeight * .58));
     canvas.classList.toggle('is-animated', animate);
     if (!animate) {
-      mobileDockY = undefined;
       mobileStyles.delete(coin);
       clearArc();
       for (const name of ['--coin-x', '--coin-y', '--coin-scale', '--coin-float']) coin.style.removeProperty(name);
@@ -98,7 +95,6 @@
 
     const bounds = canvas.getBoundingClientRect();
     if (mobile && (bounds.top > innerHeight * 1.8 || bounds.bottom < 0)) {
-      mobileDockY = undefined;
       clearArc();
       return;
     }
@@ -111,9 +107,9 @@
     const arrivalLead = height * .16;
     const entrance = ease((scroll + height * .72) / (height * .56));
     const chapterDistance = height * .55;
-    const holdEnd = chapterDistance * (chapters.length + (mobile ? .035 : 0));
-    const arcOffset = height * 4.05;
-    const dockAt = Math.max(holdEnd + 1, arcOffset - height * .64);
+    const holdEnd = chapterDistance * chapters.length;
+    const arcOffset = height * (mobile ? 3.48 : 4.05);
+    const dockAt = Math.max(holdEnd + 1, arcOffset - height * (mobile ? .44 : .64));
     const docking = ease((scroll - holdEnd) / (dockAt - holdEnd));
     const showcaseScale = innerWidth <= 680 ? 1.46 : 1.58;
     const revealScale = .78;
@@ -157,28 +153,12 @@
         + Math.max(0, scroll + arrivalLead);
 
     const targetY = entryY + (arcY - entryY) * docking;
-    let positionY = targetY;
-    if (mobile) {
-      const elapsed = Math.min(32, now - (lastMobileFrame ?? now - 16.67));
-      lastMobileFrame = now;
-      // Filter small scroll steps during the drop. Snap to the shared orbit
-      // origin at docking so the rotating group has one consistent geometry.
-      if (mobileDockY === undefined || docking === 0 || docking === 1 ||
-          Math.abs(targetY - mobileDockY) > height * .22) {
-        mobileDockY = targetY;
-      } else {
-        mobileDockY += (targetY - mobileDockY) * (1 - Math.exp(-elapsed / 24));
-      }
-      if (Math.abs(targetY - mobileDockY) > .25) requestDraw();
-      else mobileDockY = targetY;
-      positionY = mobileDockY;
-    } else {
-      mobileDockY = undefined;
+    if (!mobile) {
       mobileStyles.delete(coin);
       chapters.forEach(chapter => mobileStyles.delete(chapter));
     }
     writeStyle(coin, '--coin-x', entryX + (arcX - entryX) * docking + 'px', mobile);
-    writeStyle(coin, '--coin-y', positionY + 'px', mobile);
+    writeStyle(coin, '--coin-y', targetY + 'px', mobile);
     writeStyle(coin, '--coin-scale', scale + (1 - scale) * docking, mobile);
     const floatIn = ease(scroll / (height * .22));
     const floatOut = ease((holdEnd - scroll) / (height * .22));
@@ -186,12 +166,12 @@
 
     for (const [index, chapter] of chapters.entries()) {
       const progress = (scroll - chapterDistance * index) / chapterDistance;
-      // Brief overlap keeps the mobile handoff from fading through an empty frame.
+      // Fade each mobile chapter out before revealing the next at the same position.
       const fadeIn = mobile
-        ? ease((progress + (index === 0 ? 0 : .035)) / (index === 0 ? .16 : .12))
+        ? ease(progress / (index === 0 ? .16 : .075))
         : ease(progress / (index === 0 ? .30 : .22));
       const fadeOut = mobile
-        ? ease((progress - .915) / .12)
+        ? ease((progress - .925) / .075)
         : ease((progress - .78) / .22);
       const shift = mobile ? 9 : 22;
       writeStyle(chapter, '--chapter-opacity', fadeIn * (1 - fadeOut), mobile);
