@@ -14,32 +14,32 @@ HOME_CALCULATOR = '''<section class="investment-calculator calc-panel" id="kalku
       <span class="calc-panel-switch" aria-hidden="true"></span>
     </label>
   </div>
-  <form class="calc-panel-inputs" id="investment-form">
-    <div>
-      <label for="calc-initial">Boshlang‘ich sarmoya</label>
-      <div class="calc-panel-input"><input id="calc-initial" name="initial" type="text" inputmode="numeric" autocomplete="off" value="5 000 000" required aria-describedby="calc-error"><span>so‘m</span></div>
-    </div>
-    <div>
-      <label for="calc-monthly">Har oylik sarmoya</label>
-      <div class="calc-panel-input"><input id="calc-monthly" name="monthly" type="text" inputmode="numeric" autocomplete="off" value="5 000 000" required aria-describedby="calc-error"><span>so‘m</span></div>
-    </div>
-    <div>
-      <label for="calc-months-number">Sarmoya muddati, oy</label>
-      <div class="calc-panel-input"><input id="calc-months-number" name="months" type="number" min="1" max="60" step="1" value="10" required aria-describedby="calc-error"></div>
-    </div>
-    <p id="calc-error" class="calc-panel-error" role="alert" hidden></p>
-  </form>
-  <div class="calc-panel-results">
-    <div class="calc-panel-graph">
-      <div class="calc-panel-graph-title"><strong>Sarmoya va foyda tarkibi</strong></div>
-      <div class="calc-panel-legend"><span>Kiritilgan mablag‘</span><span>Taxminiy foyda</span></div>
-      <div class="calc-panel-chart" id="calc-chart" role="img" aria-label="Kiritilgan mablag‘ va taxminiy natija grafigi"></div>
-      <div class="calc-panel-ticks" id="calc-chart-ticks" aria-hidden="true"></div>
-    </div>
-    <div class="calc-panel-summary">
+  <div class="calc-panel-layout">
+    <form class="calc-panel-inputs" id="investment-form">
+      <div>
+        <label for="calc-initial">Boshlang‘ich sarmoya</label>
+        <div class="calc-panel-input"><input id="calc-initial" name="initial" type="text" inputmode="numeric" autocomplete="off" value="5 000 000" required aria-describedby="calc-error"><span>so‘m</span></div>
+      </div>
+      <div>
+        <label for="calc-monthly">Har oylik sarmoya</label>
+        <div class="calc-panel-input"><input id="calc-monthly" name="monthly" type="text" inputmode="numeric" autocomplete="off" value="5 000 000" required aria-describedby="calc-error"><span>so‘m</span></div>
+      </div>
+      <div>
+        <label for="calc-months-number">Sarmoya muddati, oy</label>
+        <div class="calc-panel-input"><input id="calc-months-number" name="months" type="number" min="1" max="60" step="1" value="10" required aria-describedby="calc-error"></div>
+      </div>
+      <p id="calc-error" class="calc-panel-error" role="alert" hidden></p>
       <div class="calc-panel-numbers" aria-live="polite" aria-atomic="true">
         <div><span>Jami kiritilgan:</span><strong id="calc-invested">55 000 000 so‘m</strong></div>
         <div><span>Taxminiy foyda:</span><strong id="calc-profit">—</strong></div>
+      </div>
+    </form>
+    <div class="calc-panel-results">
+      <div class="calc-panel-graph">
+        <div class="calc-panel-graph-title"><strong>Sarmoya va foyda tarkibi</strong></div>
+        <div class="calc-panel-legend"><span>Kiritilgan mablag‘</span><span>Taxminiy foyda</span></div>
+        <div class="calc-panel-chart" id="calc-chart" role="img" aria-label="Kiritilgan mablag‘ va taxminiy natija grafigi"></div>
+        <div class="calc-panel-ticks" id="calc-chart-ticks" aria-hidden="true"></div>
       </div>
       <a class="calc-panel-cta" href="#ilovani-yuklash">Sarmoya kiritish</a>
     </div>

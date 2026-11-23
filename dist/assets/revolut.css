@@ -1331,16 +1331,33 @@ html:has(.rv-download--qr:target) { scroll-padding-top: var(--download-nav-heigh
 .home-page .contact-person { font-size: 1.0625rem; }
 .home-page .contact-person .contact-icon { flex: none; }
 .home-page .contact-person small { font-size: .9375rem; color: #485d5b; }
-.home-page .contact .field label {
+.lead-form .field {
+  padding: 12px 18px;
+  border: 1px solid #e1e9e8;
+  border-radius: 16px;
+  background: #edf2f2;
+}
+.lead-form .field:focus-within {
+  border-color: #007c7c;
+  outline: 2px solid #007c7c;
+  outline-offset: 2px;
+}
+.lead-form .field label {
+  margin-bottom: 4px;
   color: #334b49;
   font-size: .9375rem;
-  font-weight: 600;
+  font-weight: 700;
 }
-.home-page .contact .field :is(input, textarea) {
-  min-height: 48px;
+.lead-form .field label .text-muted { font-weight: 400; }
+.lead-form .field :is(input, textarea) {
+  min-height: 28px;
+  padding: 0;
+  border: 0;
   font-size: 1rem;
+  line-height: 1.5;
 }
-.home-page .contact .field :is(input, textarea)::placeholder { color: #546963; }
+.lead-form .field textarea { min-height: 3em; }
+.lead-form .field :is(input, textarea)::placeholder { color: #637170; opacity: 1; }
 .home-page .contact .consent { font-size: .875rem; color: #485d5b; }
 .home-page .contact .consent input { width: 18px; height: 18px; margin-top: 2px; }
 .home-page .contact .lead-form .btn { min-height: 48px; font-size: 1rem; }
@@ -1351,7 +1368,7 @@ html:has(.rv-download--qr:target) { scroll-padding-top: var(--download-nav-heigh
   padding-bottom: 10px;
   border-bottom: 1px solid rgb(255 255 255 / 35%);
   color: #fff;
-  font-size: .875rem;
+  font-size: .75rem;
   font-weight: 700;
   letter-spacing: .06em;
   line-height: 1.4;
@@ -1361,14 +1378,14 @@ html:has(.rv-download--qr:target) { scroll-padding-top: var(--download-nav-heigh
   display: block;
   margin: 0;
   padding-block: 7px;
-  font-size: clamp(.9375rem, 1.2vw, 1.0625rem);
+  font-size: clamp(.8125rem, calc(1.2vw - 2px), .9375rem);
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
 .site-footer .footer-line,
 .site-footer .footer-risk {
   color: #fff;
-  font-size: .875rem;
+  font-size: .75rem;
   line-height: 1.55;
 }
 @media (max-width: 800px) {

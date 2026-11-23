@@ -161,7 +161,7 @@ def save(route,title,body,home=False):
  if home:
   html = html.replace('</head>', '<link rel="stylesheet" href="/assets/coin-journey.css?v=16"><script src="/assets/coin-journey.js?v=15" defer></script></head>')
  if has_investment_calculator:
-  html = html.replace('</head>', '<link rel="stylesheet" href="/assets/calculator-panel.css?v=5"></head>')
+  html = html.replace('</head>', '<link rel="stylesheet" href="/assets/calculator-panel.css?v=6"></head>')
  if route == 'coin-preview':
   html = html.replace('</head>', '<meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/coin-landing-preview.css?v=3"></head>')
   html = html.replace('<div class="coin-journey__canvas">', '<div class="coin-journey__canvas"><span id="coin-landing" aria-hidden="true"></span>', 1)
