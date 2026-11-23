@@ -163,7 +163,8 @@ def save(route,title,body,home=False):
  if has_investment_calculator:
   html = html.replace('</head>', '<link rel="stylesheet" href="/assets/calculator-panel.css?v=5"></head>')
  if route == 'coin-preview':
-  html = html.replace('</head>', '<meta name="robots" content="noindex"></head>')
+  html = html.replace('</head>', '<meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/coin-landing-preview.css?v=1"><script src="/assets/coin-landing-preview.js?v=1" defer></script></head>')
+  html = html.replace('<div class="coin-journey__canvas">', '<div class="coin-journey__canvas"><span id="coin-landing" aria-hidden="true"></span>', 1)
  path.write_text(html)
 save('', 'Birga o‘sadigan kelajak',HOME,True)
 save('coin-preview', 'Coin animatsiyasi', HOME, True)

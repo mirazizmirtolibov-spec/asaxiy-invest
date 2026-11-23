@@ -1,0 +1,9 @@
+#coin-landing {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+}
+
+.coin-journey__canvas.is-animated #coin-landing {
+  top: calc(var(--coin-arc-top) - 112svh + 105px);
+}
