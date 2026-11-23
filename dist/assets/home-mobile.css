@@ -299,10 +299,3 @@
   /* Cover the fractional-pixel seam where Safari composites the sticky scene. */
   .home-page .rv-phone-reveal-stage { box-shadow: 0 -2px 0 #000; }
 }
-
-@media (max-width: 800px) {
-  .coin-journey__canvas.is-animated {
-    --coin-arc-top: 348svh;
-    height: calc(var(--coin-arc-top) + max(90px, 38svh));
-  }
-}
