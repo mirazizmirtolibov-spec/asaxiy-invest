@@ -40,19 +40,61 @@
 .coin-journey__coin {
   position: absolute;
   width: var(--coin-width);
-  height: auto;
+  aspect-ratio: 1;
   pointer-events: none;
+  container-type: inline-size;
+  perspective: 780px;
 }
 .coin-journey__resting {
   z-index: var(--arc-layer);
   left: var(--arc-x);
   top: calc(var(--coin-arc-top) + var(--arc-drop) * var(--arc-step));
-  transform: translate(-50%, -50%) rotate(var(--arc-angle)) var(--arc-motion, translate(0));
+  transform: translate(-50%, -50%) var(--orbit-offset, translate(0)) rotate(var(--arc-angle));
 }
 .coin-journey__coin {
   left: var(--coin-x, 50%);
   top: var(--coin-y, var(--coin-arc-top));
-  transform: translate(-50%, -50%) scale(var(--coin-scale, 1)) var(--arc-motion, translate(0));
+  transform: translate(-50%, -50%) var(--orbit-offset, translate(0)) scale(var(--coin-scale, 1));
+}
+.coin-journey__solid {
+  position: absolute;
+  inset: 0;
+  transform: var(--coin-turn, none);
+  transform-style: preserve-3d;
+}
+.coin-journey__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+.coin-journey__face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.coin-journey__face--back,
+.coin-journey__rim {
+  display: none;
+}
+.coin-journey__canvas.is-orbiting .coin-journey__face {
+  transform: translateZ(5cqw);
+}
+.coin-journey__canvas.is-orbiting .coin-journey__face--back {
+  display: block;
+  transform: rotateY(180deg) translateZ(5cqw);
+}
+.coin-journey__canvas.is-orbiting .coin-journey__rim {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8.9cqw;
+  height: 10cqw;
+  background:
+    linear-gradient(#e0d6c4 0%, #a79b8b 12%, transparent 20% 78%, #6a5b4c 87%, #c4b5a2 100%),
+    repeating-linear-gradient(90deg, #8d7e6e 0 .6cqw, #c6b6a2 .6cqw 1.3cqw, #a59887 1.3cqw 1.75cqw);
+  backface-visibility: hidden;
+  transform: translate(-50%, -50%) rotateZ(var(--rim-angle)) translateY(-44.3cqw) rotateX(90deg);
 }
 @media (prefers-reduced-motion: no-preference) {
   .coin-journey__canvas.is-animated .coin-journey__coin {

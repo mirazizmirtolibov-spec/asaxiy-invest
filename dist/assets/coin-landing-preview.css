@@ -1,3 +1,7 @@
+html:has(#coin-landing:target) {
+  scroll-behavior: auto;
+}
+
 #coin-landing {
   position: absolute;
   inset-inline-start: 0;
@@ -6,6 +10,6 @@
 
 @media (prefers-reduced-motion: no-preference) {
   #coin-landing {
-    top: calc(var(--coin-arc-top) - 72svh + 105px);
+    top: calc(var(--coin-arc-top) - 61svh + 105px);
   }
 }

@@ -12,12 +12,8 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let frame = 0;
   let arcFrame = 0;
-  let arcVisible = false;
-  let arcStarted = null;
-  let landedAt = null;
-  let wasDocked = false;
-  let previousScroll;
-  let docking = 0;
+  let orbit = null;
+  let orbitStarted = null;
   const fullTurn = 2 * Math.PI;
 
   function ease(value) {
@@ -27,45 +23,41 @@
 
   function drawArc(now) {
     arcFrame = 0;
-    if (!arcVisible || reducedMotion.matches) return;
-    arcStarted ??= now;
-    const time = (now - arcStarted) / 1000;
-    const impact = landedAt === null ? Infinity : (now - landedAt) / 1000;
-    const start = ease(time / .48);
+    if (!orbit || reducedMotion.matches) return;
+    orbitStarted ??= now;
+    const time = (now - orbitStarted) / 1000;
+    const { radiusX, radiusY, lift, slots, blend } = orbit;
+    const motion = ease(time / 1.15) * blend;
+    const revolution = time * fullTurn / 9.4;
 
     for (const [index, piece] of arc.entries()) {
-      const fromCenter = index - 3;
-      const distance = Math.abs(fromCenter);
-      const motion = start * (piece === coin ? ease((docking - .76) / .24) : 1);
-      const spin = time * fullTurn / 4.7 - fromCenter * .81;
-      const drift = time * fullTurn / 9.4 - fromCenter * .62;
-      const axis = .69 * Math.sin(drift + .8) + fromCenter * .15;
-      // Turn almost edge-on, keeping a narrow silhouette at the ends of each flip.
-      const tilt = 84 * Math.sin(spin) * motion;
-      const roll = (13 * Math.sin(drift + 1.2) + 7 * Math.sin(spin)) * motion;
-      const rippleTime = impact - distance * .075;
-      const ripple = rippleTime >= 0 && rippleTime < .8
-        ? Math.sin(rippleTime * 14) * Math.exp(-rippleTime * 5) : 0;
-      const x = (Math.sin(drift + .5) * 3 * motion + fromCenter * ripple * 1.7);
-      const y = (Math.cos(drift) * 6 * motion + ripple * (distance ? 4 : -12));
+      const angle = revolution + (index - 3) * fullTurn / arc.length;
+      const [slotX, slotY] = slots[index];
+      const x = (Math.sin(angle) * radiusX - slotX) * motion;
+      const y = (-lift - radiusY * Math.cos(angle) - slotY) * motion;
+      piece.style.setProperty('--orbit-offset', `translate(${x}px, ${y}px)`);
 
-      piece.style.setProperty('--arc-motion', `translate(${x}px, ${y}px) rotate(${roll}deg) perspective(680px) rotate3d(${Math.cos(axis)}, ${Math.sin(axis)}, 0, ${tilt}deg)`);
+      const turn = time * 360 / 4.7 + (index - 3) * 24;
+      // Fade the orientation back to the front face before handing the coin back to scroll.
+      const nearestTurn = turn - 360 * Math.round(turn / 360);
+      const rotation = turn - nearestTurn * (1 - motion);
+      const lean = 23 * Math.sin(angle + .3) * motion;
+      piece.style.setProperty('--coin-turn', `rotateZ(${lean}deg) rotateY(${rotation}deg) rotateX(${lean * .8}deg)`);
     }
 
     arcFrame = requestAnimationFrame(drawArc);
   }
 
-  function updateArc(visible) {
-    if (visible === arcVisible) return;
-    arcVisible = visible;
-    if (visible) {
-      arcFrame = requestAnimationFrame(drawArc);
-    } else {
-      cancelAnimationFrame(arcFrame);
-      arcFrame = 0;
-      arcStarted = null;
-      landedAt = null;
-      for (const piece of arc) piece.style.removeProperty('--arc-motion');
+  function clearArc() {
+    if (!orbit) return;
+    orbit = null;
+    orbitStarted = null;
+    cancelAnimationFrame(arcFrame);
+    arcFrame = 0;
+    canvas.classList.remove('is-orbiting');
+    for (const piece of arc) {
+      piece.style.removeProperty('--orbit-offset');
+      piece.style.removeProperty('--coin-turn');
     }
   }
 
@@ -74,9 +66,7 @@
     const animate = !reducedMotion.matches;
     canvas.classList.toggle('is-animated', animate);
     if (!animate) {
-      updateArc(false);
-      wasDocked = false;
-      previousScroll = undefined;
+      clearArc();
       for (const name of ['--coin-x', '--coin-y', '--coin-scale', '--coin-float']) coin.style.removeProperty(name);
       return;
     }
@@ -91,7 +81,7 @@
     const holdEnd = chapterDistance * chapters.length;
     const arcOffset = height * 4.05;
     const dockAt = Math.max(holdEnd + 1, arcOffset - height * .64);
-    docking = ease((scroll - holdEnd) / (dockAt - holdEnd));
+    const docking = ease((scroll - holdEnd) / (dockAt - holdEnd));
     const showcaseScale = innerWidth <= 680 ? 1.46 : 1.58;
     const revealScale = .78;
     const visibleLogo = logoVariants.find(logo => logo.getClientRects().length);
@@ -103,13 +93,21 @@
     const arcX = bounds.width / 2;
     const arcY = bounds.top + arcOffset - stageBounds.top;
     const arcTop = bounds.top + arcOffset;
-    const margin = coin.offsetWidth;
-    updateArc(arcTop > -margin && arcTop < innerHeight + margin);
-    const docked = scroll >= dockAt;
-    if (docked && !wasDocked && scroll > previousScroll && arcVisible) landedAt = performance.now();
-    if (!docked) landedAt = null;
-    wasDocked = docked;
-    previousScroll = scroll;
+    const radiusX = Math.min(bounds.width * .34, 420);
+    const radiusY = Math.min(radiusX * .78, height * .24);
+    const lift = radiusY * .36;
+    const margin = coin.offsetWidth / 2;
+    if ((docking === 1 || (orbit && docking > .90))
+      && arcTop - lift + radiusY > -margin && arcTop - lift - radiusY < innerHeight + margin) {
+      const slots = arc.map(piece => piece === coin
+        ? [0, 0]
+        : [piece.offsetLeft - arcX, piece.offsetTop - arcOffset]);
+      orbit = { radiusX, radiusY, lift, slots, blend: ease((docking - .90) / .10) };
+      canvas.classList.add('is-orbiting');
+      if (!arcFrame) arcFrame = requestAnimationFrame(drawArc);
+    } else {
+      clearArc();
+    }
     const scale = revealScale + (showcaseScale - revealScale) * entrance;
     const revealCopy = Number(reveal?.style.getPropertyValue('--reveal-copy-opacity') || 0);
     const peek = ease((revealCopy - .38) / .60);
@@ -150,4 +148,9 @@
   addEventListener('resize', requestDraw);
   reducedMotion.addEventListener('change', requestDraw);
   draw();
+  // Apply the deep link after the browser restores its scroll position.
+  addEventListener('pageshow', event => {
+    if (event.persisted || location.hash !== '#coin-landing') return;
+    requestAnimationFrame(() => document.getElementById('coin-landing')?.scrollIntoView({ behavior: 'instant' }));
+  });
 })();
