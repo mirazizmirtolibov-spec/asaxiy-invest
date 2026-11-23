@@ -186,14 +186,20 @@
 
     for (const [index, chapter] of chapters.entries()) {
       const progress = (scroll - chapterDistance * index) / chapterDistance;
-      const fadeIn = ease(progress / (index === 0 ? .30 : .22));
-      const fadeOut = ease((progress - .78) / .22);
+      // Brief overlap keeps the mobile handoff from fading through an empty frame.
+      const fadeIn = mobile
+        ? ease((progress + (index === 0 ? 0 : .035)) / (index === 0 ? .16 : .12))
+        : ease(progress / (index === 0 ? .30 : .22));
+      const fadeOut = mobile
+        ? ease((progress - .915) / .12)
+        : ease((progress - .78) / .22);
+      const shift = mobile ? 9 : 22;
       writeStyle(chapter, '--chapter-opacity', fadeIn * (1 - fadeOut), mobile);
       if (index === 0) {
-        writeStyle(chapter, '--chapter-shift-x', (1 - fadeIn) * Math.min(200, innerWidth * .14) + 'px', mobile);
-        writeStyle(chapter, '--chapter-shift', -fadeOut * 22 + 'px', mobile);
+        writeStyle(chapter, '--chapter-shift-x', (1 - fadeIn) * (mobile ? 0 : Math.min(200, innerWidth * .14)) + 'px', mobile);
+        writeStyle(chapter, '--chapter-shift', -fadeOut * shift + 'px', mobile);
       } else {
-        writeStyle(chapter, '--chapter-shift', (1 - fadeIn - fadeOut) * 22 + 'px', mobile);
+        writeStyle(chapter, '--chapter-shift', (1 - fadeIn - fadeOut) * shift + 'px', mobile);
       }
     }
   }
