@@ -1331,33 +1331,29 @@ html:has(.rv-download--qr:target) { scroll-padding-top: var(--download-nav-heigh
 .home-page .contact-person { font-size: 1.0625rem; }
 .home-page .contact-person .contact-icon { flex: none; }
 .home-page .contact-person small { font-size: .9375rem; color: #485d5b; }
-.lead-form .field {
-  padding: 12px 18px;
-  border: 1px solid #e1e9e8;
-  border-radius: 16px;
-  background: #edf2f2;
-}
-.lead-form .field:focus-within {
-  border-color: #007c7c;
-  outline: 2px solid #007c7c;
-  outline-offset: 2px;
-}
 .lead-form .field label {
-  margin-bottom: 4px;
+  margin-bottom: 8px;
   color: #334b49;
   font-size: .9375rem;
   font-weight: 700;
 }
 .lead-form .field label .text-muted { font-weight: 400; }
 .lead-form .field :is(input, textarea) {
-  min-height: 28px;
-  padding: 0;
-  border: 0;
+  min-height: 52px;
+  padding: 12px 18px;
+  border: 1px solid #e1e9e8;
+  border-radius: 16px;
+  background: #edf2f2;
   font-size: 1rem;
   line-height: 1.5;
 }
-.lead-form .field textarea { min-height: 3em; }
-.lead-form .field :is(input, textarea)::placeholder { color: #637170; opacity: 1; }
+.lead-form .field :is(input, textarea):focus {
+  border-color: #007c7c;
+  outline: 2px solid #007c7c;
+  outline-offset: 2px;
+}
+.lead-form .field textarea { min-height: 76px; }
+.lead-form .field :is(input, textarea)::placeholder { color: #637170; opacity: .92; }
 .home-page .contact .consent { font-size: .875rem; color: #485d5b; }
 .home-page .contact .consent input { width: 18px; height: 18px; margin-top: 2px; }
 .home-page .contact .lead-form .btn { min-height: 48px; font-size: 1rem; }

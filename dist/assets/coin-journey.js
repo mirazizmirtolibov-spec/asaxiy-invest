@@ -94,9 +94,9 @@
     const arcY = bounds.top + arcOffset - stageBounds.top;
     const arcTop = bounds.top + arcOffset;
     const radiusX = Math.min(bounds.width * .34, 420);
-    const radiusY = Math.min(radiusX * .78, height * .24);
-    const lift = radiusY * .36;
     const margin = coin.offsetWidth / 2;
+    const radiusY = Math.min(radiusX * .68, height * .20);
+    const lift = radiusY * .36 + Math.min(height * .045, margin * .38);
     if ((docking === 1 || (orbit && docking > .90))
       && arcTop - lift + radiusY > -margin && arcTop - lift - radiusY < innerHeight + margin) {
       const slots = arc.map(piece => piece === coin
