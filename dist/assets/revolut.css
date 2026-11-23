@@ -1258,6 +1258,27 @@ html:has(.rv-download--qr:target) { scroll-padding-top: var(--download-nav-heigh
   background: #fff;
   padding-top: clamp(22px, 2.6vw, 40px);
 }
+.home-page #hikoyalar .rv-business-top p {
+  max-width: 700px;
+  color: #4d6161;
+  font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
+  line-height: 1.55;
+}
+.home-page #hikoyalar .rv-story-type {
+  font-size: clamp(.875rem, 1vw, 1rem);
+  line-height: 1.4;
+  font-weight: 600;
+}
+.home-page #hikoyalar .rv-story-copy > span {
+  font-size: clamp(.9375rem, 1.05vw, 1.0625rem);
+  line-height: 1.35;
+  font-weight: 600;
+}
+.home-page #hikoyalar .rv-story-shade {
+  background:
+    linear-gradient(0deg, #061511e0, transparent 70%),
+    linear-gradient(180deg, #061511d1, transparent 36%);
+}
 .home-page .rv-sharia:has(+ .rv-faq) { padding-bottom: clamp(42px, 6.2vw, 84px); }
 .home-page .rv-faq {
   background: #F4F8F7;
