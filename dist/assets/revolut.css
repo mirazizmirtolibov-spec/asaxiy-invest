@@ -1311,3 +1311,65 @@ html:has(.rv-download--qr:target) { scroll-padding-top: var(--download-nav-heigh
 }
 .home-page .rv-download + .contact { padding-top: clamp(48px, 6vw, 90px); }
 .inner-page :is(.home-calculator, .biz-murabaha) { border-top: 1px solid #dce5e2; }
+
+.home-page .contact-box {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 6vw, 90px);
+  padding: clamp(24px, 5vw, 65px);
+}
+.home-page .contact .eyebrow { font-size: .8125rem; }
+.home-page .contact h2 {
+  font-size: clamp(1.875rem, 3.5vw, 2.875rem);
+  line-height: 1.12;
+}
+.home-page .contact .desc {
+  max-width: 42ch;
+  color: #485d5b;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.55;
+}
+.home-page .contact-person { font-size: 1.0625rem; }
+.home-page .contact-person .contact-icon { flex: none; }
+.home-page .contact-person small { font-size: .9375rem; color: #485d5b; }
+.home-page .contact .field label {
+  color: #334b49;
+  font-size: .9375rem;
+  font-weight: 600;
+}
+.home-page .contact .field :is(input, textarea) {
+  min-height: 48px;
+  font-size: 1rem;
+}
+.home-page .contact .field :is(input, textarea)::placeholder { color: #546963; }
+.home-page .contact .consent { font-size: .875rem; color: #485d5b; }
+.home-page .contact .consent input { width: 18px; height: 18px; margin-top: 2px; }
+.home-page .contact .lead-form .btn { min-height: 48px; font-size: 1rem; }
+.home-page .contact .form-result { font-size: .9375rem; }
+
+.site-footer .footer-col h3 {
+  margin-bottom: 12px;
+  color: #fff;
+  font-size: .875rem;
+  line-height: 1.4;
+}
+.site-footer .footer-col a,
+.site-footer .footer-col:last-child a {
+  display: block;
+  margin: 0;
+  padding-block: 7px;
+  font-size: clamp(.9375rem, 1.2vw, 1.0625rem);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.site-footer .footer-line,
+.site-footer .footer-risk {
+  color: #fff;
+  font-size: .875rem;
+  line-height: 1.55;
+}
+@media (max-width: 800px) {
+  .home-page .contact-box { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 360px) {
+  .site-footer .footer-columns { grid-template-columns: minmax(0, 1fr); }
+}
