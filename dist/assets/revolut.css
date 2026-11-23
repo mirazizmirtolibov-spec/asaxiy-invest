@@ -908,7 +908,7 @@
   width: min(61vw, 780px);
   transform: translateX(-50%) scale(var(--reveal-scale));
   transform-origin: center top;
-  will-change: transform;
+  will-change: top, transform;
 }
 .rv-phone-reveal-device img { width: 100%; height: auto; }
 .rv-phone-reveal-copy {

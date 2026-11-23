@@ -159,7 +159,7 @@
   .home-page .rv-download-badge svg { width: 22px; }
 }
 /* Short landscape scenes use normal flow: every sentence remains reachable. */
-@media (max-width: 900px) and (max-height: 520px), (prefers-reduced-motion: reduce) {
+@media (max-width: 800px) and (max-height: 520px), (prefers-reduced-motion: reduce) {
   .home-page .rv-phone-reveal:has(+ .coin-journey) { height: auto; }
   .home-page .rv-phone-reveal-stage {
     position: relative; height: auto; min-height: 0; padding: 96px max(24px, 6vw) 48px;
@@ -176,7 +176,7 @@
   }
   .home-page .rv-phone-reveal-cta { visibility: visible; }
 }
-@media (max-width: 900px) and (max-height: 520px) {
+@media (max-width: 800px) and (max-height: 520px) {
   .home-page .rv-hero:has(.rv-triangle-light) { height: auto; min-height: 100svh; }
   .home-page .rv-hero:has(.rv-triangle-light) .rv-hero-content { padding: 104px 28px 64px; }
   .home-page .rv-hero:has(.rv-triangle-light) .rv-hero-content h1 { margin: 0; font-size: clamp(2rem, 5.5vw, 3rem); }
@@ -265,7 +265,37 @@
 }
 
 @media (max-width: 800px) {
-  /* Keep the rotating faces, using half as many rim layers on mobile. */
-  .coin-journey__canvas.is-orbiting .coin-journey__rim:nth-of-type(2n + 3) { display: none; }
-  .coin-journey__canvas.is-orbiting .coin-journey__rim { width: 17.6cqw; }
+  .coin-journey__canvas.is-animated .coin-journey__coin {
+    left: 0;
+    top: 0;
+    animation: none;
+    transform: translate3d(calc(var(--coin-x, 50vw) - 50%), calc(var(--coin-y, 0px) - 50%), 0)
+      var(--orbit-offset, translate(0)) scale(var(--coin-scale, 1));
+  }
+
+  /* The coin uses one double-sided texture during mobile rotation. */
+  .coin-journey__canvas.is-orbiting .coin-journey__face {
+    backface-visibility: visible;
+    transform: none;
+  }
+  .coin-journey__canvas.is-orbiting :is(.coin-journey__face--back, .coin-journey__rim) {
+    display: none;
+  }
+
+  .home-page .menu-toggle span,
+  .home-page .menu-toggle span::before,
+  .home-page .menu-toggle span::after {
+    width: 24px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+
+  .home-page .menu-toggle span::before {
+    content: '';
+    position: absolute;
+    inset: -6px 0 auto;
+  }
+
+  .home-page .menu-open .menu-toggle span::before { display: none; }
 }

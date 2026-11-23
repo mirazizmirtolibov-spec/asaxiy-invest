@@ -44,7 +44,7 @@
   const section = document.querySelector('.rv-phone-reveal');
   if (!section) return;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const shortScreen = matchMedia('(max-width: 900px) and (max-height: 520px)');
+  const shortScreen = matchMedia('(max-width: 800px) and (max-height: 520px)');
   const stage = section.querySelector('.rv-phone-reveal-stage');
   const device = section.querySelector('.rv-phone-reveal-device');
   const header = document.querySelector('.home-page .site-header');
@@ -80,8 +80,45 @@
     };
   }
 
+  function paintDesktop() {
+    device.classList.remove('is-scroll-driven', 'is-settled');
+    const rect = section.getBoundingClientRect();
+    const stageHeight = stage.offsetHeight;
+    const heroRect = hero.getBoundingClientRect();
+    const scrolled = Math.max(0, -heroRect.top);
+    const progress = clamp(scrolled / (hero.offsetHeight * 1.18));
+    const eased = progress * (2 - progress);
+    const copy = clamp((progress - .65) / .32);
+    const baseWidth = device.offsetWidth;
+    const phoneRatio = 2048 / 1039;
+    const compact = innerWidth <= 620;
+    const finalWidth = Math.min(baseWidth * .46, stageHeight * (compact ? .52 : .70) / phoneRatio);
+    const finalTop = stageHeight * (compact ? .45 : .54) - finalWidth * phoneRatio / 2;
+    const startTop = stageHeight * .80;
+    device.style.setProperty('--reveal-scale', (1 - eased * (1 - finalWidth / baseWidth)).toFixed(4));
+    const stageExitOffset = Math.min(0, rect.bottom - stageHeight);
+    device.style.setProperty('--reveal-top', (startTop + eased * (finalTop - startTop) + stageExitOffset).toFixed(2) + 'px');
+    stage.style.setProperty('--reveal-half-phone', (finalWidth / 2).toFixed(2) + 'px');
+    stage.style.setProperty('--reveal-copy-opacity', copy.toFixed(3));
+    stage.style.setProperty('--reveal-copy-shift', ((1 - copy) * 28).toFixed(1) + 'px');
+    stage.style.setProperty('--reveal-cta-visibility', copy > .1 ? 'visible' : 'hidden');
+    if (header) {
+      const bounds = header.getBoundingClientRect();
+      const midpoint = (bounds.top + bounds.bottom) / 2;
+      const overDarkScene = heroRect.bottom > midpoint ||
+        (rect.top <= midpoint && rect.bottom > midpoint);
+      header.classList.toggle('over-phone-reveal', overDarkScene);
+    }
+  }
+
   function paint(now) {
     frame = 0;
+    if (innerWidth > 800) {
+      if (!reducedMotion.matches) paintDesktop();
+      else device.classList.remove('is-scroll-driven', 'is-settled');
+      progress = undefined;
+      return;
+    }
     const rect = section.getBoundingClientRect();
     const heroRect = hero.getBoundingClientRect();
     const midpoint = (header?.offsetHeight ?? 0) / 2;
@@ -215,7 +252,7 @@
     const hashAtResize = location.hash;
     resizeFrame = requestAnimationFrame(() => {
       resizeFrame = 0;
-      if (location.hash === hashAtResize && anchor && (window.visualViewport?.scale ?? 1) === 1) {
+      if ((innerWidth > 800 || location.hash === hashAtResize) && anchor && (window.visualViewport?.scale ?? 1) === 1) {
         const bounds = anchor.section.getBoundingClientRect();
         const adjustment = bounds.top + bounds.height * anchor.progress - readingLine();
         if (Math.abs(adjustment) > 2) scrollTo({ top: scrollY + adjustment, behavior: 'instant' });

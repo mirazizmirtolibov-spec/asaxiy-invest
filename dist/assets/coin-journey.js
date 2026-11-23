@@ -10,7 +10,7 @@
   const reveal = document.querySelector('.rv-phone-reveal-stage');
   const logoVariants = [...document.querySelectorAll('#header .brand-logo')];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const shortScreen = matchMedia('(max-width: 900px) and (max-height: 520px)');
+  const shortScreen = matchMedia('(max-width: 800px) and (max-height: 520px)');
   let frame = 0;
   let geometryDirty = true;
   let maxCopyHeight = 0;
@@ -44,6 +44,10 @@
       // Fade the orientation back to the front face before handing the coin back to scroll.
       const nearestTurn = turn - 360 * Math.round(turn / 360);
       const rotation = turn - nearestTurn * (1 - motion);
+      if (innerWidth <= 800) {
+        piece.style.setProperty('--coin-turn', `rotateY(${rotation}deg)`);
+        continue;
+      }
       const lean = 23 * Math.sin(angle + .3) * motion;
       piece.style.setProperty('--coin-turn', `rotateZ(${lean}deg) rotateY(${rotation}deg) rotateX(${lean * .8}deg)`);
     }
@@ -71,8 +75,9 @@
       maxCopyHeight = Math.max(...chapters.map(chapter => chapter.offsetHeight));
       geometryDirty = false;
     }
-    const animate = !reducedMotion.matches && !shortScreen.matches
-      && (innerWidth > 800 || maxCopyHeight < innerHeight * .58);
+    const mobile = innerWidth <= 800;
+    const animate = !reducedMotion.matches && (!mobile ||
+      (!shortScreen.matches && maxCopyHeight < innerHeight * .58));
     canvas.classList.toggle('is-animated', animate);
     if (!animate) {
       clearArc();
@@ -81,12 +86,15 @@
     }
 
     const bounds = canvas.getBoundingClientRect();
-    if (bounds.top > innerHeight * 1.8 || bounds.bottom < 0) {
+    if (mobile && (bounds.top > innerHeight * 1.8 || bounds.bottom < 0)) {
       clearArc();
       return;
     }
-    const stageBounds = stage.getBoundingClientRect();
-    const height = stageBounds.height;
+    const height = stage.offsetHeight;
+    // Derive sticky position from the same scroll sample as the scene.
+    const stageTop = mobile
+      ? Math.min(Math.max(0, bounds.top), bounds.bottom - height)
+      : stage.getBoundingClientRect().top;
     const scroll = -bounds.top;
     const arrivalLead = height * .16;
     const entrance = ease((scroll + height * .72) / (height * .56));
@@ -97,7 +105,7 @@
     const docking = ease((scroll - holdEnd) / (dockAt - holdEnd));
     const showcaseScale = innerWidth <= 680 ? 1.46 : 1.58;
     const revealScale = .78;
-    const visibleLogo = logoVariants.find(logo => logo.getClientRects().length);
+    const visibleLogo = mobile ? null : logoVariants.find(logo => logo.getClientRects().length);
     const logoLeft = visibleLogo?.getBoundingClientRect().left ?? bounds.left;
     // The visible metal spans about 89% of the original square PNG.
     const showcaseX = innerWidth <= 800 ? bounds.width * .5
@@ -105,7 +113,7 @@
     const startX = bounds.width * .156;
     const entryX = startX + (showcaseX - startX) * entrance;
     const arcX = bounds.width / 2;
-    const arcY = bounds.top + arcOffset - stageBounds.top;
+    const arcY = bounds.top + arcOffset - stageTop;
     const arcTop = bounds.top + arcOffset;
     const radiusX = Math.min(bounds.width * .34, 420);
     const margin = coin.offsetWidth / 2;
@@ -113,7 +121,7 @@
     const lift = radiusY * .36 + Math.min(height * .045, margin * .38);
     if ((docking === 1 || (orbit && docking > .90))
       && arcTop - lift + radiusY > -margin && arcTop - lift - radiusY < innerHeight + margin) {
-      const slots = orbit?.slots ?? arc.map(piece => piece === coin
+      const slots = (mobile ? orbit?.slots : null) ?? arc.map(piece => piece === coin
         ? [0, 0]
         : [piece.offsetLeft - arcX, piece.offsetTop - arcOffset]);
       orbit = { radiusX, radiusY, lift, slots, blend: ease((docking - .90) / .10) };
@@ -127,10 +135,10 @@
     const peek = ease((revealCopy - .38) / .60);
     const startDiameter = coin.offsetWidth * revealScale * .89;
     const parkedOffset = startDiameter * .30;
-    const revealBottom = reveal?.getBoundingClientRect().bottom ?? bounds.top;
+    const revealBottom = mobile ? bounds.top : (reveal?.getBoundingClientRect().bottom ?? bounds.top);
     const parkedY = Math.min(bounds.top + parkedOffset, revealBottom + startDiameter * (.55 - .25 * peek));
     const showcaseY = height * (innerWidth <= 800 ? .27 : .52);
-    const entryY = parkedY - stageBounds.top + (showcaseY - parkedOffset - arrivalLead) * entrance
+    const entryY = parkedY - stageTop + (showcaseY - parkedOffset - arrivalLead) * entrance
       + Math.max(0, scroll + arrivalLead);
 
     coin.style.setProperty('--coin-x', entryX + (arcX - entryX) * docking + 'px');
@@ -138,7 +146,7 @@
     coin.style.setProperty('--coin-scale', scale + (1 - scale) * docking);
     const floatIn = ease(scroll / (height * .22));
     const floatOut = ease((holdEnd - scroll) / (height * .22));
-    coin.style.setProperty('--coin-float', 4 * floatIn * floatOut + 'px');
+    coin.style.setProperty('--coin-float', (mobile ? 0 : 4 * floatIn * floatOut) + 'px');
 
     for (const [index, chapter] of chapters.entries()) {
       const progress = (scroll - chapterDistance * index) / chapterDistance;
@@ -161,7 +169,7 @@
   addEventListener('scroll', requestDraw, { passive: true });
   function refreshGeometry() {
     geometryDirty = true;
-    clearArc();
+    if (orbit) orbit.slots = null;
     requestDraw();
   }
   addEventListener('resize', refreshGeometry);
