@@ -266,10 +266,11 @@
 
 @media (max-width: 800px) {
   .coin-journey__canvas.is-animated .coin-journey__coin {
-    left: 50%;
-    top: 27%;
+    left: 0;
+    top: 0;
     animation: none;
-    transform: translate3d(-50%, -50%, 0) scale(1.46);
+    transform: translate3d(calc(var(--coin-x, 50vw) - 50%), calc(var(--coin-y, 0px) - 50%), 0)
+      var(--orbit-offset, translate(0)) scale(var(--coin-scale, 1));
   }
 
   /* Keep both faces and the 3D edge with fewer rim pieces on mobile. */
