@@ -4,6 +4,8 @@
   top: 0;
 }
 
-.coin-journey__canvas.is-animated #coin-landing {
-  top: calc(var(--coin-arc-top) - 112svh + 105px);
+@media (prefers-reduced-motion: no-preference) {
+  #coin-landing {
+    top: calc(var(--coin-arc-top) - 72svh + 105px);
+  }
 }

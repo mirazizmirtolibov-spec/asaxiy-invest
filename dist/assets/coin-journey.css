@@ -47,12 +47,12 @@
   z-index: var(--arc-layer);
   left: var(--arc-x);
   top: calc(var(--coin-arc-top) + var(--arc-drop) * var(--arc-step));
-  transform: translate(-50%, -50%) rotate(var(--arc-angle));
+  transform: translate(-50%, -50%) rotate(var(--arc-angle)) var(--arc-motion, translate(0));
 }
 .coin-journey__coin {
   left: var(--coin-x, 50%);
   top: var(--coin-y, var(--coin-arc-top));
-  transform: translate(-50%, -50%) scale(var(--coin-scale, 1));
+  transform: translate(-50%, -50%) scale(var(--coin-scale, 1)) var(--arc-motion, translate(0));
 }
 @media (prefers-reduced-motion: no-preference) {
   .coin-journey__canvas.is-animated .coin-journey__coin {
