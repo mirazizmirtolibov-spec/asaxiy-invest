@@ -5,7 +5,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const header=$('#header'), menu=$('.menu-toggle');
 menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Menyuni yopish':'Menyuni ochish');header.classList.toggle('menu-open',open)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&header?.classList.contains('menu-open')){header.classList.remove('menu-open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Menyuni ochish');menu.focus()}});
-$$('.nav-links a').forEach(a=>a.addEventListener('click',()=>{header.classList.remove('menu-open');menu.setAttribute('aria-expanded','false')}));
+$$('.nav-links a').forEach(a=>a.addEventListener('click',()=>{header.classList.remove('menu-open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Menyuni ochish')}));
 const reveals=$$('.reveal');
 if('IntersectionObserver' in window&&!reduced){const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.08});reveals.forEach(el=>obs.observe(el))}else reveals.forEach(el=>el.classList.add('visible'));
 const reading=$('[data-reading]');let words=[];

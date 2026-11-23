@@ -10,6 +10,7 @@
   const reveal = document.querySelector('.rv-phone-reveal-stage');
   const logoVariants = [...document.querySelectorAll('#header .brand-logo')];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const shortScreen = matchMedia('(max-width: 900px) and (max-height: 520px)');
   let frame = 0;
   let arcFrame = 0;
   let orbit = null;
@@ -23,7 +24,7 @@
 
   function drawArc(now) {
     arcFrame = 0;
-    if (!orbit || reducedMotion.matches) return;
+    if (!orbit || reducedMotion.matches || document.hidden) return;
     orbitStarted ??= now;
     const time = (now - orbitStarted) / 1000;
     const { radiusX, radiusY, lift, slots, blend } = orbit;
@@ -63,7 +64,10 @@
 
   function draw() {
     frame = 0;
-    const animate = !reducedMotion.matches;
+    // A tall paragraph must fit below the coin at the visitor's text size.
+    const maxCopyHeight = Math.max(...chapters.map(chapter => chapter.offsetHeight));
+    const animate = !reducedMotion.matches && !shortScreen.matches
+      && (innerWidth > 800 || maxCopyHeight < innerHeight * .58);
     canvas.classList.toggle('is-animated', animate);
     if (!animate) {
       clearArc();
@@ -87,7 +91,8 @@
     const visibleLogo = logoVariants.find(logo => logo.getClientRects().length);
     const logoLeft = visibleLogo?.getBoundingClientRect().left ?? bounds.left;
     // The visible metal spans about 89% of the original square PNG.
-    const showcaseX = logoLeft - bounds.left + coin.offsetWidth * showcaseScale * .89 / 2;
+    const showcaseX = innerWidth <= 800 ? bounds.width * .5
+      : logoLeft - bounds.left + coin.offsetWidth * showcaseScale * .89 / 2;
     const startX = bounds.width * .156;
     const entryX = startX + (showcaseX - startX) * entrance;
     const arcX = bounds.width / 2;
@@ -115,7 +120,7 @@
     const parkedOffset = startDiameter * .30;
     const revealBottom = reveal?.getBoundingClientRect().bottom ?? bounds.top;
     const parkedY = Math.min(bounds.top + parkedOffset, revealBottom + startDiameter * (.55 - .25 * peek));
-    const showcaseY = height * (innerWidth <= 680 ? .28 : .52);
+    const showcaseY = height * (innerWidth <= 800 ? .27 : .52);
     const entryY = parkedY - stageBounds.top + (showcaseY - parkedOffset - arrivalLead) * entrance
       + Math.max(0, scroll + arrivalLead);
 
@@ -147,6 +152,12 @@
   addEventListener('scroll', requestDraw, { passive: true });
   addEventListener('resize', requestDraw);
   reducedMotion.addEventListener('change', requestDraw);
+  shortScreen.addEventListener('change', requestDraw);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { cancelAnimationFrame(arcFrame); arcFrame = 0; }
+    else requestDraw();
+  });
+  document.fonts?.ready.then(requestDraw);
   draw();
   // Apply the deep link after the browser restores its scroll position.
   addEventListener('pageshow', event => {

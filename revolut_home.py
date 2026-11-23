@@ -16,7 +16,7 @@ def make_home(MARK, BRAND, AR, ICONS, download_badges, faq, contact, *, opening,
   <div class="wrap">
     <div class="rv-center-heading">
       <h2 id="download-title">Sarmoyangizni<br>ilovada boshqaring.</h2>
-      <p>Mablag‘ kiriting, portfelingizni va hisoblangan foydani kuzating.<br>Sarmoyangiz haqidagi ma’lumotlar kerak paytda qo‘lingiz ostida bo‘lsin.</p>
+      <p>Mablag‘ kiriting, portfelingizni va hisoblangan foydani kuzating.<br> Sarmoyangiz haqidagi ma’lumotlar kerak paytda qo‘lingiz ostida bo‘lsin.</p>
     </div>
     <div class="rv-download-grid">
       {download_badges[0]}

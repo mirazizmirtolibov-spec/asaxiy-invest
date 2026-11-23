@@ -45,3 +45,9 @@ The opening now follows the supplied 16.69-second recording. The hero photograph
 ## Impact page
 
 `impact_story.py` and scoped `impact.css`/`impact.js` present an image-led narrative: large hero photo, editorial story, full-width animated SVG, story, photographic slideshow, community story, large ambition typography, meeting photograph and a unified voice stream. The slideshow crossfades automatically only while visible, pauses when hidden/focused and offers previous/next/pause, arrow keys and touch swipe. Reduced-motion disables autoplay and motion. All three gallery photos retain full source resolution. No testimonial tabs or dashboard cards remain. Investor excerpts retain their actual attribution; the trader voice is visibly labelled as a fictional example. The $1bn ambition remains labelled a strategic goal.
+
+## Home mobile adaptation
+
+`dist/assets/home-mobile.css` is loaded only for home layouts. It retains the brand palette and desktop layout, with fluid heading sizes, 16px body text, 44–50px touch controls, symmetrical gutters, a scroll-snap story strip, stacked calculator and contact form, and direct store buttons on phones. The phone reveal reserves space using the actual rendered text height. Short landscape screens and reduced-motion preferences use readable normal-flow scenes; oversized coin chapters also fall back to normal flow. Coin motion pauses while the document is hidden.
+
+QA: 320×568, 360×640, 390×844, 430×932, 768×1024, 844×390 and 1280×832 browser frames; checked document overflow, mobile menu, phone reveal, coin chapters, FAQ, calculator inputs/chart, store anchors and contact layout. This is browser layout QA, not a physical iOS/Safari device test.
