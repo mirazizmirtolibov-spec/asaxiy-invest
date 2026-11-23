@@ -183,3 +183,62 @@
   .home-page .rv-hero:has(.rv-triangle-light) .rv-hero-copy { margin-top: 20px; }
   .home-page .rv-hero:has(.rv-triangle-light) .rv-hero-copy .btn { margin-top: 20px; }
 }
+
+.home-mobile-menu { display: none; }
+
+@media (max-width: 800px) {
+  .home-page .nav-actions > .btn { display: none; }
+  .home-page .nav-actions { margin-inline-start: auto; }
+  html:has(.home-page .site-header.menu-open) { overflow: hidden; }
+  .home-page .site-header.menu-open {
+    height: 100vh;
+    height: 100dvh;
+    background: radial-gradient(ellipse at 12% 0%, #005452, transparent 78%), #0f2928;
+    color: #fff;
+  }
+  .home-page .site-header.menu-open .brand-logo-light { display: block; }
+  .home-page .site-header.menu-open .brand-logo-dark { display: none; }
+  .home-page .site-header.menu-open .menu-toggle { color: inherit; }
+  .home-page .site-header.menu-open .menu-toggle span { transform: rotate(45deg); }
+  .home-page .site-header.menu-open .menu-toggle span::after { top: 0; transform: rotate(90deg); }
+  .home-page .site-header.menu-open .nav-links {
+    display: block;
+    bottom: 0;
+    max-height: none;
+    padding: 24px var(--home-gutter) max(28px, env(safe-area-inset-bottom));
+    background: transparent;
+    overscroll-behavior: contain;
+  }
+  .home-page .nav-links > a { display: none; }
+  .home-page .menu-open .home-mobile-menu { display: grid; }
+  .home-mobile-menu details { border-bottom: 1px solid rgb(255 255 255 / 24%); min-width: 0; }
+  .home-mobile-menu summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 60px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  .home-mobile-menu summary::-webkit-details-marker { display: none; }
+  .home-mobile-menu summary::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    margin-inline-end: 5px;
+    border-inline-end: 2px solid;
+    border-block-end: 2px solid;
+    transform: rotate(45deg);
+    flex: none;
+  }
+  .home-mobile-menu details[open] summary::after { transform: rotate(225deg); }
+  .home-mobile-menu details > div { padding: 0 0 12px 12px; }
+  .home-page .site-header.menu-open .home-mobile-menu a {
+    color: #fff;
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+  }
+}
