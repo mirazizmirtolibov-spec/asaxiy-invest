@@ -4,9 +4,9 @@
   padding: clamp(32px, 5vw, 80px) 0;
 }
 .home-calculator > .wrap {
-  width: min(100%, 1440px);
+  width: min(100%, calc(var(--site-nav-width) + 2 * var(--site-nav-gutter)));
   max-width: none;
-  padding-inline: clamp(20px, 4vw, 64px);
+  padding-inline: var(--site-nav-gutter) calc(var(--site-nav-gutter) + var(--site-nav-menu-space));
 }
 .home-calculator .calc-panel {
   --calc-surface: #f0f1f1;
@@ -203,7 +203,7 @@
 .calc-panel-method { margin-top: 14px; color: #435b55; font-size: .82rem; }
 .calc-panel-method summary { cursor: pointer; }
 .calc-panel-method p { margin: .6em 0 0; }
-@media (max-width: 760px) {
+@media (max-width: 800px) {
   .calc-panel-heading { align-items: start; flex-direction: column; }
   .calc-panel-layout { grid-template-columns: minmax(0, 1fr); }
   .calc-panel-chart { height: clamp(125px, 36vw, 200px); }

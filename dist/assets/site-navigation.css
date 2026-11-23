@@ -1,3 +1,30 @@
+:root {
+  --site-nav-width: 1136px;
+  --site-nav-gutter: 72px;
+  --site-nav-menu-space: 0px;
+}
+
+@media (max-width: 1100px) {
+  :root { --site-nav-gutter: 50px; }
+}
+@media (max-width: 800px) {
+  :root {
+    --site-nav-gutter: 28px;
+    --site-nav-menu-width: 44px;
+    --site-nav-mobile-gap: 12px;
+    --site-nav-menu-space: calc(var(--site-nav-menu-width) + var(--site-nav-mobile-gap));
+  }
+}
+@media (max-width: 560px) {
+  :root {
+    --site-nav-gutter: 22px;
+    --site-nav-mobile-gap: 4px;
+  }
+}
+@media (max-width: 374px) {
+  :root { --site-nav-gutter: 18px; }
+}
+
 .site-header .nav-links {
   font-size: 16px;
   font-weight: 500;
