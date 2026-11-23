@@ -1347,9 +1347,13 @@ html:has(.rv-download--qr:target) { scroll-padding-top: var(--download-nav-heigh
 .home-page .contact .form-result { font-size: .9375rem; }
 
 .site-footer .footer-col h3 {
-  margin-bottom: 12px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgb(255 255 255 / 35%);
   color: #fff;
   font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .06em;
   line-height: 1.4;
 }
 .site-footer .footer-col a,
