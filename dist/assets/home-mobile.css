@@ -294,3 +294,8 @@
 
   .home-page .menu-open .menu-toggle span::before { display: none; }
 }
+
+@media (max-width: 800px) {
+  /* Cover the fractional-pixel seam where Safari composites the sticky scene. */
+  .home-page .rv-phone-reveal-stage { box-shadow: 0 -2px 0 #000; }
+}
