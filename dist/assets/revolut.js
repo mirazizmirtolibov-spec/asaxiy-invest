@@ -63,11 +63,10 @@
     const compact = innerWidth <= 620;
     const finalWidth = Math.min(baseWidth * .46, stageHeight * (compact ? .52 : .70) / phoneRatio);
     const finalTop = stageHeight * (compact ? .45 : .54) - finalWidth * phoneRatio / 2;
+    const startTop = stageHeight * .80;
     device.style.setProperty('--reveal-scale', (1 - eased * (1 - finalWidth / baseWidth)).toFixed(4));
     const stageExitOffset = Math.min(0, rect.bottom - stageHeight);
-    const startWeight = (1 - eased).toFixed(4);
-    const topOffset = (eased * finalTop + stageExitOffset).toFixed(2);
-    device.style.setProperty('--reveal-top', `calc(var(--hero-phone-start) * ${startWeight} + ${topOffset}px)`);
+    device.style.setProperty('--reveal-top', (startTop + eased * (finalTop - startTop) + stageExitOffset).toFixed(2) + 'px');
     stage.style.setProperty('--reveal-half-phone', (finalWidth / 2).toFixed(2) + 'px');
     stage.style.setProperty('--reveal-copy-opacity', copy.toFixed(3));
     stage.style.setProperty('--reveal-copy-shift', ((1 - copy) * 28).toFixed(1) + 'px');
