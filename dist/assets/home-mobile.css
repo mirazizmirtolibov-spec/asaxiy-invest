@@ -248,3 +248,18 @@
     background: rgb(8 20 20 / 90%) !important;
   }
 }
+
+@media (max-width: 800px) {
+  .home-page .site-header.menu-open .home-mobile-menu .home-menu-download {
+    justify-content: center;
+    margin-top: 24px;
+    min-height: 50px;
+    background: #fff;
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .home-page .home-menu-download:focus-visible {
+    outline-offset: 3px;
+  }
+}

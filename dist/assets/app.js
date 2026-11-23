@@ -3,7 +3,17 @@
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const header=$('#header'), menu=$('.menu-toggle');
-menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Menyuni yopish':'Menyuni ochish');header.classList.toggle('menu-open',open)});
+menu?.addEventListener('click', () => {
+  const open = menu.getAttribute('aria-expanded') !== 'true';
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? 'Menyuni yopish' : 'Menyuni ochish');
+  header.classList.toggle('menu-open', open);
+  const firstGroup = open && $('.home-mobile-menu details', header);
+  if (firstGroup) {
+    $$('.home-mobile-menu details', header).forEach(group => { group.open = group === firstGroup; });
+    $('#main-nav', header).scrollTop = 0;
+  }
+});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&header?.classList.contains('menu-open')){header.classList.remove('menu-open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Menyuni ochish');menu.focus()}});
 $$('.nav-links a').forEach(a=>a.addEventListener('click',()=>{header.classList.remove('menu-open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Menyuni ochish')}));
 const reveals=$$('.reveal');

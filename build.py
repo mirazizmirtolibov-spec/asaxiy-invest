@@ -40,10 +40,12 @@ FOOTER=f'''<footer class="site-footer"><div class="wrap"><div class="footer-top"
 def home_header(header):
  from re import findall
  groups = findall(r'<div class="footer-col"><h3>(.*?)</h3>(.*?)</div>', FOOTER)
+ groups[0], groups[1] = groups[1], groups[0]
  menu = ''.join(
-  f'<details name="home-menu-group"><summary>{title}</summary><div>{links}</div></details>'
-  for title, links in groups
+  f'<details name="home-menu-group"{state}><summary>{title}</summary><div>{links}</div></details>'
+  for (title, links), state in zip(groups, (' open', '', '', ''), strict=True)
  )
+ menu += '<a class="home-menu-download btn" href="#ilovani-yuklash">Ilovani yuklash</a>'
  return header.replace('</nav>', f'<div class="home-mobile-menu">{menu}</div></nav>', 1)
 
 from faq_content import FAQS, HOME_FAQ_NUMBERS
@@ -133,7 +135,7 @@ def save(route,title,body,home=False):
  footer = FOOTER
  if not home and has_investment_calculator:
   footer = CALCULATOR_PANEL.replace('href="#ilovani-yuklash"', 'href="/#ilovani-yuklash"') + footer
- html=f'''<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} — Asaxiy Invest</title><meta name="description" content="{desc}"><meta name="theme-color" content="#007c7c"><meta property="og:title" content="{title} — Asaxiy Invest"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:image" content="https://asaxiy-invest-hikoya.mirazizmirtolibov.chatgpt.site/assets/city-life.jpg"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="/assets/style.css?v=71"><link rel="stylesheet" href="/assets/revolut.css?v={motion_css}"><script src="/assets/app.js?v=mobile-1" defer></script><script src="/assets/revolut.js?v={motion_js}" defer></script></head><body id="top" class="{'home-page' if home else 'inner-page'}">{home_header(HEADER) if home else HEADER}{body}{footer}</body></html>'''
+ html=f'''<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} — Asaxiy Invest</title><meta name="description" content="{desc}"><meta name="theme-color" content="#007c7c"><meta property="og:title" content="{title} — Asaxiy Invest"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:image" content="https://asaxiy-invest-hikoya.mirazizmirtolibov.chatgpt.site/assets/city-life.jpg"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="/assets/style.css?v=71"><link rel="stylesheet" href="/assets/revolut.css?v={motion_css}"><script src="/assets/app.js?v=mobile-2" defer></script><script src="/assets/revolut.js?v={motion_js}" defer></script></head><body id="top" class="{'home-page' if home else 'inner-page'}">{home_header(HEADER) if home else HEADER}{body}{footer}</body></html>'''
  if route=='qanday-ishlaydi':
   import re
   html=re.sub(r'<section class="next-section">.*?</section>', '', html, count=1, flags=re.S)
