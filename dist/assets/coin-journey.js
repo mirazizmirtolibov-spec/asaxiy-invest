@@ -17,8 +17,6 @@
   let arcFrame = 0;
   let orbit = null;
   let orbitStarted = null;
-  let mobileDockY;
-  let lastMobileFrame;
   const mobileStyles = new WeakMap();
   const fullTurn = 2 * Math.PI;
 
@@ -37,6 +35,11 @@
     const revolution = time * fullTurn / 9.4;
 
     for (const [index, piece] of arc.entries()) {
+      if (piece === coin && innerWidth <= 800) {
+        piece.style.removeProperty('--orbit-offset');
+        piece.style.removeProperty('--coin-turn');
+        continue;
+      }
       const angle = revolution + (index - 3) * fullTurn / arc.length;
       const [slotX, slotY] = slots[index];
       const x = (Math.sin(angle) * radiusX - slotX) * motion;
@@ -77,7 +80,7 @@
     element.style.setProperty(name, value);
   }
 
-  function draw(now = performance.now()) {
+  function draw() {
     frame = 0;
     // A tall paragraph must fit below the coin at the visitor's text size.
     if (geometryDirty) {
@@ -89,8 +92,6 @@
       (!shortScreen.matches && maxCopyHeight < innerHeight * .58));
     canvas.classList.toggle('is-animated', animate);
     if (!animate) {
-      mobileDockY = undefined;
-      mobileStyles.delete(coin);
       clearArc();
       for (const name of ['--coin-x', '--coin-y', '--coin-scale', '--coin-float']) coin.style.removeProperty(name);
       return;
@@ -98,7 +99,6 @@
 
     const bounds = canvas.getBoundingClientRect();
     if (mobile && (bounds.top > innerHeight * 1.8 || bounds.bottom < 0)) {
-      mobileDockY = undefined;
       clearArc();
       return;
     }
@@ -156,33 +156,15 @@
       : parkedY - stageTop + (showcaseY - parkedOffset - arrivalLead) * entrance
         + Math.max(0, scroll + arrivalLead);
 
-    const targetY = entryY + (arcY - entryY) * docking;
-    let positionY = targetY;
-    if (mobile) {
-      const elapsed = Math.min(32, now - (lastMobileFrame ?? now - 16.67));
-      lastMobileFrame = now;
-      // Filter small scroll steps during the drop. Snap to the shared orbit
-      // origin at docking so the rotating group has one consistent geometry.
-      if (mobileDockY === undefined || docking === 0 || docking === 1 ||
-          Math.abs(targetY - mobileDockY) > height * .22) {
-        mobileDockY = targetY;
-      } else {
-        mobileDockY += (targetY - mobileDockY) * (1 - Math.exp(-elapsed / 24));
-      }
-      if (Math.abs(targetY - mobileDockY) > .25) requestDraw();
-      else mobileDockY = targetY;
-      positionY = mobileDockY;
-    } else {
-      mobileDockY = undefined;
-      mobileStyles.delete(coin);
+    if (!mobile) {
       chapters.forEach(chapter => mobileStyles.delete(chapter));
+      coin.style.setProperty('--coin-x', entryX + (arcX - entryX) * docking + 'px');
+      coin.style.setProperty('--coin-y', entryY + (arcY - entryY) * docking + 'px');
+      coin.style.setProperty('--coin-scale', scale + (1 - scale) * docking);
+      const floatIn = ease(scroll / (height * .22));
+      const floatOut = ease((holdEnd - scroll) / (height * .22));
+      coin.style.setProperty('--coin-float', 4 * floatIn * floatOut + 'px');
     }
-    writeStyle(coin, '--coin-x', entryX + (arcX - entryX) * docking + 'px', mobile);
-    writeStyle(coin, '--coin-y', positionY + 'px', mobile);
-    writeStyle(coin, '--coin-scale', scale + (1 - scale) * docking, mobile);
-    const floatIn = ease(scroll / (height * .22));
-    const floatOut = ease((holdEnd - scroll) / (height * .22));
-    coin.style.setProperty('--coin-float', (mobile ? 0 : 4 * floatIn * floatOut) + 'px');
 
     for (const [index, chapter] of chapters.entries()) {
       const progress = (scroll - chapterDistance * index) / chapterDistance;
