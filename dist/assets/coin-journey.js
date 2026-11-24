@@ -90,6 +90,7 @@
     canvas.classList.toggle('is-animated', animate);
     if (!animate) {
       coin.classList.remove('is-viewport-pinned');
+      canvas.classList.remove('is-reading');
       mobileDockY = undefined;
       styleCache.delete(coin);
       clearArc();
@@ -100,6 +101,7 @@
     const bounds = canvas.getBoundingClientRect();
     if (mobile && (bounds.top > innerHeight * 1.8 || bounds.bottom < 0)) {
       coin.classList.remove('is-viewport-pinned');
+      canvas.classList.remove('is-reading');
       mobileDockY = undefined;
       clearArc();
       return;
@@ -180,7 +182,6 @@
       positionY = mobileDockY;
     } else {
       mobileDockY = undefined;
-      chapters.forEach(chapter => styleCache.delete(chapter));
     }
     const positionX = holding ? showcaseX : entryX + (arcX - entryX) * docking;
     const positionScale = holding ? showcaseScale : scale + (1 - scale) * docking;
@@ -192,7 +193,13 @@
       writeStyle(coin, '--coin-pin-y', showcaseY + 'px', true);
       writeStyle(coin, '--coin-pin-width', coinWidth + 'px', true);
     }
+    if (holding) {
+      writeStyle(canvas, '--copy-pin-left', bounds.left + bounds.width * (mobile ? .04 : .49) + 'px', true);
+      writeStyle(canvas, '--copy-pin-width', bounds.width * (mobile ? .92 : .46) + 'px', true);
+      writeStyle(canvas, '--copy-pin-top', height * (mobile ? .61 : .52) + 'px', true);
+    }
     coin.classList.toggle('is-viewport-pinned', holding);
+    canvas.classList.toggle('is-reading', holding);
 
     for (const [index, chapter] of chapters.entries()) {
       const progress = (scroll - chapterDistance * index) / chapterDistance;
@@ -203,14 +210,7 @@
       const fadeOut = mobile
         ? ease((progress - .915) / .12)
         : ease((progress - .78) / .22);
-      const shift = mobile ? 9 : 22;
-      writeStyle(chapter, '--chapter-opacity', fadeIn * (1 - fadeOut), mobile);
-      if (index === 0) {
-        writeStyle(chapter, '--chapter-shift-x', (1 - fadeIn) * (mobile ? 0 : Math.min(200, innerWidth * .14)) + 'px', mobile);
-        writeStyle(chapter, '--chapter-shift', -fadeOut * shift + 'px', mobile);
-      } else {
-        writeStyle(chapter, '--chapter-shift', (1 - fadeIn - fadeOut) * shift + 'px', mobile);
-      }
+      writeStyle(chapter, '--chapter-opacity', fadeIn * (1 - fadeOut), true);
     }
   }
 

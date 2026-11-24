@@ -121,9 +121,8 @@
 }
 .coin-journey__canvas.is-animated .coin-journey__chapter {
   grid-area: 1 / 1;
-  align-self: center;
+  align-self: start;
   opacity: var(--chapter-opacity, 0);
-  transform: translate(var(--chapter-shift-x, 0px), var(--chapter-shift, 0px));
   pointer-events: none;
 }
 .coin-journey__canvas:not(.is-animated) {
@@ -151,4 +150,12 @@
   top: var(--coin-pin-y);
   width: var(--coin-pin-width);
   transform: translate3d(-50%, -50%, 0) scale(var(--coin-scale, 1));
+}
+
+.coin-journey__canvas.is-animated.is-reading .coin-journey__copy {
+  position: fixed;
+  left: var(--copy-pin-left);
+  right: auto;
+  top: var(--copy-pin-top);
+  width: var(--copy-pin-width);
 }
