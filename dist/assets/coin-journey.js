@@ -130,7 +130,8 @@
     const docking = ease((scroll - holdEnd) / (dockAt - holdEnd));
     // Resolve the regular width against the canvas, even while fixed to the viewport.
     const coinWidth = Math.min(bounds.width * .19, 248);
-    const showcaseScale = innerWidth <= 680 ? 1.46 : 1.58;
+    const baseShowcaseScale = innerWidth <= 680 ? 1.46 : 1.58;
+    const showcaseScale = baseShowcaseScale * (mobile ? 2 : 1);
     const revealScale = .78;
     const visibleLogo = mobile ? null : logoVariants.find(logo => logo.getClientRects().length);
     const logoLeft = visibleLogo?.getBoundingClientRect().left ?? bounds.left;
@@ -157,7 +158,8 @@
     } else {
       clearArc();
     }
-    const scale = mobile ? showcaseScale : revealScale + (showcaseScale - revealScale) * entrance;
+    const entryScale = mobile ? baseShowcaseScale : revealScale;
+    const scale = entryScale + (showcaseScale - entryScale) * entrance;
     const revealCopy = Number(reveal?.style.getPropertyValue('--reveal-copy-opacity') || 0);
     const peek = ease((revealCopy - .38) / .60);
     const startDiameter = coinWidth * revealScale * .89;
