@@ -6,6 +6,16 @@ from partner_logos import BUSINESS_BRANDS, render_partner_logos
 
 DATA=json.loads((Path(__file__).parent/'content/business-official.json').read_text())
 def e(text):return escape(text,quote=True)
+
+def render_business_cover():
+    slides = []
+    for index, scene in enumerate(("bread", "dough", "loom", "ceramics", "potter")):
+        attributes = ' class="is-current" fetchpriority="high"' if index == 0 else ' fetchpriority="low"'
+        slides.append(
+            f'<img src="/assets/business-cover-{scene}.webp" alt="" width="1672" height="941"{attributes}>'
+        )
+    return '<div class="biz-scene-media biz-cover-slides" aria-hidden="true">' + ''.join(slides) + '</div>'
+
 def make_business(AR,ICONS):
  d=DATA;f=d['form'];labels=f['labels'];hints=f['hints'];ph=f['placeholders']
  def header(data):return f'<div class="official-intro"><h2>{e(data["title"])}</h2><p>{e(data["subtitle"])}</p></div>'
@@ -28,7 +38,7 @@ def make_business(AR,ICONS):
  faq=''.join(f'<details'+(' open' if i==0 else '')+f'><summary>{e(item["question"])}</summary><p>{e(item["answer"])}</p></details>' for i,item in enumerate(d['faq']['items']))
  business_fields=select('business_age','business_age')+number('monthly_revenue')+number('bank_turnover')+select('gross_margin','gross_margin')+number('net_profit')+number('total_debt')+number('credit_payment')
  return f'''<main id="main" class="inner-main">
-<section class="biz-hero biz-scene" aria-labelledby="business-title"><div class="biz-scene-media" aria-hidden="true"><img src="/assets/business-studio-wide.jpg" alt="" width="3200" height="2885" fetchpriority="high"></div><div class="biz-scene-shade" aria-hidden="true"></div><div class="biz-hero-content wrap"><h1 id="business-title" class="official-hero-title">{e(d['hero']['title'])}</h1><p>{e(d['hero']['subtitle'])}</p><div class="biz-actions"><a class="btn" href="#biznes-ariza">{e(f['title'].replace('qoldiring','qoldirish'))}</a></div></div></section>
+<section class="biz-hero biz-scene" aria-labelledby="business-title">{render_business_cover()}<div class="biz-scene-shade" aria-hidden="true"></div><div class="biz-hero-content wrap"><h1 id="business-title" class="official-hero-title">{e(d['hero']['title'])}</h1><p>{e(d['hero']['subtitle'])}</p><div class="biz-actions"><a class="btn" href="#biznes-ariza">{e(f['title'].replace('qoldiring','qoldirish'))}</a></div></div></section>
 <section class="biz-partners" aria-labelledby="biz-partners-title">
 <div class="wrap">
 <h2 id="biz-partners-title">Biz bilan ishlayotgan kompaniyalar</h2>

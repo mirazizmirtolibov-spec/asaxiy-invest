@@ -12,4 +12,17 @@ function render(){raf=0;const vh=innerHeight,nav=header?.offsetHeight||80;let ov
  }header?.classList.toggle('over-business-hero',over);}
 if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{for(const entry of entries){const s=states.find(s=>s.el===entry.target);s.active=entry.isIntersecting;s.media.style.willChange=s.active&&!reduced.matches?'transform':'auto'}schedule()},{rootMargin:'100px'});states.forEach(s=>observer.observe(s.el))}
 addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);addEventListener('pageshow',schedule);reduced.addEventListener('change',()=>{for(const s of states)s.media.style.willChange=s.active&&!reduced.matches?'transform':'auto';schedule()});document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else schedule()});schedule();
+const cover = states.find(({media}) => media.classList?.contains('biz-cover-slides'));
+if (cover) {
+  const slides = [...cover.media.querySelectorAll('img')];
+  let currentSlide = 0;
+  setInterval(() => {
+    if (document.hidden || reduced.matches || !cover.active) return;
+    const next = (currentSlide + 1) % slides.length;
+    if (!slides[next].complete || !slides[next].naturalWidth) return;
+    slides[currentSlide].classList.remove('is-current');
+    slides[next].classList.add('is-current');
+    currentSlide = next;
+  }, 10000);
+}
 })();

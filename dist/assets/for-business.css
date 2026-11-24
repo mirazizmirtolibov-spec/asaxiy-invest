@@ -125,3 +125,31 @@
 }
 @media(max-width:380px){.biz-needs-grid>div{display:block}.biz-needs-grid svg{margin-bottom:16px}.biz-needs-grid p{margin-top:12px}.biz-needs-grid h3,.biz-steps h3,.biz-criteria-list h3{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.biz-step-detail summary>span{transition:none}}
+
+.biz-cover-slides img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 750ms ease 750ms;
+}
+.biz-cover-slides img.is-current {
+  z-index: 1;
+  opacity: 1;
+  transition-delay: 0ms;
+}
+@media (max-width: 700px) {
+  .biz-hero .biz-cover-slides img {
+    object-position: 50% center;
+  }
+  .biz-hero .biz-cover-slides img[src$="business-cover-bread.webp"] {
+    object-position: 63% center;
+  }
+  .biz-hero .biz-cover-slides img[src$="business-cover-dough.webp"] {
+    object-position: 64% center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .biz-cover-slides img {
+    transition: none;
+  }
+}
