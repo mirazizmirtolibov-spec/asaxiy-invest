@@ -6,7 +6,18 @@
   const coin = stage.querySelector('.coin-journey__coin');
   const copy = stage.querySelector('.coin-journey__copy');
   const resting = [...canvas.querySelectorAll('.coin-journey__resting')];
-  const arc = [...resting.slice(0, 3), coin, ...resting.slice(3)];
+  const wheelCount = 20;
+  const wheelPitch = 2 * Math.PI / wheelCount;
+  const wheelSpeed = .27;
+  const wheel = document.createElement('div');
+  wheel.className = 'coin-journey__wheel';
+  wheel.setAttribute('aria-hidden', 'true');
+  const wheelCoins = Array.from({length: wheelCount - 1}, () => {
+    const face = resting[0].querySelector('img').cloneNode();
+    wheel.append(face);
+    return face;
+  });
+  canvas.append(wheel);
   const chapters = [...stage.querySelectorAll('.coin-journey__chapter')];
   const reveal = document.querySelector('.rv-phone-reveal-stage');
   const logoVariants = [...document.querySelectorAll('#header .brand-logo')];
@@ -21,37 +32,51 @@
   let mobileDockY;
   let lastMobileFrame;
   const styleCache = new WeakMap();
-  const fullTurn = 2 * Math.PI;
+  let gapSlot = null;
 
   function ease(value) {
     const progress = Math.max(0, Math.min(1, value));
     return progress * progress * (3 - 2 * progress);
   }
 
+  function wheelPoint(index, phase, radius) {
+    const raw = index * wheelPitch + phase;
+    const angle = Math.atan2(Math.sin(raw), Math.cos(raw));
+    return {
+      x: Math.sin(angle) * radius,
+      y: (1 - Math.cos(angle)) * radius * .66,
+      tilt: angle * 37,
+      opacity: 1 - ease((Math.abs(angle) - 3.08 * wheelPitch) / (.63 * wheelPitch))
+    };
+  }
+
   function drawArc(now) {
     arcFrame = 0;
     if (!orbit || reducedMotion.matches || document.hidden) return;
     orbitStarted ??= now;
-    const time = (now - orbitStarted) / 1000;
-    const { radiusX, radiusY, lift, slots, blend } = orbit;
-    const motion = ease(time / 1.15) * blend;
-    const revolution = time * fullTurn / 9.4;
-
-    for (const [index, piece] of arc.entries()) {
-      const angle = revolution + (index - 3) * fullTurn / arc.length;
-      const [slotX, slotY] = slots[index];
-      const x = (Math.sin(angle) * radiusX - slotX) * motion;
-      const y = (-lift - radiusY * Math.cos(angle) - slotY) * motion;
-      piece.style.setProperty('--orbit-offset', `translate(${x}px, ${y}px)`);
-
-      const turn = time * 360 / 4.7 + (index - 3) * 24;
-      // Fade the orientation back to the front face before handing the coin back to scroll.
-      const nearestTurn = turn - 360 * Math.round(turn / 360);
-      const rotation = turn - nearestTurn * (1 - motion);
-      const lean = 23 * Math.sin(angle + .3) * motion;
-      piece.style.setProperty('--coin-turn', `rotateZ(${lean}deg) rotateY(${rotation}deg) rotateX(${lean * .8}deg)`);
+    const phase = wheelPitch * .25 - (now - orbitStarted) / 1000 * wheelSpeed;
+    const {radius, docking, width} = orbit;
+    if (docking === 0) gapSlot = null;
+    if (docking > 0 && gapSlot === null) {
+      // Reserve the slot nearest the crest when the drop begins.
+      gapSlot = ((Math.round(-phase / wheelPitch) % wheelCount) + wheelCount) % wheelCount;
     }
-
+    wheelCoins.forEach((piece, index) => {
+      const before = index * wheelCount / (wheelCount - 1);
+      const after = index + (index >= gapSlot ? 1 : 0);
+      const p = wheelPoint(before + (after - before) * docking, phase, radius);
+      piece.style.opacity = p.opacity;
+      piece.style.transform = `translate3d(${width / 2 + p.x}px,${p.y}px,0) translate(-50%,-50%) rotate(${p.tilt}deg)`;
+      piece.style.zIndex = String(Math.round(100 - Math.abs(p.tilt)));
+    });
+    if (gapSlot !== null) {
+      const p = wheelPoint(gapSlot, phase, radius);
+      coin.style.setProperty('--orbit-offset', `translate3d(${p.x * docking}px,${p.y * docking}px,0) rotate(${p.tilt * docking}deg)`);
+      coin.style.opacity = String(1 - docking * (1 - p.opacity));
+    } else {
+      coin.style.removeProperty('--orbit-offset');
+      coin.style.removeProperty('opacity');
+    }
     arcFrame = requestAnimationFrame(drawArc);
   }
 
@@ -59,13 +84,12 @@
     if (!orbit) return;
     orbit = null;
     orbitStarted = null;
+    gapSlot = null;
     cancelAnimationFrame(arcFrame);
     arcFrame = 0;
-    canvas.classList.remove('is-orbiting');
-    for (const piece of arc) {
-      piece.style.removeProperty('--orbit-offset');
-      piece.style.removeProperty('--coin-turn');
-    }
+    canvas.classList.remove('is-wheeling');
+    coin.style.removeProperty('--orbit-offset');
+    coin.style.removeProperty('opacity');
   }
 
   function writeStyle(element, name, value, mobile) {
@@ -143,17 +167,10 @@
     const arcX = bounds.width / 2;
     const arcY = bounds.top + arcOffset - stageTop;
     const arcTop = bounds.top + arcOffset;
-    const radiusX = Math.min(bounds.width * .34, 420);
-    const margin = coinWidth / 2;
-    const radiusY = Math.min(radiusX * .68, height * .20);
-    const lift = radiusY * .36 + Math.min(height * .045, margin * .38);
-    if ((docking === 1 || (orbit && docking > .90))
-      && arcTop - lift + radiusY > -margin && arcTop - lift - radiusY < innerHeight + margin) {
-      const slots = (mobile ? orbit?.slots : null) ?? arc.map(piece => piece === coin
-        ? [0, 0]
-        : [piece.offsetLeft - arcX, piece.offsetTop - arcOffset]);
-      orbit = { radiusX, radiusY, lift, slots, blend: ease((docking - .90) / .10) };
-      canvas.classList.add('is-orbiting');
+    if (arcTop < innerHeight * 1.55 && arcTop > -coinWidth * 3) {
+      const radius = bounds.width * .365 / Math.sin(wheelPitch * 3.35);
+      orbit = {radius, docking, width: bounds.width};
+      canvas.classList.add('is-wheeling');
       if (!arcFrame) arcFrame = requestAnimationFrame(drawArc);
     } else {
       clearArc();
@@ -193,7 +210,7 @@
       mobileDockY = undefined;
     }
     const positionX = holding ? showcaseX : entryX + (arcX - entryX) * docking;
-    const positionScale = holding ? showcaseScale : scale + (1 - scale) * docking;
+    const positionScale = holding ? showcaseScale : scale + (Math.min(bounds.width * .144, 206) / coinWidth - scale) * docking;
     writeStyle(coin, '--coin-x', positionX + 'px', true);
     writeStyle(coin, '--coin-y', positionY + 'px', true);
     writeStyle(coin, '--coin-scale', positionScale, true);
@@ -229,7 +246,6 @@
   addEventListener('scroll', requestDraw, { passive: true });
   function refreshGeometry() {
     geometryDirty = true;
-    if (orbit) orbit.slots = null;
     requestDraw();
   }
   addEventListener('resize', refreshGeometry);
