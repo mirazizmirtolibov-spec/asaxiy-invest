@@ -11,7 +11,7 @@ def make_business(AR,ICONS):
  def select(name,key,ident=None):
   ident=ident or 'biz-'+name
   opts=''.join(f'<option value="{e(v)}">{e(v)}</option>' for v in f['options'][key].values())
-  return f'<div class="field"><label for="{ident}">{e(labels[name])}</label><select id="{ident}" name="{name}" required><option value="">{e(ph["select"])}</option>{opts}</select></div>'
+  return f'<div class="field"><label for="{ident}">{e(labels[name])}</label><div class="official-select"><select id="{ident}" name="{name}" required><option value="">{e(ph["select"])}</option>{opts}</select><svg class="official-select-chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>'
  def number(name,ident=None):
   ident=ident or 'biz-'+name
   return f'<div class="field"><label for="{ident}">{e(labels[name])}</label><div class="official-money"><input id="{ident}" name="{name}" type="number" inputmode="numeric" min="{1 if name=="amount" else 0}" max="1000000000000" step="1" required placeholder="0"><span>{e(f["currency"])}</span></div></div>'
