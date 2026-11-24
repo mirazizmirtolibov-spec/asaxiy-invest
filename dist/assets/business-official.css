@@ -221,8 +221,39 @@
   min-width: 0;
 }
 .for-business-page .biz-partners .rv-partner-logo img {
-  max-width: 100%;
+  width: min(100%, var(--logo-width, 100px));
+  height: auto;
+  flex: none;
   filter: brightness(0) invert(44%);
+}
+/* Size the visible artwork, allowing for padding inside the SVG viewBox. */
+.biz-partners .rv-partner-samsung,
+.biz-partners .rv-partner-panasonic,
+.biz-partners .rv-partner-sony {
+  --logo-width: 116px;
+}
+.biz-partners .rv-partner-lg {
+  --logo-width: 82px;
+}
+.biz-partners .rv-partner-intel,
+.biz-partners .rv-partner-lenovo {
+  --logo-width: 80px;
+}
+.biz-partners .rv-partner-nvidia,
+.biz-partners .rv-partner-huawei {
+  --logo-width: 54px;
+}
+.biz-partners .rv-partner-dell,
+.biz-partners .rv-partner-hp {
+  --logo-width: 38px;
+}
+.biz-partners .rv-partner-xiaomi,
+.biz-partners .rv-partner-bosch {
+  --logo-width: 28px;
+  gap: 7px;
+}
+.biz-partners .rv-partner-logo > span {
+  font-size: clamp(15px, 2vw, 19px);
 }
 @media (max-width: 740px) {
   .for-business-page .biz-partners-logos {
