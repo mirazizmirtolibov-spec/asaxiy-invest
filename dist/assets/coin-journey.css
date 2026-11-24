@@ -170,10 +170,14 @@
 }
 .coin-journey__wheel img {
   position: absolute;
-  width: min(14.4%, 206px);
+  width: min(17.5%, 246px);
   height: auto;
-  opacity: 0;
-  will-change: transform, opacity;
+  visibility: hidden;
+  will-change: transform;
 }
 .coin-journey__canvas.is-wheeling .coin-journey__wheel { display: block; }
 .coin-journey__canvas.is-wheeling .coin-journey__resting { visibility: hidden; }
+
+@media (max-width: 800px) {
+  .coin-journey__wheel img { width: min(20.5%, 246px); }
+}

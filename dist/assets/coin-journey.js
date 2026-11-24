@@ -6,9 +6,9 @@
   const coin = stage.querySelector('.coin-journey__coin');
   const copy = stage.querySelector('.coin-journey__copy');
   const resting = [...canvas.querySelectorAll('.coin-journey__resting')];
-  const wheelCount = 20;
+  const wheelCount = 26;
   const wheelPitch = 2 * Math.PI / wheelCount;
-  const wheelSpeed = .27;
+  const wheelSpeed = .22;
   const wheel = document.createElement('div');
   wheel.className = 'coin-journey__wheel';
   wheel.setAttribute('aria-hidden', 'true');
@@ -33,6 +33,7 @@
   let lastMobileFrame;
   const styleCache = new WeakMap();
   let gapSlot = null;
+  let previousDocking = 0;
 
   function ease(value) {
     const progress = Math.max(0, Math.min(1, value));
@@ -44,9 +45,9 @@
     const angle = Math.atan2(Math.sin(raw), Math.cos(raw));
     return {
       x: Math.sin(angle) * radius,
-      y: (1 - Math.cos(angle)) * radius * .66,
+      y: (1 - Math.cos(angle)) * radius * .46,
       tilt: angle * 37,
-      opacity: 1 - ease((Math.abs(angle) - 3.08 * wheelPitch) / (.63 * wheelPitch))
+      front: Math.abs(angle) < Math.PI / 2
     };
   }
 
@@ -57,25 +58,29 @@
     const phase = wheelPitch * .25 - (now - orbitStarted) / 1000 * wheelSpeed;
     const {radius, docking, width} = orbit;
     if (docking === 0) gapSlot = null;
-    if (docking > 0 && gapSlot === null) {
-      // Reserve the slot nearest the crest when the drop begins.
+    const lifting = previousDocking === 1 && docking < 1;
+    if (docking > 0 && (gapSlot === null || lifting)) {
+      // A fully populated wheel has interchangeable coins. On reverse,
+      // hand off the crest slot to the lifting coin without moving the other slots.
       gapSlot = ((Math.round(-phase / wheelPitch) % wheelCount) + wheelCount) % wheelCount;
     }
+    previousDocking = docking;
     wheelCoins.forEach((piece, index) => {
       const before = index * wheelCount / (wheelCount - 1);
       const after = index + (index >= gapSlot ? 1 : 0);
       const p = wheelPoint(before + (after - before) * docking, phase, radius);
-      piece.style.opacity = p.opacity;
+      piece.style.visibility = p.front ? 'visible' : 'hidden';
+      if (!p.front) return;
       piece.style.transform = `translate3d(${width / 2 + p.x}px,${p.y}px,0) translate(-50%,-50%) rotate(${p.tilt}deg)`;
       piece.style.zIndex = String(Math.round(100 - Math.abs(p.tilt)));
     });
     if (gapSlot !== null) {
       const p = wheelPoint(gapSlot, phase, radius);
       coin.style.setProperty('--orbit-offset', `translate3d(${p.x * docking}px,${p.y * docking}px,0) rotate(${p.tilt * docking}deg)`);
-      coin.style.opacity = String(1 - docking * (1 - p.opacity));
+      coin.style.visibility = docking === 1 && !p.front ? 'hidden' : 'visible';
     } else {
       coin.style.removeProperty('--orbit-offset');
-      coin.style.removeProperty('opacity');
+      coin.style.removeProperty('visibility');
     }
     arcFrame = requestAnimationFrame(drawArc);
   }
@@ -85,11 +90,12 @@
     orbit = null;
     orbitStarted = null;
     gapSlot = null;
+    previousDocking = 0;
     cancelAnimationFrame(arcFrame);
     arcFrame = 0;
     canvas.classList.remove('is-wheeling');
     coin.style.removeProperty('--orbit-offset');
-    coin.style.removeProperty('opacity');
+    coin.style.removeProperty('visibility');
   }
 
   function writeStyle(element, name, value, mobile) {
@@ -168,7 +174,7 @@
     const arcY = bounds.top + arcOffset - stageTop;
     const arcTop = bounds.top + arcOffset;
     if (arcTop < innerHeight * 1.55 && arcTop > -coinWidth * 3) {
-      const radius = bounds.width * .365 / Math.sin(wheelPitch * 3.35);
+      const radius = bounds.width * .76;
       orbit = {radius, docking, width: bounds.width};
       canvas.classList.add('is-wheeling');
       if (!arcFrame) arcFrame = requestAnimationFrame(drawArc);
@@ -210,7 +216,7 @@
       mobileDockY = undefined;
     }
     const positionX = holding ? showcaseX : entryX + (arcX - entryX) * docking;
-    const positionScale = holding ? showcaseScale : scale + (Math.min(bounds.width * .144, 206) / coinWidth - scale) * docking;
+    const positionScale = holding ? showcaseScale : scale + (Math.min(bounds.width * (mobile ? .205 : .175), 246) / coinWidth - scale) * docking;
     writeStyle(coin, '--coin-x', positionX + 'px', true);
     writeStyle(coin, '--coin-y', positionY + 'px', true);
     writeStyle(coin, '--coin-scale', positionScale, true);
