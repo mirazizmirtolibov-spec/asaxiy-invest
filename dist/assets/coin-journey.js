@@ -17,7 +17,10 @@
     wheel.append(face);
     return face;
   });
+  const joinedCoin = wheelCoins[0].cloneNode();
+  wheel.append(joinedCoin);
   canvas.append(wheel);
+  const storyCards = [...document.querySelectorAll('.rv-stories .rv-story')];
   const chapters = [...stage.querySelectorAll('.coin-journey__chapter')];
   const reveal = document.querySelector('.rv-phone-reveal-stage');
   const logoVariants = [...document.querySelectorAll('#header .brand-logo')];
@@ -65,20 +68,29 @@
       gapSlot = ((Math.round(-phase / wheelPitch) % wheelCount) + wheelCount) % wheelCount;
     }
     previousDocking = docking;
-    wheelCoins.forEach((piece, index) => {
-      const before = index * wheelCount / (wheelCount - 1);
-      const after = index + (index >= gapSlot ? 1 : 0);
-      const p = wheelPoint(before + (after - before) * docking, phase, radius);
+    function paintWheelCoin(piece, p) {
       piece.style.visibility = p.front ? 'visible' : 'hidden';
       if (!p.front) return;
       piece.style.transform = `translate3d(${width / 2 + p.x}px,${p.y}px,0) translate(-50%,-50%) rotate(${p.tilt}deg)`;
       piece.style.zIndex = String(Math.round(100 - Math.abs(p.tilt)));
+    }
+    wheelCoins.forEach((piece, index) => {
+      const before = index * wheelCount / (wheelCount - 1);
+      const after = index + (index >= gapSlot ? 1 : 0);
+      paintWheelCoin(piece, wheelPoint(before + (after - before) * docking, phase, radius));
     });
     if (gapSlot !== null) {
       const p = wheelPoint(gapSlot, phase, radius);
       coin.style.setProperty('--orbit-offset', `translate3d(${p.x * docking}px,${p.y * docking}px,0) rotate(${p.tilt * docking}deg)`);
-      coin.style.visibility = docking === 1 && !p.front ? 'hidden' : 'visible';
+      if (docking === 1) {
+        paintWheelCoin(joinedCoin, p);
+        coin.style.visibility = 'hidden';
+      } else {
+        joinedCoin.style.visibility = 'hidden';
+        coin.style.visibility = 'visible';
+      }
     } else {
+      joinedCoin.style.visibility = 'hidden';
       coin.style.removeProperty('--orbit-offset');
       coin.style.removeProperty('visibility');
     }
@@ -176,6 +188,10 @@
     if (arcTop < innerHeight * 1.55 && arcTop > -coinWidth * 3) {
       const radius = bounds.width * .76;
       orbit = {radius, docking, width: bounds.width};
+      const first = !mobile && storyCards[0]?.getBoundingClientRect();
+      const last = !mobile && storyCards.at(-1)?.getBoundingClientRect();
+      writeStyle(wheel, '--wheel-cut-left', (first ? Math.max(0, first.left - bounds.left) : 0) + 'px', true);
+      writeStyle(wheel, '--wheel-cut-right', (last ? Math.max(0, bounds.right - last.right) : 0) + 'px', true);
       canvas.classList.add('is-wheeling');
       if (!arcFrame) arcFrame = requestAnimationFrame(drawArc);
     } else {
@@ -216,7 +232,7 @@
       mobileDockY = undefined;
     }
     const positionX = holding ? showcaseX : entryX + (arcX - entryX) * docking;
-    const positionScale = holding ? showcaseScale : scale + (Math.min(bounds.width * (mobile ? .205 : .175), 246) / coinWidth - scale) * docking;
+    const positionScale = holding ? showcaseScale : scale + ((mobile ? Math.min(bounds.width * .205, 246) * 2 : Math.min(bounds.width * .175, 246)) / coinWidth - scale) * docking;
     writeStyle(coin, '--coin-x', positionX + 'px', true);
     writeStyle(coin, '--coin-y', positionY + 'px', true);
     writeStyle(coin, '--coin-scale', positionScale, true);

@@ -179,5 +179,11 @@
 .coin-journey__canvas.is-wheeling .coin-journey__resting { visibility: hidden; }
 
 @media (max-width: 800px) {
-  .coin-journey__wheel img { width: min(20.5%, 246px); }
+  .coin-journey__wheel img { width: min(41%, 492px); }
+}
+
+@media (min-width: 801px) {
+  .coin-journey__wheel {
+    clip-path: inset(-100vmax var(--wheel-cut-right, 0px) -100vmax var(--wheel-cut-left, 0px));
+  }
 }
