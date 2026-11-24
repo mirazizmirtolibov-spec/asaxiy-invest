@@ -48,6 +48,21 @@ def home_header(header):
  menu += '<a class="home-menu-download btn" href="#ilovani-yuklash">Ilovani yuklash</a>'
  return header.replace('</nav>', f'<div class="home-mobile-menu">{menu}</div></nav>', 1)
 
+def business_header(header):
+ links = (
+  '<a href="#hamkorlik-jarayoni">Qanday ishlaydi?</a>'
+  '<a href="#biznes-talablari">Talablar</a>'
+  '<a href="#murobaha-kalkulyator">Kalkulyator</a>'
+ )
+ apply = '<a class="btn" href="#biznes-ariza">Ariza qoldirish</a>'
+ start = header.index('>', header.index('<nav ')) + 1
+ end = header.index('</nav>', start)
+ mobile_apply = apply.replace('class="btn"', 'class="home-menu-download btn"')
+ mobile = f'<div class="home-mobile-menu">{links}{mobile_apply}</div>'
+ header = header[:start] + links + mobile + header[end:]
+ return header.replace(f'<a class="btn" href="/ilova/">Ilovani yuklash {AR}</a>', apply, 1)
+
+
 from faq_content import FAQS, HOME_FAQ_NUMBERS
 def faq(all=False):
  items = FAQS if all else [FAQS[n-1] for n in HOME_FAQ_NUMBERS]
@@ -135,13 +150,13 @@ def save(route,title,body,home=False):
  footer = FOOTER
  if not home and has_investment_calculator:
   footer = CALCULATOR_PANEL.replace('href="#ilovani-yuklash"', 'href="/#ilovani-yuklash"') + footer
- html=f'''<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} — Asaxiy Invest</title><meta name="description" content="{desc}"><meta name="theme-color" content="#007c7c"><meta property="og:title" content="{title} — Asaxiy Invest"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:image" content="https://asaxiy-invest-hikoya.mirazizmirtolibov.chatgpt.site/assets/city-life.jpg"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="/assets/style.css?v=71"><link rel="stylesheet" href="/assets/revolut.css?v={motion_css}"><script src="/assets/app.js?v=mobile-2" defer></script><script src="/assets/revolut.js?v={motion_js}" defer></script></head><body id="top" class="{'home-page' if home else 'inner-page'}">{home_header(HEADER)}{body}{footer}</body></html>'''
+ html=f'''<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} — Asaxiy Invest</title><meta name="description" content="{desc}"><meta name="theme-color" content="#007c7c"><meta property="og:title" content="{title} — Asaxiy Invest"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:image" content="https://asaxiy-invest-hikoya.mirazizmirtolibov.chatgpt.site/assets/city-life.jpg"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="/assets/style.css?v=71"><link rel="stylesheet" href="/assets/revolut.css?v={motion_css}"><script src="/assets/app.js?v=mobile-2" defer></script><script src="/assets/revolut.js?v={motion_js}" defer></script></head><body id="top" class="{'home-page' if home else 'inner-page'}">{business_header(HEADER) if route=='bizneslar-uchun' else home_header(HEADER)}{body}{footer}</body></html>'''
  if route=='qanday-ishlaydi':
   import re
   html=re.sub(r'<section class="next-section">.*?</section>', '', html, count=1, flags=re.S)
   html=html.replace('class="inner-page"','class="inner-page how-page"').replace('</head>','<link rel="stylesheet" href="/assets/how-story.css?v=58"></head>')
  if route=='bizneslar-uchun':
-  html=html.replace('class="inner-page"','class="inner-page for-business-page"').replace('class="site-header"','class="site-header over-business-hero"').replace('</head>','<link rel="stylesheet" href="/assets/for-business.css?v=68"><link rel="stylesheet" href="/assets/business-official.css?v=84"><script src="/assets/for-business.js?v=71" defer></script><script src="/assets/business-scenes.js?v=66" defer></script><script src="/assets/business-murabaha.js?v=67" defer></script></head>')
+  html=html.replace('class="inner-page"','class="inner-page for-business-page"').replace('class="site-header"','class="site-header over-business-hero"').replace('</head>','<link rel="stylesheet" href="/assets/for-business.css?v=68"><link rel="stylesheet" href="/assets/business-official.css?v=84"><script src="/assets/for-business.js?v=71" defer></script><script src="/assets/business-scenes.js?v=66" defer></script><script src="/assets/business-murabaha.js?v=68" defer></script></head>')
  if route=='bizneslar':
   html=html.replace('class="inner-page"','class="inner-page business-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=60"></head>')
  if route=='shariy-kengash':

@@ -28,7 +28,7 @@ def make_business(AR,ICONS):
  faq=''.join(f'<details'+(' open' if i==0 else '')+f'><summary>{e(item["question"])}</summary><p>{e(item["answer"])}</p></details>' for i,item in enumerate(d['faq']['items']))
  business_fields=select('business_age','business_age')+number('monthly_revenue')+number('bank_turnover')+select('gross_margin','gross_margin')+number('net_profit')+number('total_debt')+number('credit_payment')
  return f'''<main id="main" class="inner-main">
-<section class="biz-hero biz-scene" aria-labelledby="business-title"><div class="biz-scene-media" aria-hidden="true"><img src="/assets/business-studio-wide.jpg" alt="" width="3200" height="2885" fetchpriority="high"></div><div class="biz-scene-shade" aria-hidden="true"></div><div class="biz-hero-content wrap"><h1 id="business-title" class="official-hero-title">{e(d['hero']['title'])}</h1><p>{e(d['hero']['subtitle'])}</p><div class="biz-actions"><a class="btn" href="#biznes-ariza">{e(f['title'].replace('qoldiring','qoldirish'))} {AR}</a><a class="text-link" href="#hamkorlik-jarayoni">{e(d['hero']['cta_model'])}</a></div></div></section>
+<section class="biz-hero biz-scene" aria-labelledby="business-title"><div class="biz-scene-media" aria-hidden="true"><img src="/assets/business-studio-wide.jpg" alt="" width="3200" height="2885" fetchpriority="high"></div><div class="biz-scene-shade" aria-hidden="true"></div><div class="biz-hero-content wrap"><h1 id="business-title" class="official-hero-title">{e(d['hero']['title'])}</h1><p>{e(d['hero']['subtitle'])}</p><div class="biz-actions"><a class="btn" href="#biznes-ariza">{e(f['title'].replace('qoldiring','qoldirish'))}</a></div></div></section>
 <section class="biz-partners" aria-labelledby="biz-partners-title">
 <div class="wrap">
 <h2 id="biz-partners-title">Biz bilan ishlayotgan kompaniyalar</h2>
@@ -37,7 +37,7 @@ def make_business(AR,ICONS):
 </section>
 <section class="official-section"><div class="wrap">{header(d['value'])}<div class="official-grid official-grid--3">{benefits}</div></div></section>
 <section class="official-section official-muted" id="hamkorlik-jarayoni"><div class="wrap">{header(d['model'])}<ol class="official-grid official-grid--4 official-steps">{steps}</ol></div></section>
-<section class="official-section"><div class="wrap">{header(d['criteria'])}<div class="official-grid official-grid--4">{criteria}</div><p class="official-note">{e(d['criteria']['note'])}</p></div></section>
+<section class="official-section" id="biznes-talablari"><div class="wrap">{header(d['criteria'])}<div class="official-grid official-grid--4">{criteria}</div><p class="official-note">{e(d['criteria']['note'])}</p></div></section>
 <section class="wrap biz-video" aria-label="Bizneslar uchun video">
 <iframe src="https://www.youtube-nocookie.com/embed/Xyml57WXGuE" title="Bizneslar uchun video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <a class="text-link" href="https://youtu.be/Xyml57WXGuE">YouTube’da ko‘rish {AR}</a>
