@@ -91,7 +91,7 @@
   background: #e3eceb;
   color: #526461;
   border-color: transparent;
-  cursor: not-allowed;
+  cursor: default;
 }
 
 .for-business-page .official-application .biz-form .field > :is(label, .official-field-label) {
@@ -149,4 +149,28 @@
 
 .for-business-page .official-application .biz-form .official-money input:focus {
   outline: none;
+}
+
+.for-business-page .biz-next-wrap {
+  position: relative;
+  display: inline-flex;
+  margin-inline-start: auto;
+}
+.for-business-page .biz-next-wrap:has(.biz-next[hidden]) { display: none; }
+.for-business-page .biz-next-hint {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: calc(100% + 8px);
+  z-index: 2;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #103434;
+  color: #fff;
+  font-size: .8125rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  visibility: hidden;
+}
+.for-business-page .biz-next-wrap:has(.biz-next:disabled):is(:hover, :focus-visible) .biz-next-hint {
+  visibility: visible;
 }

@@ -31,6 +31,7 @@
 
   function updateNext() {
     next.disabled = step === last || Boolean(firstInvalid(step));
+    next.parentElement?.setAttribute('tabindex', next.disabled && step < last ? '0' : '-1');
   }
 
   function show(index, focus = false) {
