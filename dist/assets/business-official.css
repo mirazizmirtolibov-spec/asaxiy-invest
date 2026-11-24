@@ -93,3 +93,52 @@
   border-color: transparent;
   cursor: not-allowed;
 }
+
+.for-business-page .official-application .biz-form .field > :is(label, .official-field-label) {
+  display: block;
+  margin-bottom: 8px;
+  color: #334b49;
+  font-size: .9375rem;
+  font-weight: 700;
+}
+
+.for-business-page .official-application .biz-form .field > :is(input, select, .official-money) {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 18px;
+  border: 1px solid #e1e9e8;
+  border-radius: 16px;
+  background: #edf2f2;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.for-business-page .official-application .biz-form .field > select { padding-inline-end: 28px; }
+
+.for-business-page .official-application .biz-form .official-money input {
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 1rem;
+}
+
+.for-business-page .official-application .biz-form input::placeholder {
+  color: #647572;
+  opacity: .78;
+}
+
+.for-business-page .official-application .biz-form select:has(option[value=""]:checked) {
+  color: #7a8986;
+}
+
+.for-business-page .official-application .biz-form .field > :is(input:focus, select:focus, .official-money:focus-within) {
+  border-color: #007c7c;
+  outline: 2px solid #007c7c;
+  outline-offset: 2px;
+}
+
+.for-business-page .official-application .biz-form .official-money input:focus {
+  outline: none;
+}
