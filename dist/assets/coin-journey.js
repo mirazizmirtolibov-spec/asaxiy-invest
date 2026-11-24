@@ -190,8 +190,8 @@
       orbit = {radius, docking, width: bounds.width};
       const first = !mobile && storyCards[0]?.getBoundingClientRect();
       const last = !mobile && storyCards.at(-1)?.getBoundingClientRect();
-      writeStyle(wheel, '--wheel-cut-left', (first ? Math.max(0, first.left - bounds.left) : 0) + 'px', true);
-      writeStyle(wheel, '--wheel-cut-right', (last ? Math.max(0, bounds.right - last.right) : 0) + 'px', true);
+      writeStyle(wheel, '--wheel-cut-left', (first ? first.left - bounds.left : 0) + 'px', true);
+      writeStyle(wheel, '--wheel-cut-right', (last ? bounds.right - last.right : 0) + 'px', true);
       canvas.classList.add('is-wheeling');
       if (!arcFrame) arcFrame = requestAnimationFrame(drawArc);
     } else {
