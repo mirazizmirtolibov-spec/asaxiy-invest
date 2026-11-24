@@ -173,6 +173,8 @@ def save(route,title,body,home=False):
  html = html.replace('__NAV_CALCULATOR__', calculator_href)
  how_href = '#sarmoya-jarayoni' if home else '/qanday-ishlaydi/'
  html = html.replace('href="/#sarmoya-jarayoni"', f'href="{how_href}"', 1)
+ if not route:
+  html = html.replace('href="/shariy-kengash/">Shar’iy muvofiqlik</a>', 'href="#shariat">Shar’iy muvofiqlik</a>', 1)
  if not home:
   html = html.replace('class="home-menu-download btn" href="#ilovani-yuklash"', 'class="home-menu-download btn" href="/#ilovani-yuklash"')
   inner_mobile = hashlib.sha256((D/'assets/inner-mobile.css').read_bytes()).hexdigest()[:12]
