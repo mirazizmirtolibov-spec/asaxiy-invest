@@ -3,7 +3,7 @@
 .for-business-page .official-section{padding:80px 0;scroll-margin-top:95px;background:#fff}
 .for-business-page .official-muted{background:#f6f6f6}
 .for-business-page .official-intro{max-width:820px;margin:0 auto 48px;text-align:center}
-.for-business-page .official-intro h2{font-size:40px;font-weight:600;line-height:1.25;letter-spacing:-.035em;margin:0;text-wrap:balance;color:#191c1d}
+.for-business-page .official-intro h2{font-size:40px;font-weight:700;line-height:1.25;letter-spacing:-.035em;margin:0;text-wrap:balance;color:#191c1d}
 .for-business-page .official-intro p{font-size:17px;line-height:1.8;color:#62676b;margin:20px 0 0}
 .for-business-page .official-grid{display:grid;gap:20px;align-items:stretch}
 .for-business-page .official-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
