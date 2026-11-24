@@ -96,15 +96,6 @@
   backface-visibility: hidden;
   transform: translate(-50%, -50%) rotateZ(var(--rim-angle)) translateY(-44.3cqw) rotateX(90deg);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .coin-journey__canvas.is-animated .coin-journey__coin {
-    animation: coin-journey-float 7s ease-in-out infinite;
-  }
-}
-@keyframes coin-journey-float {
-  0%, 100% { translate: 0 calc(var(--coin-float, 0px) * -1); }
-  50% { translate: 0 var(--coin-float, 0px); }
-}
 .coin-journey__accent { color: #007c7c; }
 .coin-journey__copy {
   color: #101b1e;

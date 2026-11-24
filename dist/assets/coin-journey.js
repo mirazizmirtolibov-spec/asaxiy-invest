@@ -92,7 +92,7 @@
       mobileDockY = undefined;
       mobileStyles.delete(coin);
       clearArc();
-      for (const name of ['--coin-x', '--coin-y', '--coin-scale', '--coin-float']) coin.style.removeProperty(name);
+      for (const name of ['--coin-x', '--coin-y', '--coin-scale']) coin.style.removeProperty(name);
       return;
     }
 
@@ -180,9 +180,6 @@
     writeStyle(coin, '--coin-x', entryX + (arcX - entryX) * docking + 'px', mobile);
     writeStyle(coin, '--coin-y', positionY + 'px', mobile);
     writeStyle(coin, '--coin-scale', scale + (1 - scale) * docking, mobile);
-    const floatIn = ease(scroll / (height * .22));
-    const floatOut = ease((holdEnd - scroll) / (height * .22));
-    coin.style.setProperty('--coin-float', (mobile ? 0 : 4 * floatIn * floatOut) + 'px');
 
     for (const [index, chapter] of chapters.entries()) {
       const progress = (scroll - chapterDistance * index) / chapterDistance;
