@@ -154,13 +154,22 @@
   }
 }
 
+.biz-hero.biz-scene {
+  align-items: flex-end;
+  padding-bottom: clamp(44px, 8svh, 90px);
+}
 .biz-hero .biz-scene-shade {
   background:
-    linear-gradient(180deg, rgb(0 0 0 / 46%), transparent 24%),
-    radial-gradient(ellipse at 24% 57%, rgb(0 0 0 / 76%), rgb(0 0 0 / 58%) 48%, rgb(0 0 0 / 20%) 88%);
+    linear-gradient(180deg, rgb(0 0 0 / 45%), transparent 20%),
+    linear-gradient(0deg, rgb(0 0 0 / 85%), rgb(0 0 0 / 60%) 35%, transparent 73%);
 }
 @media (max-width: 700px) {
   .biz-hero .biz-scene-shade {
-    background: linear-gradient(180deg, rgb(0 0 0 / 45%), rgb(0 0 0 / 73%) 50%, rgb(0 0 0 / 40%));
+    background:
+      linear-gradient(180deg, rgb(0 0 0 / 40%), transparent 20%),
+      linear-gradient(0deg, rgb(0 0 0 / 89%), rgb(0 0 0 / 68%) 38%, transparent 79%);
+  }
+  .biz-hero .biz-cover-slides img {
+    object-position: 50% 37%;
   }
 }
