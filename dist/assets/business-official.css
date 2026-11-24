@@ -208,23 +208,29 @@
   text-wrap: balance;
 }
 .for-business-page .biz-partners-logos {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: clamp(20px, 3vw, 44px) clamp(12px, 3vw, 44px);
-  color: #4d5656;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  place-items: center;
+  max-width: 1040px;
+  margin-inline: auto;
+  gap: clamp(24px, 4vw, 54px) 12px;
+  color: #707070;
 }
 .for-business-page .biz-partners .rv-partner-logo {
-  width: clamp(108px, 14vw, 148px);
-  filter: grayscale(1);
-  opacity: .68;
+  width: min(100%, 148px);
+  min-width: 0;
 }
 .for-business-page .biz-partners .rv-partner-logo img {
   max-width: 100%;
+  filter: brightness(0) invert(44%);
+}
+@media (max-width: 740px) {
+  .for-business-page .biz-partners-logos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 @media (max-width: 480px) {
-  .for-business-page .biz-partners .rv-partner-logo {
-    width: min(136px, 42%);
+  .for-business-page .biz-partners-logos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
