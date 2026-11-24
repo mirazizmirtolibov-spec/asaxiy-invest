@@ -4,6 +4,7 @@
 
   const stage = canvas.querySelector('.coin-journey__stage');
   const coin = stage.querySelector('.coin-journey__coin');
+  const copy = stage.querySelector('.coin-journey__copy');
   const resting = [...canvas.querySelectorAll('.coin-journey__resting')];
   const arc = [...resting.slice(0, 3), coin, ...resting.slice(3)];
   const chapters = [...stage.querySelectorAll('.coin-journey__chapter')];
@@ -77,6 +78,14 @@
     element.style.setProperty(name, value);
   }
 
+  function setReadingLayer(holding, mobile) {
+    const parent = holding && mobile ? canvas : stage;
+    // On phones keep fixed layers outside the sticky stage's scroll layer.
+    if (coin.parentNode !== parent) parent.append(coin, copy);
+    coin.classList.toggle('is-viewport-pinned', holding);
+    canvas.classList.toggle('is-reading', holding);
+  }
+
   function draw(now = performance.now()) {
     frame = 0;
     // A tall paragraph must fit below the coin at the visitor's text size.
@@ -89,8 +98,7 @@
       (!shortScreen.matches && maxCopyHeight < innerHeight * .58));
     canvas.classList.toggle('is-animated', animate);
     if (!animate) {
-      coin.classList.remove('is-viewport-pinned');
-      canvas.classList.remove('is-reading');
+      setReadingLayer(false, mobile);
       mobileDockY = undefined;
       styleCache.delete(coin);
       clearArc();
@@ -100,8 +108,7 @@
 
     const bounds = canvas.getBoundingClientRect();
     if (mobile && (bounds.top > innerHeight * 1.8 || bounds.bottom < 0)) {
-      coin.classList.remove('is-viewport-pinned');
-      canvas.classList.remove('is-reading');
+      setReadingLayer(false, mobile);
       mobileDockY = undefined;
       clearArc();
       return;
@@ -198,8 +205,7 @@
       writeStyle(canvas, '--copy-pin-width', bounds.width * (mobile ? .92 : .46) + 'px', true);
       writeStyle(canvas, '--copy-pin-top', height * (mobile ? .61 : .52) + 'px', true);
     }
-    coin.classList.toggle('is-viewport-pinned', holding);
-    canvas.classList.toggle('is-reading', holding);
+    setReadingLayer(holding, mobile);
 
     for (const [index, chapter] of chapters.entries()) {
       const progress = (scroll - chapterDistance * index) / chapterDistance;
