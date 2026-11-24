@@ -8,7 +8,8 @@
   const resting = [...canvas.querySelectorAll('.coin-journey__resting')];
   const desktopWheelCount = 26;
   const mobileWheelCount = 11;
-  const wheelSpeed = .22;
+  const desktopWheelSpeed = .15;
+  const mobileWheelSpeed = .22;
   const wheel = document.createElement('div');
   wheel.className = 'coin-journey__wheel';
   wheel.setAttribute('aria-hidden', 'true');
@@ -63,7 +64,7 @@
     arcFrame = 0;
     if (!orbit || reducedMotion.matches || document.hidden) return;
     orbitStarted ??= now;
-    const {radius, docking, width, wheelCount} = orbit;
+    const {radius, docking, width, wheelCount, wheelSpeed} = orbit;
     const wheelPitch = 2 * Math.PI / wheelCount;
     const phase = wheelPitch * .25 - (now - orbitStarted) / 1000 * wheelSpeed;
     if (gapSlot !== null && gapSlot >= wheelCount) gapSlot = null;
@@ -200,7 +201,7 @@
     const arcTop = bounds.top + arcOffset;
     if (arcTop < innerHeight * 1.55 && arcTop > -coinWidth * 3) {
       const radius = bounds.width * .76;
-      orbit = {radius, docking, width: bounds.width, wheelCount: mobile ? mobileWheelCount : desktopWheelCount};
+      orbit = {radius, docking, width: bounds.width, wheelCount: mobile ? mobileWheelCount : desktopWheelCount, wheelSpeed: mobile ? mobileWheelSpeed : desktopWheelSpeed};
       const first = !mobile && storyCards[0]?.getBoundingClientRect();
       const last = !mobile && storyCards.at(-1)?.getBoundingClientRect();
       writeStyle(canvas, '--wheel-cut-left', (first ? first.left - bounds.left : 0) + 'px', true);
