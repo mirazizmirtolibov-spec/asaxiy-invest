@@ -19,7 +19,7 @@
   let orbitStarted = null;
   let mobileDockY;
   let lastMobileFrame;
-  const mobileStyles = new WeakMap();
+  const styleCache = new WeakMap();
   const fullTurn = 2 * Math.PI;
 
   function ease(value) {
@@ -69,8 +69,8 @@
 
   function writeStyle(element, name, value, mobile) {
     if (mobile) {
-      let previous = mobileStyles.get(element);
-      if (!previous) mobileStyles.set(element, previous = new Map());
+      let previous = styleCache.get(element);
+      if (!previous) styleCache.set(element, previous = new Map());
       if (previous.get(name) === value) return;
       previous.set(name, value);
     }
@@ -90,7 +90,7 @@
     canvas.classList.toggle('is-animated', animate);
     if (!animate) {
       mobileDockY = undefined;
-      mobileStyles.delete(coin);
+      styleCache.delete(coin);
       clearArc();
       for (const name of ['--coin-x', '--coin-y', '--coin-scale']) coin.style.removeProperty(name);
       return;
@@ -112,6 +112,8 @@
     const entrance = ease((scroll + height * .72) / (height * .56));
     const chapterDistance = height * .55;
     const holdEnd = chapterDistance * (chapters.length + (mobile ? .035 : 0));
+    // Keep the coin anchored to its sticky stage while any chapter is visible.
+    const holding = scroll >= 0 && scroll <= holdEnd;
     const arcOffset = height * 4.05;
     const dockAt = Math.max(holdEnd + 1, arcOffset - height * .64);
     const docking = ease((scroll - holdEnd) / (dockAt - holdEnd));
@@ -156,7 +158,7 @@
       : parkedY - stageTop + (showcaseY - parkedOffset - arrivalLead) * entrance
         + Math.max(0, scroll + arrivalLead);
 
-    const targetY = entryY + (arcY - entryY) * docking;
+    const targetY = holding ? showcaseY : entryY + (arcY - entryY) * docking;
     let positionY = targetY;
     if (mobile) {
       const elapsed = Math.min(32, now - (lastMobileFrame ?? now - 16.67));
@@ -174,12 +176,13 @@
       positionY = mobileDockY;
     } else {
       mobileDockY = undefined;
-      mobileStyles.delete(coin);
-      chapters.forEach(chapter => mobileStyles.delete(chapter));
+      chapters.forEach(chapter => styleCache.delete(chapter));
     }
-    writeStyle(coin, '--coin-x', entryX + (arcX - entryX) * docking + 'px', mobile);
-    writeStyle(coin, '--coin-y', positionY + 'px', mobile);
-    writeStyle(coin, '--coin-scale', scale + (1 - scale) * docking, mobile);
+    const positionX = holding ? showcaseX : entryX + (arcX - entryX) * docking;
+    const positionScale = holding ? showcaseScale : scale + (1 - scale) * docking;
+    writeStyle(coin, '--coin-x', positionX + 'px', true);
+    writeStyle(coin, '--coin-y', positionY + 'px', true);
+    writeStyle(coin, '--coin-scale', positionScale, true);
 
     for (const [index, chapter] of chapters.entries()) {
       const progress = (scroll - chapterDistance * index) / chapterDistance;
