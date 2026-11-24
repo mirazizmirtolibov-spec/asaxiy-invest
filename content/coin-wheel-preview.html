@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="uz">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Asaxiy Invest · Tanga animatsiyasi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px system-ui,sans-serif;color:#103434;background:#f4f8f7}
+main{max-width:1100px;margin:auto;padding:clamp(16px,4vw,48px)}
+h1{font-size:clamp(1.5rem,4vw,2.6rem);margin:0 0 22px;letter-spacing:-.04em}
+.stage{position:relative;aspect-ratio:16/7;min-height:260px;overflow:hidden;background:white;border-radius:20px}
+.coin{position:absolute;top:0;left:0;width:var(--coin-size);height:var(--coin-size);pointer-events:none;will-change:transform,opacity}
+.coin img{display:block;width:100%;height:100%}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+button{border:0;border-radius:999px;padding:12px 18px;min-height:44px;font:inherit;font-weight:600;cursor:pointer;background:#007c7c;color:#fff}
+button.secondary{background:#e4efed;color:#103434}button:disabled{opacity:.5;cursor:default}
+output{font-size:.875rem;color:#365b58}
+</style>
+<main>
+<h1>Tanga charxpalagi</h1>
+<div class="stage" role="img" aria-label="O‘ngdan chapga aylanuvchi tanga yoyi va unga tepadan qo‘shiladigan tanga"></div>
+<div class="controls">
+<button id="join">Tangani tushirish</button>
+<button id="pause" class="secondary">Pauza</button>
+<button id="reset" class="secondary">Qayta boshlash</button>
+<output id="status" aria-live="polite"></output>
+</div>
+</main>
+<script>
+const stage = document.querySelector('.stage');
+const join = document.querySelector('#join');
+const pause = document.querySelector('#pause');
+const status = document.querySelector('#status');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const texture = '/assets/coin-single-original.png';
+const count = 20;
+const pitch = 2 * Math.PI / count;
+const speed = .27;
+const fallTime = 1.65;
+const openTime = 1.45;
+let time, start, phase, gap, lastFrame, paused, landed;
+let geometry;
+function makeCoin() {
+  const el = document.createElement('div');
+  el.className = 'coin';
+  const img = new Image();
+  img.src = texture;
+  img.alt = '';
+  el.append(img);
+  stage.append(el);
+  return el;
+}
+const coins = Array.from({length: count - 1}, makeCoin);
+const incoming = makeCoin();
+function measure() {
+  const {width, height} = stage.getBoundingClientRect();
+  const size = Math.min(width * .135, 142);
+  geometry = {width, height, size, radius: width * .365 / Math.sin(pitch * 3.35)};
+  stage.style.setProperty('--coin-size', size + 'px');
+}
+new ResizeObserver(measure).observe(stage);
+measure();
+const clamp = n => Math.min(1, Math.max(0, n));
+const ease = n => { const t = clamp(n); return t * t * (3 - 2 * t); };
+function angle(index) {
+  const raw = index * pitch + phase - time * speed;
+  return Math.atan2(Math.sin(raw), Math.cos(raw));
+}
+function point(theta) {
+  const {width,height,radius} = geometry;
+  return {
+    x: width / 2 + Math.sin(theta) * radius,
+    y: height * .54 + (1 - Math.cos(theta)) * radius * .66,
+    tilt: theta * 37,
+    opacity: 1 - ease((Math.abs(theta) - 3.08 * pitch) / (.63 * pitch))
+  };
+}
+function paint(el, p, scale = 1) {
+  const half = geometry.size / 2;
+  el.style.opacity = p.opacity;
+  el.style.transform = `translate3d(${p.x-half}px,${p.y-half}px,0) rotate(${p.tilt}deg) scale(${scale})`;
+  el.style.zIndex = String(Math.round(100 - Math.abs(p.tilt)));
+}
+function draw() {
+  const elapsed = start === null ? 0 : time - start;
+  const opening = start === null ? 0 : ease(elapsed / openTime);
+  coins.forEach((el, index) => {
+    const before = index * count / (count - 1);
+    const after = index + (index >= gap ? 1 : 0);
+    paint(el, point(angle(before + (after - before) * opening)));
+  });
+  if (start === null) { incoming.style.opacity = 0; return; }
+  const slot = point(angle(gap));
+  const fall = ease(elapsed / fallTime);
+  const beginX = geometry.width * .5;
+  paint(incoming, {
+    x: beginX + (slot.x - beginX) * fall,
+    y: -geometry.size * .7 + (slot.y + geometry.size * .7) * fall,
+    tilt: -18 + (slot.tilt + 18) * fall,
+    opacity: elapsed < fallTime ? 1 : slot.opacity
+  }, 1 + .42 * (1 - fall));
+  if (!landed && elapsed >= fallTime) {
+    landed = true;
+    status.textContent = 'Tanga yoyga qo‘shildi.';
+  }
+}
+function release() {
+  if (start !== null) return;
+  if (paused) toggle();
+  let nearest = Infinity;
+  for (let i = 0; i < count; i++) {
+    const raw = i * pitch + phase - (time + fallTime) * speed;
+    const distance = Math.abs(Math.atan2(Math.sin(raw), Math.cos(raw)));
+    if (distance < nearest) { nearest = distance; gap = i; }
+  }
+  start = time;
+  join.disabled = true;
+  status.textContent = 'Tanga tushmoqda.';
+}
+function toggle() {
+  paused = !paused;
+  pause.textContent = paused ? 'Davom ettirish' : 'Pauza';
+  pause.setAttribute('aria-pressed', String(paused));
+}
+function reset() {
+  time = 0; start = null; phase = pitch * .25; gap = 0; landed = false;
+  paused = reducedMotion.matches;
+  pause.textContent = paused ? 'Davom ettirish' : 'Pauza';
+  pause.setAttribute('aria-pressed', String(paused));
+  status.textContent = '';
+  join.disabled = false;
+  draw();
+}
+join.addEventListener('click', release);
+pause.addEventListener('click', toggle);
+document.querySelector('#reset').addEventListener('click', reset);
+function frame(now) {
+  const elapsed = lastFrame === undefined ? 0 : Math.min(.05, (now - lastFrame) / 1000);
+  lastFrame = now;
+  if (!paused) { time += elapsed; draw(); }
+  requestAnimationFrame(frame);
+}
+reset();
+requestAnimationFrame(frame);
+</script>
+</html>
