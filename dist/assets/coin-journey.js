@@ -17,6 +17,9 @@
     wheel.append(face);
     return face;
   });
+  const transferLayer = document.createElement('div');
+  transferLayer.className = 'coin-journey__transfer';
+  stage.append(transferLayer);
   const joinedCoin = wheelCoins[0].cloneNode();
   wheel.append(joinedCoin);
   canvas.append(wheel);
@@ -75,9 +78,9 @@
       piece.style.zIndex = String(Math.round(100 - Math.abs(p.tilt)));
     }
     wheelCoins.forEach((piece, index) => {
-      const before = index * wheelCount / (wheelCount - 1);
-      const after = index + (index >= gapSlot ? 1 : 0);
-      paintWheelCoin(piece, wheelPoint(before + (after - before) * docking, phase, radius));
+      // Slots stay one pitch apart throughout the handoff.
+      const slot = index + (gapSlot !== null && index >= gapSlot ? 1 : 0);
+      paintWheelCoin(piece, wheelPoint(slot, phase, radius));
     });
     if (gapSlot !== null) {
       const p = wheelPoint(gapSlot, phase, radius);
@@ -90,7 +93,7 @@
         coin.style.visibility = 'visible';
       }
     } else {
-      joinedCoin.style.visibility = 'hidden';
+      paintWheelCoin(joinedCoin, wheelPoint(wheelCount - 1, phase, radius));
       coin.style.removeProperty('--orbit-offset');
       coin.style.removeProperty('visibility');
     }
@@ -120,10 +123,12 @@
     element.style.setProperty(name, value);
   }
 
-  function setReadingLayer(holding, mobile) {
-    const parent = holding && mobile ? canvas : stage;
+  function setReadingLayer(holding, mobile, transferring = false) {
     // On phones keep fixed layers outside the sticky stage's scroll layer.
-    if (coin.parentNode !== parent) parent.append(coin, copy);
+    const readingParent = holding && mobile ? canvas : stage;
+    const coinParent = transferring && !mobile ? transferLayer : readingParent;
+    if (coin.parentNode !== coinParent) coinParent.append(coin);
+    if (copy.parentNode !== readingParent) readingParent.append(copy);
     coin.classList.toggle('is-viewport-pinned', holding);
     canvas.classList.toggle('is-reading', holding);
   }
@@ -190,8 +195,8 @@
       orbit = {radius, docking, width: bounds.width};
       const first = !mobile && storyCards[0]?.getBoundingClientRect();
       const last = !mobile && storyCards.at(-1)?.getBoundingClientRect();
-      writeStyle(wheel, '--wheel-cut-left', (first ? first.left - bounds.left : 0) + 'px', true);
-      writeStyle(wheel, '--wheel-cut-right', (last ? bounds.right - last.right : 0) + 'px', true);
+      writeStyle(canvas, '--wheel-cut-left', (first ? first.left - bounds.left : 0) + 'px', true);
+      writeStyle(canvas, '--wheel-cut-right', (last ? bounds.right - last.right : 0) + 'px', true);
       canvas.classList.add('is-wheeling');
       if (!arcFrame) arcFrame = requestAnimationFrame(drawArc);
     } else {
@@ -246,7 +251,7 @@
       writeStyle(canvas, '--copy-pin-width', bounds.width * (mobile ? .92 : .46) + 'px', true);
       writeStyle(canvas, '--copy-pin-top', height * (mobile ? .61 : .52) + 'px', true);
     }
-    setReadingLayer(holding, mobile);
+    setReadingLayer(holding, mobile, docking > 0 && orbit !== null);
 
     for (const [index, chapter] of chapters.entries()) {
       const progress = (scroll - chapterDistance * index) / chapterDistance;
