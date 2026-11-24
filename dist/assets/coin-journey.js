@@ -48,12 +48,14 @@
 
   function wheelPoint(index, phase, radius, wheelPitch) {
     const raw = index * wheelPitch + phase;
-    const angle = Math.atan2(Math.sin(raw), Math.cos(raw));
+    const trackPhase = Math.atan2(Math.sin(raw), Math.cos(raw));
+    // Linear horizontal travel prevents perspective compression near the edges.
+    const x = trackPhase * radius;
     return {
-      x: Math.sin(angle) * radius,
-      y: (1 - Math.cos(angle)) * radius * .46,
-      tilt: angle * 37,
-      front: Math.abs(angle) < Math.PI / 2
+      x,
+      y: .26 * x * x / radius,
+      tilt: Math.atan(x / radius) * 43,
+      front: Math.abs(trackPhase) < Math.PI / 2
     };
   }
 
