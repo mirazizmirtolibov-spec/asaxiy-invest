@@ -6,13 +6,13 @@
   const coin = stage.querySelector('.coin-journey__coin');
   const copy = stage.querySelector('.coin-journey__copy');
   const resting = [...canvas.querySelectorAll('.coin-journey__resting')];
-  const wheelCount = 26;
-  const wheelPitch = 2 * Math.PI / wheelCount;
+  const desktopWheelCount = 26;
+  const mobileWheelCount = 11;
   const wheelSpeed = .22;
   const wheel = document.createElement('div');
   wheel.className = 'coin-journey__wheel';
   wheel.setAttribute('aria-hidden', 'true');
-  const wheelCoins = Array.from({length: wheelCount - 1}, () => {
+  const wheelCoins = Array.from({length: desktopWheelCount - 1}, () => {
     const face = resting[0].querySelector('img').cloneNode();
     wheel.append(face);
     return face;
@@ -46,7 +46,7 @@
     return progress * progress * (3 - 2 * progress);
   }
 
-  function wheelPoint(index, phase, radius) {
+  function wheelPoint(index, phase, radius, wheelPitch) {
     const raw = index * wheelPitch + phase;
     const angle = Math.atan2(Math.sin(raw), Math.cos(raw));
     return {
@@ -61,8 +61,10 @@
     arcFrame = 0;
     if (!orbit || reducedMotion.matches || document.hidden) return;
     orbitStarted ??= now;
+    const {radius, docking, width, wheelCount} = orbit;
+    const wheelPitch = 2 * Math.PI / wheelCount;
     const phase = wheelPitch * .25 - (now - orbitStarted) / 1000 * wheelSpeed;
-    const {radius, docking, width} = orbit;
+    if (gapSlot !== null && gapSlot >= wheelCount) gapSlot = null;
     if (docking === 0) gapSlot = null;
     const lifting = previousDocking === 1 && docking < 1;
     if (docking > 0 && (gapSlot === null || lifting)) {
@@ -78,12 +80,16 @@
       piece.style.zIndex = String(Math.round(100 - Math.abs(p.tilt)));
     }
     wheelCoins.forEach((piece, index) => {
+      if (index >= wheelCount - 1) {
+        piece.style.visibility = 'hidden';
+        return;
+      }
       // Slots stay one pitch apart throughout the handoff.
       const slot = index + (gapSlot !== null && index >= gapSlot ? 1 : 0);
-      paintWheelCoin(piece, wheelPoint(slot, phase, radius));
+      paintWheelCoin(piece, wheelPoint(slot, phase, radius, wheelPitch));
     });
     if (gapSlot !== null) {
-      const p = wheelPoint(gapSlot, phase, radius);
+      const p = wheelPoint(gapSlot, phase, radius, wheelPitch);
       coin.style.setProperty('--orbit-offset', `translate3d(${p.x * docking}px,${p.y * docking}px,0) rotate(${p.tilt * docking}deg)`);
       if (docking === 1) {
         paintWheelCoin(joinedCoin, p);
@@ -93,7 +99,7 @@
         coin.style.visibility = 'visible';
       }
     } else {
-      paintWheelCoin(joinedCoin, wheelPoint(wheelCount - 1, phase, radius));
+      paintWheelCoin(joinedCoin, wheelPoint(wheelCount - 1, phase, radius, wheelPitch));
       coin.style.removeProperty('--orbit-offset');
       coin.style.removeProperty('visibility');
     }
@@ -192,7 +198,7 @@
     const arcTop = bounds.top + arcOffset;
     if (arcTop < innerHeight * 1.55 && arcTop > -coinWidth * 3) {
       const radius = bounds.width * .76;
-      orbit = {radius, docking, width: bounds.width};
+      orbit = {radius, docking, width: bounds.width, wheelCount: mobile ? mobileWheelCount : desktopWheelCount};
       const first = !mobile && storyCards[0]?.getBoundingClientRect();
       const last = !mobile && storyCards.at(-1)?.getBoundingClientRect();
       writeStyle(canvas, '--wheel-cut-left', (first ? first.left - bounds.left : 0) + 'px', true);
