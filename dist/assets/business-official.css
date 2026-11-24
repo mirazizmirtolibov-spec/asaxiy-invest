@@ -174,3 +174,14 @@
 .for-business-page .biz-next-wrap:has(.biz-next:disabled):is(:hover, :focus-visible) .biz-next-hint {
   visibility: visible;
 }
+
+.for-business-page .official-application .biz-form input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.for-business-page .official-application .biz-form input[type="number"]::-webkit-inner-spin-button,
+.for-business-page .official-application .biz-form input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
