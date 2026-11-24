@@ -2,7 +2,7 @@ from pathlib import Path
 from html import escape
 import json
 from business_murabaha import murabaha_calculator
-from partner_logos import render_partner_logos
+from partner_logos import BUSINESS_BRANDS, render_partner_logos
 
 DATA=json.loads((Path(__file__).parent/'content/business-official.json').read_text())
 def e(text):return escape(text,quote=True)
@@ -31,8 +31,8 @@ def make_business(AR,ICONS):
 <section class="biz-hero biz-scene" aria-labelledby="business-title"><div class="biz-scene-media" aria-hidden="true"><img src="/assets/business-studio-wide.jpg" alt="" width="3200" height="2885" fetchpriority="high"></div><div class="biz-scene-shade" aria-hidden="true"></div><div class="biz-hero-content wrap"><h1 id="business-title" class="official-hero-title">{e(d['hero']['title'])}</h1><p>{e(d['hero']['subtitle'])}</p><div class="biz-actions"><a class="btn" href="#biznes-ariza">{e(f['title'].replace('qoldiring','qoldirish'))} {AR}</a><a class="text-link" href="#hamkorlik-jarayoni">{e(d['hero']['cta_model'])}</a></div></div></section>
 <section class="biz-partners" aria-labelledby="biz-partners-title">
 <div class="wrap">
-<h2 id="biz-partners-title">Biz bilan hamkorlik qilayotgan bizneslar</h2>
-<div class="biz-partners-logos">{render_partner_logos()}</div>
+<h2 id="biz-partners-title">Texnologiya brendlari</h2>
+<div class="biz-partners-logos">{render_partner_logos(brands=BUSINESS_BRANDS)}</div>
 </div>
 </section>
 <section class="official-section"><div class="wrap">{header(d['value'])}<div class="official-grid official-grid--3">{benefits}</div></div></section>
