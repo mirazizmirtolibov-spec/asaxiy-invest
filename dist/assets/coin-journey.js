@@ -89,6 +89,7 @@
       (!shortScreen.matches && maxCopyHeight < innerHeight * .58));
     canvas.classList.toggle('is-animated', animate);
     if (!animate) {
+      coin.classList.remove('is-viewport-pinned');
       mobileDockY = undefined;
       styleCache.delete(coin);
       clearArc();
@@ -98,6 +99,7 @@
 
     const bounds = canvas.getBoundingClientRect();
     if (mobile && (bounds.top > innerHeight * 1.8 || bounds.bottom < 0)) {
+      coin.classList.remove('is-viewport-pinned');
       mobileDockY = undefined;
       clearArc();
       return;
@@ -117,20 +119,22 @@
     const arcOffset = height * 4.05;
     const dockAt = Math.max(holdEnd + 1, arcOffset - height * .64);
     const docking = ease((scroll - holdEnd) / (dockAt - holdEnd));
+    // Resolve the regular width against the canvas, even while fixed to the viewport.
+    const coinWidth = Math.min(bounds.width * .19, 248);
     const showcaseScale = innerWidth <= 680 ? 1.46 : 1.58;
     const revealScale = .78;
     const visibleLogo = mobile ? null : logoVariants.find(logo => logo.getClientRects().length);
     const logoLeft = visibleLogo?.getBoundingClientRect().left ?? bounds.left;
     // The visible metal spans about 89% of the original square PNG.
     const showcaseX = innerWidth <= 800 ? bounds.width * .5
-      : logoLeft - bounds.left + coin.offsetWidth * showcaseScale * .89 / 2;
+      : logoLeft - bounds.left + coinWidth * showcaseScale * .89 / 2;
     const startX = bounds.width * .156;
     const entryX = mobile ? showcaseX : startX + (showcaseX - startX) * entrance;
     const arcX = bounds.width / 2;
     const arcY = bounds.top + arcOffset - stageTop;
     const arcTop = bounds.top + arcOffset;
     const radiusX = Math.min(bounds.width * .34, 420);
-    const margin = coin.offsetWidth / 2;
+    const margin = coinWidth / 2;
     const radiusY = Math.min(radiusX * .68, height * .20);
     const lift = radiusY * .36 + Math.min(height * .045, margin * .38);
     if ((docking === 1 || (orbit && docking > .90))
@@ -147,7 +151,7 @@
     const scale = mobile ? showcaseScale : revealScale + (showcaseScale - revealScale) * entrance;
     const revealCopy = Number(reveal?.style.getPropertyValue('--reveal-copy-opacity') || 0);
     const peek = ease((revealCopy - .38) / .60);
-    const startDiameter = coin.offsetWidth * revealScale * .89;
+    const startDiameter = coinWidth * revealScale * .89;
     const parkedOffset = startDiameter * .30;
     const revealBottom = mobile ? bounds.top : (reveal?.getBoundingClientRect().bottom ?? bounds.top);
     const parkedY = Math.min(bounds.top + parkedOffset, revealBottom + startDiameter * (.55 - .25 * peek));
@@ -183,6 +187,12 @@
     writeStyle(coin, '--coin-x', positionX + 'px', true);
     writeStyle(coin, '--coin-y', positionY + 'px', true);
     writeStyle(coin, '--coin-scale', positionScale, true);
+    if (holding) {
+      writeStyle(coin, '--coin-pin-x', bounds.left + showcaseX + 'px', true);
+      writeStyle(coin, '--coin-pin-y', showcaseY + 'px', true);
+      writeStyle(coin, '--coin-pin-width', coinWidth + 'px', true);
+    }
+    coin.classList.toggle('is-viewport-pinned', holding);
 
     for (const [index, chapter] of chapters.entries()) {
       const progress = (scroll - chapterDistance * index) / chapterDistance;

@@ -144,3 +144,11 @@
   .coin-journey__chapter h2 { font-size: clamp(1.55rem, 5.8vw, 2rem); }
   .coin-journey__chapter p { line-height: 1.42; }
 }
+
+.coin-journey__canvas.is-animated .coin-journey__coin.is-viewport-pinned {
+  position: fixed;
+  left: var(--coin-pin-x);
+  top: var(--coin-pin-y);
+  width: var(--coin-pin-width);
+  transform: translate3d(-50%, -50%, 0) scale(var(--coin-scale, 1));
+}
