@@ -141,7 +141,7 @@ def save(route,title,body,home=False):
   html=re.sub(r'<section class="next-section">.*?</section>', '', html, count=1, flags=re.S)
   html=html.replace('class="inner-page"','class="inner-page how-page"').replace('</head>','<link rel="stylesheet" href="/assets/how-story.css?v=58"></head>')
  if route=='bizneslar-uchun':
-  html=html.replace('class="inner-page"','class="inner-page for-business-page"').replace('class="site-header"','class="site-header over-business-hero"').replace('</head>','<link rel="stylesheet" href="/assets/for-business.css?v=68"><link rel="stylesheet" href="/assets/business-official.css?v=77"><script src="/assets/for-business.js?v=69" defer></script><script src="/assets/business-scenes.js?v=66" defer></script><script src="/assets/business-murabaha.js?v=67" defer></script></head>')
+  html=html.replace('class="inner-page"','class="inner-page for-business-page"').replace('class="site-header"','class="site-header over-business-hero"').replace('</head>','<link rel="stylesheet" href="/assets/for-business.css?v=68"><link rel="stylesheet" href="/assets/business-official.css?v=78"><script src="/assets/for-business.js?v=70" defer></script><script src="/assets/business-scenes.js?v=66" defer></script><script src="/assets/business-murabaha.js?v=67" defer></script></head>')
  if route=='bizneslar':
   html=html.replace('class="inner-page"','class="inner-page business-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=60"></head>')
  if route=='shariy-kengash':

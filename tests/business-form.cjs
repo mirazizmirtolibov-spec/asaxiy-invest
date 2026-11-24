@@ -7,15 +7,32 @@ function setup(blocked=false){
  const fields=names.map(make),channels=['Asaxiy','Uzum','Chakana','B2B'].map(value=>({...make('sales_channels'),value,checked:false}));
  const groups=[fields.slice(0,4),[...fields.slice(4,11),...channels],fields.slice(11)];
  const sections=groups.map(items=>({hidden:false,querySelectorAll(){return items},querySelector(){return items[0]}}));
- const progress=[0,1,2].map(()=>({setAttribute(k,v){this[k]=v},removeAttribute(k){delete this[k]}}));
+ const progress=[0,1,2].map(i=>({...button(),id:"step"+i,setAttribute(k,v){this[k]=v},removeAttribute(k){delete this[k]}}));
  const controls={'.biz-next':button(),'.biz-back':button(),'.biz-submit':button(),'.biz-form-status':{},'.form-result':{hidden:true,scrollIntoView(){}}};for(const [id,b]of Object.entries(controls))b.id=id;
  const form={elements:Object.fromEntries(fields.map(f=>[f.name,f])),querySelectorAll(s){return s==='fieldset'?sections:s==='[name="sales_channels"]'?channels:[]},querySelector(s){return controls[s]},addEventListener(e,f){handlers.set('form'+e,f)}};
  class FormData{constructor(){this.items=[...fields,...channels.filter(c=>c.checked)].map(f=>[f.name,f.value])}[Symbol.iterator](){return this.items[Symbol.iterator]()}getAll(name){return this.items.filter(x=>x[0]===name).map(x=>x[1])}}
- const context={document:{querySelector(){return form},querySelectorAll(){return progress}},FormData,Date,matchMedia:()=>({matches:true}),localStorage:{getItem:k=>storage.get(k),setItem(k,v){if(blocked)throw Error('denied');storage.set(k,v)}}};
+ const context={window:{addEventListener(){}},document:{querySelector(){return form},querySelectorAll(){return progress}},FormData,Date,matchMedia:()=>({matches:true}),localStorage:{getItem:k=>storage.get(k),setItem(k,v){if(blocked)throw Error('denied');storage.set(k,v)}}};
  vm.runInNewContext(fs.readFileSync('dist/assets/for-business.js','utf8'),context);
  const event={preventDefault(){}};
- return {form,fields,channels,sections,controls,storage,next:()=>handlers.get('.biz-nextclick')(),back:()=>handlers.get('.biz-backclick')(),submit:()=>handlers.get('formsubmit')(event)};
+ return {form,fields,channels,sections,controls,storage,go:i=>handlers.get("step"+i+"click")(),input:()=>handlers.get("forminput")(),next:()=>handlers.get('.biz-nextclick')(),back:()=>handlers.get('.biz-backclick')(),submit:()=>handlers.get('formsubmit')(event)};
 }
+let incomplete=setup();
+incomplete.form.elements.founder.value='';
+incomplete.input();
+assert.equal(incomplete.controls['.biz-next'].disabled,true);
+incomplete.go(2);
+assert.equal(incomplete.sections[2].hidden,false);
+incomplete.submit();
+assert.equal(incomplete.sections[0].hidden,false);
+assert.equal(incomplete.storage.size,0);
+incomplete.form.elements.founder.value='Test';
+incomplete.input();
+assert.equal(incomplete.controls['.biz-next'].disabled,false);
+incomplete.go(1);
+assert.equal(incomplete.controls['.biz-next'].disabled,true);
+incomplete.channels[0].checked=true;
+incomplete.input();
+assert.equal(incomplete.controls['.biz-next'].disabled,false);
 let x=setup();assert.deepEqual(x.sections.map(s=>s.hidden),[false,true,true]);
 x.form.elements.phone.value='123';x.next();assert.equal(x.sections[0].hidden,false);
 x.form.elements.phone.value='+998901234567';x.form.elements.tin.valid=false;x.next();assert.equal(x.sections[0].hidden,false);

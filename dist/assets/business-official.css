@@ -20,9 +20,9 @@
 .for-business-page .official-sidebar h2{font-size:32px;line-height:1.25;letter-spacing:-.03em;margin:0 0 15px;color:#fff}
 .for-business-page .official-sidebar>p{color:#ffffffdc;font-size:15px;line-height:1.75;margin:0}
 .for-business-page .official-sidebar .biz-form-progress{display:grid;gap:12px;margin:28px 0}
-.for-business-page .official-sidebar .biz-form-progress li{border:0;padding:10px 12px;display:flex;align-items:center;gap:12px;color:#ffffffbc;font-size:13px;line-height:1.5;border-radius:12px}
-.for-business-page .official-sidebar .biz-form-progress li>span{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;border:1px solid #ffffff60}
-.for-business-page .official-sidebar .biz-form-progress [aria-current=step]{background:#ffffff15;color:#fff}
+.for-business-page .official-sidebar .biz-form-progress li{padding:0;border:0}.for-business-page .official-sidebar .biz-form-progress button{border:0;background:transparent;text-align:start;font:inherit;min-height:44px;padding:10px 12px;display:flex;align-items:center;gap:12px;color:#ffffffbc;font-size:13px;line-height:1.5;border-radius:12px}
+.for-business-page .official-sidebar .biz-form-progress button>span{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;border:1px solid #ffffff60}
+.for-business-page .official-sidebar .biz-form-progress button[aria-current=step]{background:#ffffff15;color:#fff}
 .for-business-page .official-sidebar .biz-form-progress [aria-current=step]>span{background:#fff;color:#007c7c;border-color:transparent}
 .for-business-page .official-sidebar .official-contact-hint{font-size:12px;color:#ffffffc0;margin-top:28px}
 .for-business-page .official-sidebar .biz-phone{color:#fff;font-size:19px;margin:12px 0 18px}
@@ -84,4 +84,12 @@
   background: #fff;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
+}
+
+.for-business-page .official-sidebar .biz-form-progress button:hover { background: #ffffff20; color: #fff; }
+.for-business-page .official-application .biz-form .biz-next:disabled {
+  background: #e3eceb;
+  color: #526461;
+  border-color: transparent;
+  cursor: not-allowed;
 }
