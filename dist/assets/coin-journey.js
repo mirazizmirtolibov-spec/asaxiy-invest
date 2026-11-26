@@ -133,9 +133,9 @@
   }
 
   function setReadingLayer(holding, mobile, transferring = false) {
-    // On phones keep fixed layers outside the sticky stage's scroll layer.
+    // Keep viewport-pinned content outside the sticky stage's scroll layer.
     const readingParent = holding && mobile ? canvas : stage;
-    const coinParent = transferring && !mobile ? transferLayer : readingParent;
+    const coinParent = holding ? canvas : transferring && !mobile ? transferLayer : stage;
     if (coin.parentNode !== coinParent) coinParent.append(coin);
     if (copy.parentNode !== readingParent) readingParent.append(copy);
     coin.classList.toggle('is-viewport-pinned', holding);
