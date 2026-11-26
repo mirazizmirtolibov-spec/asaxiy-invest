@@ -100,7 +100,7 @@
       if (!Array.isArray(drafts)) drafts = [];
       drafts.push(data);
       localStorage.setItem('asaxiy-demo-business-applications', JSON.stringify(drafts.slice(-20)));
-      result.textContent = 'Ariza namunasi saqlandi. Demo versiyada ma’lumotlar jamoaga yuborilmaydi. Bog‘lanish uchun: +998 78 555 05 22.';
+      result.textContent = 'Ariza shu qurilmada saqlandi. Jamoa bilan bog‘lanish: +998 78 555 05 22.';
     } catch {
       result.textContent = 'Arizani saqlab bo‘lmadi. +998 78 555 05 22 raqamiga qo‘ng‘iroq qiling yoki Telegram orqali yozing.';
     }

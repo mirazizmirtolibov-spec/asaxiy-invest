@@ -86,7 +86,7 @@ STORIES=[{'slug':'ustaxona','image':'craft-stock.jpg','type':'Ishlab chiqarish',
 {'slug':'nonvoyxona','image':'bread.webp','type':'Kundalik ehtiyojlar','title':'Har tong yangi imkoniyat bilan boshlanadi.','short':'Oddiy ehtiyoj ortidagi katta mehnat. Nonvoyxonaning bir kuniga nazar.','name':'Bir tongning ortidagi mehnat','lead':'Shahar uyg‘onmasidan avval nonvoyxonada ish boshlanadi. Un, vaqt, tajriba va bir-biriga ishonadigan jamoa birlashadi.','sections':[('Tongdan oldingi tayyorgarlik','Bu namuna hikoyada kichik nonvoyxona kundalik buyurtmalarni vaqtida tayyorlashga intiladi. Xomashyo zaxirasi va uskunaning ishlashi uning har kungi faoliyati uchun muhim.'),('Uzluksiz ishlashga yordam beradigan resurs','Xomashyo xaridi bilan tushum kelishi orasida vaqt bor. Real aktiv va savdoga tayangan moliyalashtirish ana shu ehtiyojni qoplash vositalaridan biri bo‘lishi mumkin.'),('Bir mahalladagi bog‘liqlik','Nonvoyxona yetkazib beruvchi, usta, sotuvchi va xaridor bilan bog‘langan. Bitta biznesdagi barqaror ish ko‘plab insonlarning kundalik hayotiga tutashadi.')]},
 {'slug':'savdo','image':'warehouse.webp','type':'Savdo va logistika','title':'Bir mahsulot. Ko‘plab insonlarning mehnati.','short':'Ombordan xaridorgacha — savdo ortidagi bog‘liqlikni kuzatamiz.','name':'Ombordan yangi imkoniyatlargacha','lead':'Mahsulot xaridorga yetib borguncha savdo, ombor va yetkazib berish jamoalari birgalikda ishlaydi.','sections':[('Talab bor joyda harakat boshlanadi','Tushuntiruvchi ssenariyda savdo korxonasi xaridorlar ehtiyojiga mos mahsulot zaxirasini shakllantiradi. Zaxira uchun mablag‘, saqlash uchun joy va yetkazish uchun tizim kerak.'),('Real tovar — aniq jarayon','Mablag‘ning real tovar va savdo operatsiyalariga bog‘lanishi uning qayerda ishlashini tushuntirishga yordam beradi. Natija esa savdo hajmi, xarajatlar, to‘lov intizomi va boshqa omillarga bog‘liq.'),('Bir zanjirning turli bo‘g‘inlari','Tovar aylanishi yetkazib beruvchidan xaridorgacha bo‘lgan faoliyatni birlashtiradi. Jarayonni ko‘rish — sarmoya ortidagi iqtisodiy mazmunni tushunishning bir qismi.')]}
 ]
-from finance_article_content import FINANCE_SECTIONS
+from finance_article_content import ARTICLE_SECTIONS
 
 FINANCE_ARTICLES = (
  {
@@ -128,10 +128,9 @@ def story_cards():
   tags = FINANCE_TAGS if finance else ('biznes-hikoyalari',)
   tag_labels = ''.join(f'<span>{ARTICLE_TAGS[tag]}</span>' for tag in tags)
   url = f"/{'maqolalar' if finance else 'hikoyalar'}/{entry['slug']}/"
-  badge = '' if finance else '<span class="sample-badge">Namuna hikoya</span>'
   card_class = "story-card finance-story-card reveal" if finance else "story-card reveal"
   cards.append(f'''<a class="{card_class}" href="{url}" data-article-tags="{' '.join(tags)}">
-   <div class="story-image"><img src="/assets/{entry['image']}" alt="" loading="lazy">{badge}</div>
+   <div class="story-image"><img src="/assets/{entry['image']}" alt="" loading="lazy"></div>
    <div><div class="story-meta">{tag_labels}</div><span class="story-arrow" aria-hidden="true">↗</span><h3>{entry['title']}</h3><p>{entry['short']}</p></div>
   </a>''')
  filters = '<a href="/bizneslar/" data-article-filter="">Barchasi</a>' + ''.join(
@@ -142,11 +141,11 @@ def story_cards():
 
 
 def app_section():
- return f'''<section class="app-section" id="ilova"><div class="wrap app-grid"><div class="reveal"><div class="eyebrow light">Keyingi qadam — sizniki</div><h2>Kelajagingizni<br>o‘z qo‘lingizga oling.</h2><p>Shartlarni o‘rganing, sarmoyangizni kuzating va natijalar bilan bir joyda tanishing.</p>{stores()}<p class="small">Avval tushuning. Keyin qaror qiling.</p></div><div class="phone-stage"><div class="phone-glow"></div><div class="phone" aria-label="Asaxiy Invest ilovasining konsept ko‘rinishi"><div class="phone-top"><span>Assalomu alaykum 👋<br><b>Sizning portfelingiz</b></span><span class="avatar">M</span></div><div class="balance-card"><small>Jami sarmoya · namuna</small><strong>1 000 000 <small>so‘m</small></strong><button type="button" data-download>Sarmoya kiritish +</button></div><div class="phone-subtitle">Mablag‘ingiz harakatda</div><svg viewBox="0 0 240 80" fill="none" aria-hidden="true"><path d="M0 70H240M0 45H240M0 20H240" stroke="#dce6db" stroke-dasharray="3 4"/><path d="M0 66 35 61 65 48 90 52 120 36 148 39 174 25 205 30 240 10" stroke="#007c7c" stroke-width="2"/></svg><div class="phone-stats"><div><small>Portfel</small><b>Faol sarmoyalar ↗</b></div><div><small>Faoliyat</small><b>Hisobotlar ↗</b></div></div><div class="phone-nav"><span>⌂ Asosiy</span><span>◉ Portfel</span><span>☷ Tarix</span><span>○ Profil</span></div><div class="phone-demo">Interfeys va grafik — vizual namuna</div></div></div></div></section>'''
+ return f'''<section class="app-section" id="ilova"><div class="wrap app-grid"><div class="reveal"><div class="eyebrow light">Keyingi qadam — sizniki</div><h2>Kelajagingizni<br>o‘z qo‘lingizga oling.</h2><p>Shartlarni o‘rganing, sarmoyangizni kuzating va natijalar bilan bir joyda tanishing.</p>{stores()}<p class="small">Avval tushuning. Keyin qaror qiling.</p></div><div class="phone-stage"><div class="phone-glow"></div><div class="phone" aria-label="Asaxiy Invest ilovasi"><div class="phone-top"><span>Assalomu alaykum 👋<br><b>Sizning portfelingiz</b></span><span class="avatar">M</span></div><div class="balance-card"><small>Jami sarmoya</small><strong>1 000 000 <small>so‘m</small></strong><button type="button" data-download>Sarmoya kiritish +</button></div><div class="phone-subtitle">Mablag‘ingiz harakatda</div><svg viewBox="0 0 240 80" fill="none" aria-hidden="true"><path d="M0 70H240M0 45H240M0 20H240" stroke="#dce6db" stroke-dasharray="3 4"/><path d="M0 66 35 61 65 48 90 52 120 36 148 39 174 25 205 30 240 10" stroke="#007c7c" stroke-width="2"/></svg><div class="phone-stats"><div><small>Portfel</small><b>Faol sarmoyalar ↗</b></div><div><small>Faoliyat</small><b>Hisobotlar ↗</b></div></div><div class="phone-nav"><span>⌂ Asosiy</span><span>◉ Portfel</span><span>☷ Tarix</span><span>○ Profil</span></div></div></div></div></section>'''
 def inner_intro(title,lead,crumb,eyebrow='Hikoyamizning davomi',meta=''):
- return f'''<div class="wrap"><nav class="breadcrumbs" aria-label="Sahifa yo‘li"><a href="/">Bosh sahifa</a><span aria-hidden="true">/</span><span>{crumb}</span></nav><div class="inner-hero"><div class="eyebrow">{eyebrow}</div><h1>{title}</h1><p class="lead">{lead}</p>{('<div class="meta">'+meta+'</div>' if meta else '')}</div></div>'''
+ return f'''<div class="wrap"><nav class="breadcrumbs" aria-label="Sahifa yo‘li"><a href="/">Bosh sahifa</a><span aria-hidden="true">/</span><span>{crumb}</span></nav><div class="inner-hero">{f'<div class="eyebrow">{eyebrow}</div>' if eyebrow else ''}<h1>{title}</h1><p class="lead">{lead}</p>{('<div class="meta">'+meta+'</div>' if meta else '')}</div></div>'''
 def article(title,lead,crumb,content,image=None,eyebrow='Bilib, tushunib, keyin qaror qiling',note='Sarmoya haqida gaplashamiz',nexttitle='Keyingi qadamni tushunib qo‘ying.',nextlink='/ilova/',nextlabel='Ilovani yuklash'):
- cover=f'<div class="inner-cover"><img src="/assets/{image}" alt="{crumb} uchun konsept tasvir" width="1500" height="800"></div>' if image else ''
+ cover=f'<div class="inner-cover"><img src="/assets/{image}" alt="{crumb} uchun muqova" width="1500" height="800"></div>' if image else ''
  return f'''<main id="main" class="inner-main">{inner_intro(title,lead,crumb,eyebrow)}{cover}<div class="wrap"><div class="article-layout"><aside class="article-aside"><div><div class="eyebrow">Asaxiy Invest</div><p>{note}</p></div><a href="/ilova/" class="btn">Ilovani yuklash {AR}</a></aside><article class="article-content">{content}</article></div><section class="next-section"><h2>{nexttitle}</h2><a href="{nextlink}" class="btn outline">{nextlabel} {AR}</a></section></div></main>'''
 PAGES={}
 from how_it_works_story import HOW_IT_WORKS
@@ -161,30 +160,36 @@ PAGES['shariy-kengash']=('Shar’iy kengash',article('Tamoyillar faqat so‘zda<
 from risk_story import RISK_CONTENT
 PAGES['xavflar']=('Investitsiya xavflari',article('Imkoniyatni ham,<br>xavfni ham ko‘ring.','Sarmoyada xavflar bor. Ular qayerdan kelishi, Asaxiy Invest ularni qanday kamaytirishi va qaysi noaniqliklar saqlanib qolishini ochiq tushuntiramiz.','Xavflarni tushunish',RISK_CONTENT,note='Xavfni tushunishdan ongli qarorgacha.',nexttitle='Jarayonning o‘zini ham o‘rganing.',nextlink='/qanday-ishlaydi/',nextlabel='Platforma qanday ishlaydi?'))
 
-PAGES['hisobotlar']=('Natijalar va hisobotlar',article('Natijani mazmuni<br>bilan birga o‘qing.','Davr, xarajat, hisoblash usuli va faoliyat natijasi. Raqamni to‘g‘ri tushunishga yordam beradigan savollar.','Natijalar va hisobotlar','''<h2>Hisobotda nimalarga qarash kerak?</h2><p>Ko‘rsatkich qaysi davrga tegishli? Foyda hisoblanganda qaysi xarajatlar inobatga olingan? Mablag‘ning qaytarilishi yoki yangi kiritmalar natijaga qanday ta’sir qilgan? Hisobotni shu savollar bilan o‘qing.</p><h2>Shaxsiy natijangiz qayerda?</h2><p>O‘zingizga tegishli portfel va amaliyotlar haqida ma’lumotni Asaxiy Invest ilovasidan ko‘ring. Umumiy kompaniya ko‘rsatkichi bilan shaxsiy hisobingizdagi natijani aralashtirmang.</p><h2>Rasmiy ma’lumotlar.</h2><p>Kompaniyaning e’lon qilingan hisobot va yangiliklari bilan <a href="https://asaxiyinvest.com/uz/blog" target="_blank" rel="noopener">rasmiy blogda</a> tanishishingiz mumkin.</p><div class="note">Ushbu konseptda tekshirilmagan daromad foizlari yoki moliyaviy ko‘rsatkichlar ishlatilmagan. Haqiqiy hisobotlar rasmiy manbadan tekshiriladi. Avvalgi natija kelajakdagi daromadni kafolatlamaydi.</div>''',nexttitle='Avval xavflarni ham baholang.',nextlink='/xavflar/',nextlabel='Xavflarni o‘rganish'))
+PAGES['hisobotlar']=('Natijalar va hisobotlar',article('Natijani mazmuni<br>bilan birga o‘qing.','Davr, xarajat, hisoblash usuli va faoliyat natijasi. Raqamni to‘g‘ri tushunishga yordam beradigan savollar.','Natijalar va hisobotlar','''<h2>Hisobotda nimalarga qarash kerak?</h2><p>Ko‘rsatkich qaysi davrga tegishli? Foyda hisoblanganda qaysi xarajatlar inobatga olingan? Mablag‘ning qaytarilishi yoki yangi kiritmalar natijaga qanday ta’sir qilgan? Hisobotni shu savollar bilan o‘qing.</p><h2>Shaxsiy natijangiz qayerda?</h2><p>O‘zingizga tegishli portfel va amaliyotlar haqida ma’lumotni Asaxiy Invest ilovasidan ko‘ring. Umumiy kompaniya ko‘rsatkichi bilan shaxsiy hisobingizdagi natijani aralashtirmang.</p><h2>Rasmiy ma’lumotlar.</h2><p>Kompaniyaning e’lon qilingan hisobot va yangiliklari bilan <a href="https://asaxiyinvest.com/uz/blog" target="_blank" rel="noopener">rasmiy blogda</a> tanishishingiz mumkin.</p><div class="note">Avvalgi natija kelajakdagi daromadni kafolatlamaydi.</div>''',nexttitle='Avval xavflarni ham baholang.',nextlink='/xavflar/',nextlabel='Xavflarni o‘rganish'))
 from offer_page import make_offer
 PAGES['hujjatlar']=('Ommaviy oferta',make_offer(inner_intro))
 
 PAGES['savollar']=('Savol-javob',f'''<main id="main" class="inner-main">{inner_intro('Har bir savolga<br>vaqt ajratamiz.','Birinchi sarmoyadan oldin bilishingiz kerak bo‘lgan muhim jihatlar.','Savol-javob','Ongli qaror savoldan boshlanadi')}<section class="faq" style="padding-bottom:90px"><div class="wrap faq-grid"><div><p class="faq-intro">Javoblar umumiy tushuntirish uchun berilgan. Aniq shartlar ilova va amaldagi shartnomada ko‘rsatiladi.</p><a class="text-link" href="/aloqa/">O‘z savolingizni bering {AR}</a></div>{faq(True)}</div></section>{contact()}</main>''')
 PAGES['aloqa']=('Biz bilan aloqa',f'''<main id="main" class="inner-main">{inner_intro('Gaplashib<br>tushunib olamiz.','Shartlar, faoliyat yoki birinchi qadamingiz haqida savolingiz bormi? Biz bilan bog‘laning.','Biz bilan aloqa','Ochiq muloqot')}<div class="wrap"><div class="data-rows" style="margin-bottom:70px"><div class="data-row"><span>Telefon</span><a href="tel:+998785550522">+998 78 555 05 22 ↗</a></div><div class="data-row"><span>Email</span><a href="mailto:support@asaxiyinvest.com">support@asaxiyinvest.com ↗</a></div><div class="data-row"><span>Rasmiy sayt</span><a href="https://asaxiyinvest.com/uz" target="_blank" rel="noopener">asaxiyinvest.com ↗</a></div></div></div>{contact()}</main>''')
-PAGES['bizneslar']=('Mablag‘ yo‘nalishlari',f'''<main id="main" class="inner-main">{inner_intro('Raqamlar ortida<br>haqiqiy hayot bor.','Biznes hikoyalari va sarmoyaga oid moliyaviy maqolalar.','Mablag‘ yo‘nalishlari','Mablag‘dan faoliyatga')}<div class="wrap" style="padding-bottom:80px"><p class="source-note" style="max-width:750px;margin-bottom:40px">Namuna hikoyalar biznes faoliyatining iqtisodiy mazmunini tushuntirish uchun yaratilgan. Ular Asaxiy Invest portfelidagi aniq bizneslar ro‘yxati yoki haqiqiy moliyalashtirish loyihalari emas.</p>{story_cards()}</div><div class="wrap"><section class="next-section"><h2>Faoliyatga qo‘yiladigan tamoyillar ham muhim.</h2><a href="/shariy-kengash/" class="btn outline">Shar’iy nazorat {AR}</a></section></div></main>''')
+PAGES['bizneslar']=('Mablag‘ yo‘nalishlari',f'''<main id="main" class="inner-main">{inner_intro('Raqamlar ortida<br>haqiqiy hayot bor.','Biznes hikoyalari va sarmoyaga oid moliyaviy maqolalar.','Mablag‘ yo‘nalishlari','Mablag‘dan faoliyatga')}<div class="wrap" style="padding-bottom:80px">{story_cards()}</div><div class="wrap"><section class="next-section"><h2>Faoliyatga qo‘yiladigan tamoyillar ham muhim.</h2><a href="/shariy-kengash/" class="btn outline">Shar’iy nazorat {AR}</a></section></div></main>''')
 PAGES['ilova']=('Ilovani yuklash',f'''<main id="main" class="inner-main">{inner_intro('Birinchi qadamingiz<br>shu yerdan.','Asaxiy Invest ilovasini rasmiy do‘kondan yuklang. Avval shartlar bilan tanishing, keyin o‘zingizga mos qaror qiling.','Ilovani yuklash','Ongli sarmoya sari')}<div class="wrap download-layout"><section class="download-panel"><div class="eyebrow light" style="margin-bottom:25px">Asaxiy Invest</div><h2>Kelajagingiz<br>qo‘lingizda.</h2>{stores()}<p>Tugmalar Asaxiy Investning rasmiy ilova sahifalariga olib boradi. iPhone uchun App Store, Android uchun Google Play’ni tanlang.</p></section><div class="download-info"><h2>Shoshilmasdan boshlang.</h2><div class="download-step"><span>01</span><div><h3>Ilovani yuklang</h3><p>Qurilmangizga mos rasmiy do‘konni tanlang.</p></div></div><div class="download-step"><span>02</span><div><h3>Shartlarni o‘rganing</h3><p>Jarayon, komissiyalar, xavflar va qaytarish tartibini tushunib oling.</p></div></div><div class="download-step"><span>03</span><div><h3>O‘z qaroringizni qabul qiling</h3><p>Maqsadingiz, imkoniyatingiz va xavfga munosabatingizni hisobga oling.</p></div></div><a class="text-link" href="/qanday-ishlaydi/">Avval jarayonni o‘rganaman {AR}</a></div></div></main>''')
+def article_sections(slug):
+ return ''.join(f'<h2>{heading}</h2><p>{paragraph}</p>' for heading, paragraph in ARTICLE_SECTIONS[slug])
+
+
 for entry in FINANCE_ARTICLES:
  content = '<nav class="article-tags" aria-label="Maqola teglari">' + ''.join(
   f'<a href="/bizneslar/?tag={tag}">{ARTICLE_TAGS[tag]}</a>' for tag in FINANCE_TAGS
  ) + '</nav>'
- content += ''.join(f'<h2>{heading}</h2><p>{paragraph}</p>' for heading, paragraph in FINANCE_SECTIONS[entry['slug']])
+ content += article_sections(entry['slug'])
  content += f'<p class="source-note">Manba <a href="{entry["source"]}">Asaxiy Invest blogi</a></p>'
  PAGES['maqolalar/' + entry['slug']] = (entry['title'], article(
-  entry['title'], entry['short'], 'Moliyaviy bilimlar', content, image=entry['article_image'],
-  eyebrow='Moliyaviy bilimlar', nexttitle='Yana o‘qing', nextlink='/bizneslar/', nextlabel='Barcha maqolalar',
+  entry['title'], entry['short'], 'Maqolalar', content, image=entry['article_image'],
+  eyebrow='', nexttitle='Yana o‘qing', nextlink='/bizneslar/', nextlabel='Barcha maqolalar',
  ))
 
-for i,o in enumerate(STORIES):
- content='<div class="note">Namuna hikoya. Ssenariy va stock suratlar konsept uchun tanlangan. Bu haqiqiy hamkor yoki erishilgan natijalar haqidagi ma’lumot emas.</div>'
- for h,p in o['sections']:content+=f'<h2>{h}.</h2><p>{p}</p>'
- content+='<h2>Sarmoya bilan bog‘liqlik qayerda?</h2><p>Bu hikoya mablag‘ning iqtisodiy faoliyatga bog‘lanishini tushuntiradi. Asaxiy Investning amaldagi yo‘nalishlari va portfelini rasmiy ma’lumotlar orqali tekshiring. Har bir faoliyatning natijasi va xavflari bor.</p>'
- PAGES['hikoyalar/'+o['slug']]=(o['name'],article(o['title'],o['lead'],o['type'],content,image=o['image'],eyebrow='Namuna hikoya · '+o['type'],note='Hikoya uchun yaratilgan tushuntiruvchi ssenariy.',nexttitle='Yana bir faoliyat ortidagi hayot.',nextlink='/hikoyalar/'+STORIES[(i+1)%3]['slug']+'/',nextlabel='Keyingi hikoya'))
+for entry in STORIES:
+ content = '<nav class="article-tags" aria-label="Maqola teglari"><a href="/bizneslar/?tag=biznes-hikoyalari">Biznes hikoyalari</a></nav>'
+ content += article_sections(entry['slug'])
+ PAGES['hikoyalar/' + entry['slug']] = (entry['name'], article(
+  entry['title'], entry['lead'], 'Maqolalar', content, image=entry['image'],
+  eyebrow='', nexttitle='Yana o‘qing', nextlink='/bizneslar/', nextlabel='Barcha maqolalar',
+ ))
 
 from revolut_home import make_home
 from coin_journey import render_coin_journey
@@ -210,17 +215,17 @@ def save(route,title,body,home=False):
  footer = FOOTER
  if not home and has_investment_calculator:
   footer = CALCULATOR_PANEL.replace('href="#ilovani-yuklash"', 'href="/#ilovani-yuklash"') + footer
- html=f'''<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} — Asaxiy Invest</title><meta name="description" content="{desc}"><meta name="theme-color" content="#007c7c"><meta property="og:title" content="{title} — Asaxiy Invest"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:image" content="https://asaxiy-invest-hikoya.mirazizmirtolibov.chatgpt.site/assets/city-life.jpg"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="/assets/style.css?v=71"><link rel="stylesheet" href="/assets/revolut.css?v={motion_css}"><script src="/assets/app.js?v=mobile-2" defer></script><script src="/assets/revolut.js?v={motion_js}" defer></script></head><body id="top" class="{'home-page' if home else 'inner-page'}">{business_header(HEADER) if route=='bizneslar-uchun' else home_header(HEADER)}{body}{footer}</body></html>'''
+ html=f'''<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} — Asaxiy Invest</title><meta name="description" content="{desc}"><meta name="theme-color" content="#007c7c"><meta property="og:title" content="{title} — Asaxiy Invest"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:image" content="https://asaxiy-invest-hikoya.mirazizmirtolibov.chatgpt.site/assets/city-life.jpg"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="/assets/style.css?v=71"><link rel="stylesheet" href="/assets/revolut.css?v={motion_css}"><script src="/assets/app.js?v=mobile-3" defer></script><script src="/assets/revolut.js?v={motion_js}" defer></script></head><body id="top" class="{'home-page' if home else 'inner-page'}">{business_header(HEADER) if route=='bizneslar-uchun' else home_header(HEADER)}{body}{footer}</body></html>'''
  if route=='qanday-ishlaydi':
   import re
   html=re.sub(r'<section class="next-section">.*?</section>', '', html, count=1, flags=re.S)
   html=html.replace('class="inner-page"','class="inner-page how-page"').replace('</head>','<link rel="stylesheet" href="/assets/how-story.css?v=58"></head>')
  if route=='bizneslar-uchun':
-  html=html.replace('class="inner-page"','class="inner-page for-business-page"').replace('class="site-header"','class="site-header over-business-hero"').replace('</head>','<link rel="stylesheet" href="/assets/for-business.css?v=83"><link rel="stylesheet" href="/assets/business-official.css?v=85"><script src="/assets/for-business.js?v=73" defer></script><script src="/assets/business-scenes.js?v=67" defer></script><script src="/assets/business-murabaha.js?v=70" defer></script></head>')
- if route.startswith('maqolalar/'):
-  html=html.replace('class="inner-page"','class="inner-page finance-article-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=65"></head>')
+  html=html.replace('class="inner-page"','class="inner-page for-business-page"').replace('class="site-header"','class="site-header over-business-hero"').replace('</head>','<link rel="stylesheet" href="/assets/for-business.css?v=83"><link rel="stylesheet" href="/assets/business-official.css?v=85"><script src="/assets/for-business.js?v=74" defer></script><script src="/assets/business-scenes.js?v=67" defer></script><script src="/assets/business-murabaha.js?v=70" defer></script></head>')
+ if route.startswith(('maqolalar/', 'hikoyalar/')):
+  html=html.replace('class="inner-page"','class="inner-page blog-article-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=66"></head>')
  if route=='bizneslar':
-  html=html.replace('class="inner-page"','class="inner-page business-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=65"><script src="/assets/article-tags.js?v=1" defer></script></head>')
+  html=html.replace('class="inner-page"','class="inner-page business-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=66"><script src="/assets/article-tags.js?v=1" defer></script></head>')
  if route=='shariy-kengash':
   html=html.replace('class="inner-page"','class="inner-page sharia-page"').replace('</head>','<link rel="stylesheet" href="/assets/sharia.css?v=60"></head>')
  if route=='hujjatlar':
@@ -233,13 +238,13 @@ def save(route,title,body,home=False):
   html=html.replace('class="inner-page"', 'class="inner-page impact-page"').replace('class="site-header"', 'class="site-header over-impact-hero"')
   html=html.replace('/assets/city-life.jpg"', '/assets/impact-stock-family.jpg"')
   html=html.replace('</head>', '<link rel="stylesheet" href="/assets/impact.css?v=40"><script src="/assets/impact.js?v=40" defer></script></head>')
-  html=html.replace('Biznes hikoyalari va stock tasvirlar tushuntirish uchun tanlangan; ular haqiqiy hamkorlik yoki natijani tasdiqlamaydi.', 'Sarmoyadorlar fikri va stock suratlar manbalari sahifada keltirilgan. Biznes hikoyalari namuna ssenariylar sifatida belgilangan.')
+  html=html.replace('Biznes hikoyalari va stock tasvirlar tushuntirish uchun tanlangan; ular haqiqiy hamkorlik yoki natijani tasdiqlamaydi.', 'Sarmoyadorlar fikri va stock suratlar manbalari sahifada keltirilgan.')
  if not has_investment_calculator:
   html = html.replace('href="#kalkulyator"', 'href="/#kalkulyator"')
  if route=='biz-haqimizda':
   html=html.replace('/assets/city-life.jpg"', '/assets/about-forum-hero.webp"')
   html=html.replace('</head>', '<link rel="stylesheet" href="/assets/about.css?v=39"></head>')
-  html=html.replace('Biznes hikoyalari va stock tasvirlar tushuntirish uchun tanlangan; ular haqiqiy hamkorlik yoki natijani tasdiqlamaydi.', 'Ushbu sahifadagi Asaxiy do‘konlari suratlari va tarixiy raqamlar manbalari yuqorida keltirilgan. Boshqa sahifalardagi namuna biznes hikoyalari haqiqiy hamkorlikni tasdiqlamaydi.')
+  html=html.replace('Biznes hikoyalari va stock tasvirlar tushuntirish uchun tanlangan; ular haqiqiy hamkorlik yoki natijani tasdiqlamaydi.', 'Ushbu sahifadagi Asaxiy do‘konlari suratlari va tarixiy raqamlar manbalari yuqorida keltirilgan.')
  html=html.replace('href="/ilova/"', 'href="/#ilovani-yuklash"')
  if 'id="kalkulyator"' in html:
   calculator_href = '#kalkulyator'

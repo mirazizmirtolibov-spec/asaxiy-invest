@@ -45,16 +45,15 @@
 .business-page .finance-story-card > div:not(.story-image) {
   padding: clamp(24px, 3.5vw, 52px);
 }
-.finance-article-page .inner-cover {
-  width: min(calc(100% - 40px), var(--site-nav-width));
+.blog-article-page .inner-cover {
+  width: min(calc(100% - 2 * var(--site-nav-gutter)), var(--site-nav-width));
   margin-inline: auto;
   border-radius: 24px;
   max-height: none;
   background: none;
 }
-.finance-article-page .inner-cover img {
+.blog-article-page .inner-cover img {
   display: block;
-  aspect-ratio: 1672 / 941;
   object-fit: contain;
   width: 100%;
   height: auto;
