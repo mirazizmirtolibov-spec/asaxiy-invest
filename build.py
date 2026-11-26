@@ -176,7 +176,7 @@ def save(route,title,body,home=False):
   html = html.replace('href="#kalkulyator"', 'href="/#kalkulyator"')
  if route=='biz-haqimizda':
   html=html.replace('/assets/city-life.jpg"', '/assets/about-forum-hero.webp"')
-  html=html.replace('</head>', '<link rel="stylesheet" href="/assets/about.css?v=35"></head>')
+  html=html.replace('</head>', '<link rel="stylesheet" href="/assets/about.css?v=36"></head>')
   html=html.replace('Biznes hikoyalari va stock tasvirlar tushuntirish uchun tanlangan; ular haqiqiy hamkorlik yoki natijani tasdiqlamaydi.', 'Ushbu sahifadagi Asaxiy do‘konlari suratlari va tarixiy raqamlar manbalari yuqorida keltirilgan. Boshqa sahifalardagi namuna biznes hikoyalari haqiqiy hamkorlikni tasdiqlamaydi.')
  html=html.replace('href="/ilova/"', 'href="/#ilovani-yuklash"')
  if 'id="kalkulyator"' in html:

@@ -2,34 +2,30 @@
 from html import escape
 
 
-FOUNDERS = (
+TEAM_MEMBERS = (
     ("Firuz Allayev", "Hammuassis", "Asaxiy Invest hammuassislaridan biri. Platforma odamlarga sarmoya kiritish jarayonini tushunish va mablag‘i qanday ishlashini kuzatish imkonini berish g‘oyasi asosida tashkil etilgan."),
     ("Eldor G‘afurov", "Hammuassis", "Asaxiy Invest hammuassislaridan biri. Platformaning yondashuvi sarmoyadorlar mablag‘ini real biznes faoliyati bilan bog‘lashga asoslangan."),
-)
-
-TEAM_LEADS = (
     ("Tohirjon Mirzajonov", "Strategik direktor", "Kompaniyaning uzoq muddatli maqsadlarini shakllantirish, rivojlanish yo‘nalishlarini belgilash va jamoa ishini shu maqsadlar atrofida muvofiqlashtirish bilan shug‘ullanadi."),
     ("Ibodulloh Abdugafforov", "Sotuv bo‘limi rahbari", "Sotuv jamoasiga rahbarlik qiladi. Jamoa sarmoya kiritish bo‘yicha savollarga javob beradi va platformadan foydalanishni boshlashda mijozlarga yordam beradi."),
     ("Shahlo Sarvarova", "Bosh marketolog", "Asaxiy Invest marketingi va brend kommunikatsiyasini boshqaradi. Platforma qanday ishlashini tushuntiradigan materiallar va kampaniyalar ustida jamoa bilan ishlaydi."),
 )
 
 
-def team_profiles(title, people):
+def team_profiles(people):
     profiles = "".join(
         f'<article class="ab-team-profile">'
         f'<div class="ab-team-portrait" aria-hidden="true"></div>'
         f'<div class="ab-team-copy"><p class="ab-team-role">{escape(role)}</p>'
-        f'<h4>{escape(name)}</h4><p>{escape(bio)}</p></div></article>'
+        f'<h3>{escape(name)}</h3><p>{escape(bio)}</p></div></article>'
         for name, role, bio in people
     )
-    return f'<div class="ab-team-group"><h3>{escape(title)}</h3>{profiles}</div>'
+    return profiles
 
 
 TEAM = f'''<section class="ab-wrap ab-section ab-team" id="jamoamiz" aria-labelledby="ab-team-title">
 <div class="ab-chapter"><span>07 / JAMOAMIZ</span><span class="ab-rule"></span></div>
 <h2 id="ab-team-title">Asaxiy Invest jamoasi</h2>
-{team_profiles("Asoschilar", FOUNDERS)}
-{team_profiles("Yo‘nalish rahbarlari", TEAM_LEADS)}
+{team_profiles(TEAM_MEMBERS)}
 </section>
 '''
 

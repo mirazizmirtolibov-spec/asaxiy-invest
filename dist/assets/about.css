@@ -18,16 +18,6 @@
 .about-story .ab-team h2 {
   margin: 0 0 clamp(36px, 6vw, 72px);
 }
-.ab-team-group + .ab-team-group {
-  margin-top: clamp(48px, 8vw, 100px);
-}
-.about-story .ab-team-group > h3 {
-  margin: 0 0 24px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #dbe6e4;
-  color: #007c7c;
-  font-size: clamp(20px, 3vw, 30px);
-}
 .ab-team-profile {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
@@ -53,7 +43,7 @@
     radial-gradient(ellipse closest-side, #a7bfbb 99%, transparent) center 70% / 62% 35% no-repeat,
     linear-gradient(145deg, #eaf1ef, #d9e7e4);
 }
-.about-story .ab-team-copy h4 {
+.about-story .ab-team-copy h3 {
   margin: 12px 0 24px;
   font: inherit;
   font-size: clamp(34px, 4.4vw, 66px);
