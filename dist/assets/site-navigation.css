@@ -41,3 +41,10 @@
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
+
+@media (min-width: 801px) {
+  .site-header .nav-actions > .lang,
+  .site-header .nav-actions > .btn {
+    font-size: 16px;
+  }
+}

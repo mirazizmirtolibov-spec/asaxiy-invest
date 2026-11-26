@@ -156,7 +156,7 @@ def save(route,title,body,home=False):
   html=re.sub(r'<section class="next-section">.*?</section>', '', html, count=1, flags=re.S)
   html=html.replace('class="inner-page"','class="inner-page how-page"').replace('</head>','<link rel="stylesheet" href="/assets/how-story.css?v=58"></head>')
  if route=='bizneslar-uchun':
-  html=html.replace('class="inner-page"','class="inner-page for-business-page"').replace('class="site-header"','class="site-header over-business-hero"').replace('</head>','<link rel="stylesheet" href="/assets/for-business.css?v=82"><link rel="stylesheet" href="/assets/business-official.css?v=85"><script src="/assets/for-business.js?v=73" defer></script><script src="/assets/business-scenes.js?v=67" defer></script><script src="/assets/business-murabaha.js?v=70" defer></script></head>')
+  html=html.replace('class="inner-page"','class="inner-page for-business-page"').replace('class="site-header"','class="site-header over-business-hero"').replace('</head>','<link rel="stylesheet" href="/assets/for-business.css?v=83"><link rel="stylesheet" href="/assets/business-official.css?v=85"><script src="/assets/for-business.js?v=73" defer></script><script src="/assets/business-scenes.js?v=67" defer></script><script src="/assets/business-murabaha.js?v=70" defer></script></head>')
  if route=='bizneslar':
   html=html.replace('class="inner-page"','class="inner-page business-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=60"></head>')
  if route=='shariy-kengash':
@@ -201,7 +201,7 @@ def save(route,title,body,home=False):
   preload_images = ['city-life', 'goal-home']
   html=html.replace('</head>', ''.join('<link rel="preload" as="image" href="/assets/'+n+'-fast.jpg">' for n in preload_images)+'</head>')
  html=html.replace('↗','<svg class="arrow-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
- html=html.replace('</head>', '<link rel="stylesheet" href="/assets/site-navigation.css?v=3"></head>')
+ html=html.replace('</head>', '<link rel="stylesheet" href="/assets/site-navigation.css?v=4"></head>')
  if home:
   html = html.replace('</head>', '<link rel="stylesheet" href="/assets/coin-journey.css?v=24"><script src="/assets/coin-journey.js?v=39" defer></script></head>')
  if has_investment_calculator:
