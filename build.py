@@ -86,16 +86,20 @@ STORIES=[{'slug':'ustaxona','image':'craft-stock.jpg','type':'Ishlab chiqarish',
 {'slug':'nonvoyxona','image':'bread.webp','type':'Kundalik ehtiyojlar','title':'Har tong yangi imkoniyat bilan boshlanadi.','short':'Oddiy ehtiyoj ortidagi katta mehnat. Nonvoyxonaning bir kuniga nazar.','name':'Bir tongning ortidagi mehnat','lead':'Shahar uyg‘onmasidan avval nonvoyxonada ish boshlanadi. Un, vaqt, tajriba va bir-biriga ishonadigan jamoa birlashadi.','sections':[('Tongdan oldingi tayyorgarlik','Bu namuna hikoyada kichik nonvoyxona kundalik buyurtmalarni vaqtida tayyorlashga intiladi. Xomashyo zaxirasi va uskunaning ishlashi uning har kungi faoliyati uchun muhim.'),('Uzluksiz ishlashga yordam beradigan resurs','Xomashyo xaridi bilan tushum kelishi orasida vaqt bor. Real aktiv va savdoga tayangan moliyalashtirish ana shu ehtiyojni qoplash vositalaridan biri bo‘lishi mumkin.'),('Bir mahalladagi bog‘liqlik','Nonvoyxona yetkazib beruvchi, usta, sotuvchi va xaridor bilan bog‘langan. Bitta biznesdagi barqaror ish ko‘plab insonlarning kundalik hayotiga tutashadi.')]},
 {'slug':'savdo','image':'warehouse.webp','type':'Savdo va logistika','title':'Bir mahsulot. Ko‘plab insonlarning mehnati.','short':'Ombordan xaridorgacha — savdo ortidagi bog‘liqlikni kuzatamiz.','name':'Ombordan yangi imkoniyatlargacha','lead':'Mahsulot xaridorga yetib borguncha savdo, ombor va yetkazib berish jamoalari birgalikda ishlaydi.','sections':[('Talab bor joyda harakat boshlanadi','Tushuntiruvchi ssenariyda savdo korxonasi xaridorlar ehtiyojiga mos mahsulot zaxirasini shakllantiradi. Zaxira uchun mablag‘, saqlash uchun joy va yetkazish uchun tizim kerak.'),('Real tovar — aniq jarayon','Mablag‘ning real tovar va savdo operatsiyalariga bog‘lanishi uning qayerda ishlashini tushuntirishga yordam beradi. Natija esa savdo hajmi, xarajatlar, to‘lov intizomi va boshqa omillarga bog‘liq.'),('Bir zanjirning turli bo‘g‘inlari','Tovar aylanishi yetkazib beruvchidan xaridorgacha bo‘lgan faoliyatni birlashtiradi. Jarayonni ko‘rish — sarmoya ortidagi iqtisodiy mazmunni tushunishning bir qismi.')]}
 ]
+from finance_article_content import FINANCE_SECTIONS
+
 FINANCE_ARTICLES = (
  {
-  'url': 'https://asaxiyinvest.com/uz/blog/reinvestitsiya-nima-va-kapital-o-sishiga-qanday-ta-sir-qiladi-a0e6ab',
+  'slug': 'reinvestitsiya',
+  'source': 'https://asaxiyinvest.com/uz/blog/reinvestitsiya-nima-va-kapital-o-sishiga-qanday-ta-sir-qiladi-a0e6ab',
   'image': 'blog-reinvestment.webp',
   'type': 'Moliyaviy bilimlar',
   'title': 'Reinvestitsiya nima va kapital o‘sishiga qanday ta’sir qiladi?',
   'short': 'Olingan foydani yana sarmoyaga yo‘naltirish kapitalga qanday ta’sir qilishini misolda ko‘ring.',
  },
  {
-  'url': 'https://asaxiyinvest.com/uz/blog/investitsiyada-qanday-risklar-bor-va-ularni-qanday-baholash-kerak-eef6a8',
+  'slug': 'investitsiya-risklari',
+  'source': 'https://asaxiyinvest.com/uz/blog/investitsiyada-qanday-risklar-bor-va-ularni-qanday-baholash-kerak-eef6a8',
   'image': 'blog-investment-risk.webp',
   'type': 'Moliyaviy bilimlar',
   'title': 'Investitsiyada qanday risklar bor va ularni qanday baholash kerak?',
@@ -108,8 +112,9 @@ def story_cards():
  entries = (STORIES[0], FINANCE_ARTICLES[0], STORIES[1], FINANCE_ARTICLES[1], STORIES[2])
  cards = []
  for entry in entries:
-  url = entry['url'] if 'url' in entry else f"/hikoyalar/{entry['slug']}/"
-  badge = '' if 'url' in entry else '<span class="sample-badge">Namuna hikoya</span>'
+  finance = 'source' in entry
+  url = f"/{'maqolalar' if finance else 'hikoyalar'}/{entry['slug']}/"
+  badge = '' if finance else '<span class="sample-badge">Namuna hikoya</span>'
   cards.append(f'''<a class="story-card reveal" href="{url}">
    <div class="story-image"><img src="/assets/{entry['image']}" alt="" loading="lazy">{badge}</div>
    <div><div class="story-meta"><span>{entry['type']}</span></div><span class="story-arrow" aria-hidden="true">↗</span><h3>{entry['title']}</h3><p>{entry['short']}</p></div>
@@ -145,6 +150,14 @@ PAGES['savollar']=('Savol-javob',f'''<main id="main" class="inner-main">{inner_i
 PAGES['aloqa']=('Biz bilan aloqa',f'''<main id="main" class="inner-main">{inner_intro('Gaplashib<br>tushunib olamiz.','Shartlar, faoliyat yoki birinchi qadamingiz haqida savolingiz bormi? Biz bilan bog‘laning.','Biz bilan aloqa','Ochiq muloqot')}<div class="wrap"><div class="data-rows" style="margin-bottom:70px"><div class="data-row"><span>Telefon</span><a href="tel:+998785550522">+998 78 555 05 22 ↗</a></div><div class="data-row"><span>Email</span><a href="mailto:support@asaxiyinvest.com">support@asaxiyinvest.com ↗</a></div><div class="data-row"><span>Rasmiy sayt</span><a href="https://asaxiyinvest.com/uz" target="_blank" rel="noopener">asaxiyinvest.com ↗</a></div></div></div>{contact()}</main>''')
 PAGES['bizneslar']=('Mablag‘ yo‘nalishlari',f'''<main id="main" class="inner-main">{inner_intro('Raqamlar ortida<br>haqiqiy hayot bor.','Biznes hikoyalari va sarmoyaga oid moliyaviy maqolalar.','Mablag‘ yo‘nalishlari','Mablag‘dan faoliyatga')}<div class="wrap" style="padding-bottom:80px"><p class="source-note" style="max-width:750px;margin-bottom:40px">Namuna hikoyalar biznes faoliyatining iqtisodiy mazmunini tushuntirish uchun yaratilgan. Ular Asaxiy Invest portfelidagi aniq bizneslar ro‘yxati yoki haqiqiy moliyalashtirish loyihalari emas.</p>{story_cards()}</div><div class="wrap"><section class="next-section"><h2>Faoliyatga qo‘yiladigan tamoyillar ham muhim.</h2><a href="/shariy-kengash/" class="btn outline">Shar’iy nazorat {AR}</a></section></div></main>''')
 PAGES['ilova']=('Ilovani yuklash',f'''<main id="main" class="inner-main">{inner_intro('Birinchi qadamingiz<br>shu yerdan.','Asaxiy Invest ilovasini rasmiy do‘kondan yuklang. Avval shartlar bilan tanishing, keyin o‘zingizga mos qaror qiling.','Ilovani yuklash','Ongli sarmoya sari')}<div class="wrap download-layout"><section class="download-panel"><div class="eyebrow light" style="margin-bottom:25px">Asaxiy Invest</div><h2>Kelajagingiz<br>qo‘lingizda.</h2>{stores()}<p>Tugmalar Asaxiy Investning rasmiy ilova sahifalariga olib boradi. iPhone uchun App Store, Android uchun Google Play’ni tanlang.</p></section><div class="download-info"><h2>Shoshilmasdan boshlang.</h2><div class="download-step"><span>01</span><div><h3>Ilovani yuklang</h3><p>Qurilmangizga mos rasmiy do‘konni tanlang.</p></div></div><div class="download-step"><span>02</span><div><h3>Shartlarni o‘rganing</h3><p>Jarayon, komissiyalar, xavflar va qaytarish tartibini tushunib oling.</p></div></div><div class="download-step"><span>03</span><div><h3>O‘z qaroringizni qabul qiling</h3><p>Maqsadingiz, imkoniyatingiz va xavfga munosabatingizni hisobga oling.</p></div></div><a class="text-link" href="/qanday-ishlaydi/">Avval jarayonni o‘rganaman {AR}</a></div></div></main>''')
+for entry in FINANCE_ARTICLES:
+ content = ''.join(f'<h2>{heading}</h2><p>{paragraph}</p>' for heading, paragraph in FINANCE_SECTIONS[entry['slug']])
+ content += f'<p class="source-note">Manba <a href="{entry["source"]}">Asaxiy Invest blogi</a></p>'
+ PAGES['maqolalar/' + entry['slug']] = (entry['title'], article(
+  entry['title'], entry['short'], 'Moliyaviy bilimlar', content, image=entry['image'],
+  eyebrow='Moliyaviy bilimlar', nexttitle='Yana o‘qing', nextlink='/bizneslar/', nextlabel='Barcha maqolalar',
+ ))
+
 for i,o in enumerate(STORIES):
  content='<div class="note">Namuna hikoya. Ssenariy va stock suratlar konsept uchun tanlangan. Bu haqiqiy hamkor yoki erishilgan natijalar haqidagi ma’lumot emas.</div>'
  for h,p in o['sections']:content+=f'<h2>{h}.</h2><p>{p}</p>'
@@ -182,8 +195,10 @@ def save(route,title,body,home=False):
   html=html.replace('class="inner-page"','class="inner-page how-page"').replace('</head>','<link rel="stylesheet" href="/assets/how-story.css?v=58"></head>')
  if route=='bizneslar-uchun':
   html=html.replace('class="inner-page"','class="inner-page for-business-page"').replace('class="site-header"','class="site-header over-business-hero"').replace('</head>','<link rel="stylesheet" href="/assets/for-business.css?v=83"><link rel="stylesheet" href="/assets/business-official.css?v=85"><script src="/assets/for-business.js?v=73" defer></script><script src="/assets/business-scenes.js?v=67" defer></script><script src="/assets/business-murabaha.js?v=70" defer></script></head>')
+ if route.startswith('maqolalar/'):
+  html=html.replace('class="inner-page"','class="inner-page finance-article-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=61"></head>')
  if route=='bizneslar':
-  html=html.replace('class="inner-page"','class="inner-page business-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=60"></head>')
+  html=html.replace('class="inner-page"','class="inner-page business-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=61"></head>')
  if route=='shariy-kengash':
   html=html.replace('class="inner-page"','class="inner-page sharia-page"').replace('</head>','<link rel="stylesheet" href="/assets/sharia.css?v=60"></head>')
  if route=='hujjatlar':

@@ -22,3 +22,27 @@
 .business-page .story-card>div .story-arrow{margin-top:24px}
 }
 @media(prefers-reduced-motion:reduce){.business-page .story-image img{transition:none}}
+
+.business-page .story-card .story-image {
+  align-self: center;
+  min-height: 0;
+  height: auto;
+}
+.business-page .story-card .story-image img {
+  position: static;
+  height: auto;
+  object-fit: contain;
+  transform: none;
+}
+.finance-article-page .inner-cover {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+.finance-article-page .inner-cover img {
+  display: block;
+  position: static;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
