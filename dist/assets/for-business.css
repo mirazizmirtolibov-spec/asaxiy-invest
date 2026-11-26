@@ -173,3 +173,13 @@
     object-position: 50% 37%;
   }
 }
+
+/* Keep the navigation geometry stable when the scroll blur turns on. */
+.for-business-page .site-header.scrolled .nav-inner {
+  height: 86px;
+}
+@media (max-width: 800px) {
+  .for-business-page .site-header.scrolled .nav-inner {
+    height: 64px;
+  }
+}
