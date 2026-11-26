@@ -160,30 +160,16 @@
 }
 .biz-hero .biz-scene-shade {
   background:
-    linear-gradient(180deg, rgb(0 0 0 / 45%), transparent 20%),
+    linear-gradient(180deg, rgb(0 0 0 / 78%), rgb(0 0 0 / 48%) 72px, transparent 180px),
     linear-gradient(0deg, rgb(0 0 0 / 89%), rgb(0 0 0 / 70%) 38%, transparent 73%);
 }
 @media (max-width: 700px) {
   .biz-hero .biz-scene-shade {
     background:
-      linear-gradient(180deg, rgb(0 0 0 / 40%), transparent 20%),
+      linear-gradient(180deg, rgb(0 0 0 / 78%), rgb(0 0 0 / 48%) 72px, transparent 180px),
       linear-gradient(0deg, rgb(0 0 0 / 92%), rgb(0 0 0 / 77%) 41%, transparent 79%);
   }
   .biz-hero .biz-cover-slides img {
     object-position: 50% 37%;
   }
-}
-
-/* Inset glass on the hero, behind the existing navigation. */
-.for-business-page .site-header.over-business-hero:not(.menu-open) .nav-inner::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 -12px 8px;
-  border: 1px solid rgb(255 255 255 / 9%);
-  border-radius: 24px;
-  background: rgb(26 23 22 / 30%);
-  -webkit-backdrop-filter: blur(18px) saturate(125%);
-  backdrop-filter: blur(18px) saturate(125%);
-  pointer-events: none;
 }
