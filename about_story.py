@@ -1,4 +1,39 @@
 """Verified editorial story for the Asaxiy / Asaxiy Invest about page."""
+from html import escape
+
+
+FOUNDERS = (
+    ("Firuz Allayev", "Hammuassis", "Asaxiy Invest hammuassislaridan biri. Platforma odamlarga sarmoya kiritish jarayonini tushunish va mablag‘i qanday ishlashini kuzatish imkonini berish g‘oyasi asosida tashkil etilgan."),
+    ("Eldor G‘afurov", "Hammuassis", "Asaxiy Invest hammuassislaridan biri. Platformaning yondashuvi sarmoyadorlar mablag‘ini real biznes faoliyati bilan bog‘lashga asoslangan."),
+)
+
+TEAM_LEADS = (
+    ("Tohirjon Mirzajonov", "Strategik direktor", "Kompaniyaning uzoq muddatli maqsadlarini shakllantirish, rivojlanish yo‘nalishlarini belgilash va jamoa ishini shu maqsadlar atrofida muvofiqlashtirish bilan shug‘ullanadi."),
+    ("Ibodulloh Abdugafforov", "Sotuv bo‘limi rahbari", "Sotuv jamoasiga rahbarlik qiladi. Jamoa sarmoya kiritish bo‘yicha savollarga javob beradi va platformadan foydalanishni boshlashda mijozlarga yordam beradi."),
+    ("Shahlo Sarvarova", "Bosh marketolog", "Asaxiy Invest marketingi va brend kommunikatsiyasini boshqaradi. Platforma qanday ishlashini tushuntiradigan materiallar va kampaniyalar ustida jamoa bilan ishlaydi."),
+)
+
+
+def team_profiles(title, people):
+    profiles = "".join(
+        f'<article class="ab-team-profile">'
+        f'<div class="ab-team-portrait" aria-hidden="true"></div>'
+        f'<div class="ab-team-copy"><p class="ab-team-role">{escape(role)}</p>'
+        f'<h4>{escape(name)}</h4><p>{escape(bio)}</p></div></article>'
+        for name, role, bio in people
+    )
+    return f'<div class="ab-team-group"><h3>{escape(title)}</h3>{profiles}</div>'
+
+
+TEAM = f'''<section class="ab-wrap ab-section ab-team" id="jamoamiz" aria-labelledby="ab-team-title">
+<div class="ab-chapter"><span>07 / JAMOAMIZ</span><span class="ab-rule"></span></div>
+<h2 id="ab-team-title">Asaxiy Invest jamoasi</h2>
+{team_profiles("Asoschilar", FOUNDERS)}
+{team_profiles("Yo‘nalish rahbarlari", TEAM_LEADS)}
+</section>
+'''
+
+
 ABOUT = '''<main id="main" class="inner-main about-story">
 <div class="ab-wrap"><nav class="ab-breadcrumb" aria-label="Sahifa yo‘li"><a href="/">Bosh sahifa</a><span>/</span> Biz haqimizda</nav>
 <section class="ab-hero"><div class="ab-hero-copy"><span class="ab-kicker">$400 dan boshlab katta kompaniyagacha</span><h1>Bir g‘oyadan boshlangan.<br><em>Siz bilan ulg‘aygan.</em></h1><p>Avval xaridni qulayroq qilishni istadik. Keyin kitoblar bozorini kengaytirdik. Bugun esa kelajagingiz uchun sarmoya kiritish yo‘lini ochyapmiz.</p><a class="ab-story-link" href="#boshlanish">Hikoyani kashf eting <span aria-hidden="true">↓</span></a></div><figure class="ab-hero-photo"><img src="/assets/about-forum-hero.webp" alt="Asaxiy Forum filialidagi kitob javonlari va yashil divan" width="853" height="1280" fetchpriority="high"><figcaption><span>Onlayn boshlangan hikoya</span><strong>Hayotdagi uchrashuvlarga aylandi.</strong><small>Forum filiali · Toshkent</small></figcaption></figure></section>
@@ -12,6 +47,7 @@ ABOUT = '''<main id="main" class="inner-main about-story">
 <section class="ab-meeting ab-section"><div><span class="ab-kicker">05 / EKRANDAN TASHQARIDA HAM</span><h2>Keling, yaqindan<br>tanishamiz.</h2><p>Asaxiy bilan tanishuv ko‘pincha onlayn boshlanadi. Do‘konlarimizda esa kitobni qo‘lga olib varaqlash, mahsulotni yaqindan ko‘rish va tanlashda maslahat olish mumkin.</p><p>O‘zingizga kitob izlaysizmi, farzandingizga sovg‘a tanlaysizmi yoki uyingiz uchun kerakli narsani qidirasizmi — sizni tinglashga va yordam berishga tayyormiz.</p><a class="ab-story-link" href="https://asaxiy.notion.site/Asaxiy-do-konlari-manzili-2634548ef0cd809d82ebfb04b54b3a22" target="_blank" rel="noopener">Do‘konlarimizni toping ↗</a></div><figure class="reveal"><img src="/assets/about-forum-lounge.jpg" alt="Asaxiy Forum filialidagi o‘qish va suhbat maydoni" width="3504" height="2336" loading="lazy"><figcaption>O‘qish va suhbat maydoni · Forum filiali</figcaption></figure></section>
 </div>
 <section class="ab-invest" id="asaxiy-invest"><div class="ab-wrap"><span class="ab-kicker">06 / HIKOYANING KEYINGI QADAMI</span><h2>Sizning sarmoyangiz.<br><em>Real faoliyatning davomi.</em></h2><div class="ab-invest-copy"><p>2021-yilda Asaxiy Invest tashkil etildi. U sarmoya kiritishni istagan insonlar mablag‘ini real savdo, jumladan, mahsulotlarni nasiya asosida xarid qilish ehtiyoji bilan bog‘laydi.²</p><p>Endi siz faqat xaridor sifatida emas, sarmoyador sifatida ham ishtirok etishingiz mumkin. Siz o‘z kelajagingiz uchun mablag‘ ajratasiz. Bu mablag‘ esa odamlarning kundalik ehtiyojlarini qondiradigan savdo jarayonlarida ishtirok etadi.</p></div><ol class="ab-flow" aria-label="Sarmoyaning real savdo bilan bog‘liqligi"><li><span>01</span><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="13" width="34" height="26" rx="5"/><path d="M12 13V8h23v5M31 23h10v9H31z"/></svg><h3>Sizning mablag‘ingiz</h3><p>Maqsadingiz uchun ajratilgan sarmoya.</p></li><li><span>02</span><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="m7 16 17-9 17 9v20l-17 8-17-8V16ZM7 16l17 9 17-9M24 25v19M16 12l17 9"/></svg><h3>Real savdo</h3><p>Mahsulot va xarid bilan bog‘liq faoliyat.</p></li><li><span>03</span><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 38h32M12 31V21m12 10V15m12 16V8M9 14l12-6 9 3 9-7"/></svg><h3>Faoliyat natijasi</h3><p>Shartnoma asosida hisoblanadigan ulush.</p></li></ol><div class="ab-invest-bottom"><p>Islom moliyasi tamoyillariga muvofiqlik, ochiq ma’lumot va tushunarli jarayon — qaror qabul qilishda siz uchun muhim tayanchlar. <a href="/shariy-kengash/">Shar’iy nazorat haqida ↗</a></p><a href="/qanday-ishlaydi/" class="btn">Qanday ishlashini ko‘rish ↗</a></div><p class="ab-risk">Sarmoya xavflar bilan bog‘liq. Daromad va mablag‘ning saqlanishi kafolatlanmaydi. <a href="/xavflar/">Xavflar bilan tanishing.</a></p></div></section>
+''' + TEAM + '''
 <section class="ab-wrap ab-final"><span class="ab-kicker">HAR BIR REJANING KEYINGI QADAMI BOR</span><h2>Hikoyamiz davom etadi.<br>Unda <em>sizning rolingiz katta.</em></h2><p>Kimdir bizdan ilk kitobini oldi. Kimdir birinchi sarmoyasini kiritdi. Sizning rejangiz qanday? Keling, uning keyingi qadamini birga boshlaymiz.</p><div><a class="btn" href="/#ilovani-yuklash">Ilovani yuklash ↗</a><a class="btn outline" href="/aloqa/">Biz bilan bog‘lanish</a></div></section>
 <div class="ab-wrap ab-sources"><details><summary>Ma’lumotlar va suratlar manbalari</summary><p>¹ <a href="https://asaxiy.uz/page/about" target="_blank" rel="noopener">Asaxiy — rasmiy tarix va ko‘rsatkichlar.</a> 1 mln+ mijoz va 60+ nashr — rasmiy sahifada e’lon qilingan ko‘rsatkichlar; ularning hisob sanasi ko‘rsatilmagan. 2,5 mln+ sotilgan kitob — 2024-yil bosqichiga tegishli, joriy savdo hisoblagichi emas.</p><p>² <a href="https://asaxiyinvest.com/uz/about-us" target="_blank" rel="noopener">Asaxiy Invest — rasmiy tarix va faoliyat.</a></p><p>Suratlar: <a href="https://yandex.uz/maps/-/CXGo4Anr" target="_blank" rel="noopener">Yandex Maps — Asaxiy Forum filiali fotogalereyasi.</a> Manzil: Toshkent, Sharaf Rashidov shoh ko‘chasi, 16. Ma’lumotlar tekshirildi: 14.11.2026.</p></details></div>
 </main>'''
