@@ -92,7 +92,7 @@ FINANCE_ARTICLES = (
  {
   'slug': 'reinvestitsiya',
   'source': 'https://asaxiyinvest.com/uz/blog/reinvestitsiya-nima-va-kapital-o-sishiga-qanday-ta-sir-qiladi-a0e6ab',
-  'image': 'blog-reinvestment.webp',
+  'image': 'blog-reinvestment-square.webp',
   'type': 'Moliyaviy bilimlar',
   'title': 'Reinvestitsiya nima va kapital o‘sishiga qanday ta’sir qiladi?',
   'short': 'Olingan foydani yana sarmoyaga yo‘naltirish kapitalga qanday ta’sir qilishini misolda ko‘ring.',
@@ -100,7 +100,7 @@ FINANCE_ARTICLES = (
  {
   'slug': 'investitsiya-risklari',
   'source': 'https://asaxiyinvest.com/uz/blog/investitsiyada-qanday-risklar-bor-va-ularni-qanday-baholash-kerak-eef6a8',
-  'image': 'blog-investment-risk.webp',
+  'image': 'blog-investment-risk-square.webp',
   'type': 'Moliyaviy bilimlar',
   'title': 'Investitsiyada qanday risklar bor va ularni qanday baholash kerak?',
   'short': 'Bozor, biznes, inflyatsiya va likvidlik risklarini qanday tushunish va baholash haqida.',
@@ -197,9 +197,9 @@ def save(route,title,body,home=False):
  if route=='bizneslar-uchun':
   html=html.replace('class="inner-page"','class="inner-page for-business-page"').replace('class="site-header"','class="site-header over-business-hero"').replace('</head>','<link rel="stylesheet" href="/assets/for-business.css?v=83"><link rel="stylesheet" href="/assets/business-official.css?v=85"><script src="/assets/for-business.js?v=73" defer></script><script src="/assets/business-scenes.js?v=67" defer></script><script src="/assets/business-murabaha.js?v=70" defer></script></head>')
  if route.startswith('maqolalar/'):
-  html=html.replace('class="inner-page"','class="inner-page finance-article-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=62"></head>')
+  html=html.replace('class="inner-page"','class="inner-page finance-article-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=63"></head>')
  if route=='bizneslar':
-  html=html.replace('class="inner-page"','class="inner-page business-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=62"></head>')
+  html=html.replace('class="inner-page"','class="inner-page business-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=63"></head>')
  if route=='shariy-kengash':
   html=html.replace('class="inner-page"','class="inner-page sharia-page"').replace('</head>','<link rel="stylesheet" href="/assets/sharia.css?v=60"></head>')
  if route=='hujjatlar':
