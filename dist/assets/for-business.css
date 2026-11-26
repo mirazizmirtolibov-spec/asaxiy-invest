@@ -161,13 +161,13 @@
 .biz-hero .biz-scene-shade {
   background:
     linear-gradient(180deg, rgb(0 0 0 / 45%), transparent 20%),
-    linear-gradient(0deg, rgb(0 0 0 / 85%), rgb(0 0 0 / 60%) 35%, transparent 73%);
+    linear-gradient(0deg, rgb(0 0 0 / 89%), rgb(0 0 0 / 70%) 38%, transparent 73%);
 }
 @media (max-width: 700px) {
   .biz-hero .biz-scene-shade {
     background:
       linear-gradient(180deg, rgb(0 0 0 / 40%), transparent 20%),
-      linear-gradient(0deg, rgb(0 0 0 / 89%), rgb(0 0 0 / 68%) 38%, transparent 79%);
+      linear-gradient(0deg, rgb(0 0 0 / 92%), rgb(0 0 0 / 77%) 41%, transparent 79%);
   }
   .biz-hero .biz-cover-slides img {
     object-position: 50% 37%;
