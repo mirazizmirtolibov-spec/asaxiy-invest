@@ -102,3 +102,7 @@
   #top .site-header .nav-actions { gap: 8px; }
   #top .site-header .nav-actions > .btn { padding-inline: 10px; }
 }
+
+#top.business-page .story-card h3 {
+  font-size: var(--type-section);
+}
