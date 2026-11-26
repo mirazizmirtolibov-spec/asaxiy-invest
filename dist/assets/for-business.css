@@ -183,3 +183,10 @@
     height: 64px;
   }
 }
+
+@media (min-width: 801px) {
+  .for-business-page .site-header .nav-actions > .lang,
+  .for-business-page .site-header .nav-actions > .btn {
+    font-size: 16px;
+  }
+}
