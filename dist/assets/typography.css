@@ -24,12 +24,12 @@
   line-height: var(--leading-title);
   overflow-wrap: anywhere;
 }
-:is(#top .inner-main, #top.home-page main, #top .home-calculator) h2 {
+:is(#top .inner-main, #top.home-page main, #top .home-calculator) h2:not(.coin-journey__chapter h2) {
   font-size: var(--type-section);
   line-height: var(--leading-title);
 }
 :is(#top .inner-main, #top.home-page main) h3,
-#top main :is(.coin-journey__chapter h2, .ab-team-copy h3) {
+#top main .ab-team-copy h3 {
   font-size: var(--type-card);
   line-height: var(--leading-title);
 }
@@ -40,7 +40,7 @@
 :is(#top .inner-main, #top.home-page main) :is(
   .article-content p, .article-content li, .inner-hero p, .biz-hero p,
   .official-intro p, .official-card p, .ab-prose p, .ab-team-copy p,
-  .story-card p, .rv-story-copy p, .coin-journey__chapter p, .faq-list p,
+  .story-card p, .rv-story-copy p, .faq-list p,
   .rv-money-detail p, .rv-impact-content p, .rv-sharia p, .rv-hero-copy p,
   .ab-hero-copy p, .ab-years p, .ab-project-list p, .ab-invest-copy p
 ) {
