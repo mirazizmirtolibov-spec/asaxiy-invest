@@ -11,10 +11,26 @@ TEAM_MEMBERS = (
 )
 
 
+TEAM_PORTRAITS = {
+    "Firuz Allayev": "team-firuz-allayev.jpg",
+    "Eldor G‘afurov": "team-eldor-gafurov.jpg",
+}
+
+
+def team_portrait(name):
+    photo = TEAM_PORTRAITS.get(name)
+    if not photo:
+        return '<div class="ab-team-portrait" aria-hidden="true"></div>'
+    return (
+        f'<img class="ab-team-portrait ab-team-photo" src="/assets/{photo}"'
+        ' alt="" width="640" height="640" loading="lazy" decoding="async">'
+    )
+
+
 def team_profiles(people):
     profiles = "".join(
         f'<article class="ab-team-profile">'
-        f'<div class="ab-team-portrait" aria-hidden="true"></div>'
+        f'{team_portrait(name)}'
         f'<div class="ab-team-copy"><p class="ab-team-role">{escape(role)}</p>'
         f'<h3>{escape(name)}</h3><p>{escape(bio)}</p></div></article>'
         for name, role, bio in people

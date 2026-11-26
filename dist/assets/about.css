@@ -75,3 +75,11 @@
     border-radius: 20px;
   }
 }
+
+.about-story .ab-team-photo {
+  display: block;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: none;
+}
