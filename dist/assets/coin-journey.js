@@ -26,7 +26,6 @@
   canvas.append(wheel);
   const storyCards = [...document.querySelectorAll('.rv-stories .rv-story')];
   const chapters = [...stage.querySelectorAll('.coin-journey__chapter')];
-  const reveal = document.querySelector('.rv-phone-reveal-stage');
   const logoVariants = [...document.querySelectorAll('#header .brand-logo')];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const shortScreen = matchMedia('(max-width: 800px) and (max-height: 520px)');
@@ -132,13 +131,13 @@
     element.style.setProperty(name, value);
   }
 
-  function setReadingLayer(holding, mobile, transferring = false, pinned = holding) {
+  function setReadingLayer(holding, mobile, transferring = false) {
     // Keep viewport-pinned content outside the sticky stage's scroll layer.
     const readingParent = holding && mobile ? canvas : stage;
-    const coinParent = pinned ? canvas : transferring && !mobile ? transferLayer : stage;
+    const coinParent = holding ? canvas : transferring && !mobile ? transferLayer : stage;
     if (coin.parentNode !== coinParent) coinParent.append(coin);
     if (copy.parentNode !== readingParent) readingParent.append(copy);
-    coin.classList.toggle('is-viewport-pinned', pinned);
+    coin.classList.toggle('is-viewport-pinned', holding);
     canvas.classList.toggle('is-reading', holding);
   }
 
@@ -180,7 +179,6 @@
     const holdEnd = chapterDistance * (chapters.length + (mobile ? .035 : 0));
     // Keep the coin anchored to its sticky stage while any chapter is visible.
     const holding = scroll >= 0 && scroll <= holdEnd;
-    const arriving = !mobile && scroll < 0 && entrance > 0;
     const arcOffset = height * 4.05;
     const dockAt = Math.max(holdEnd + 1, arcOffset - height * .64);
     const docking = ease((scroll - holdEnd) / (dockAt - holdEnd));
@@ -188,14 +186,11 @@
     const coinWidth = Math.min(bounds.width * .19, 248);
     const baseShowcaseScale = innerWidth <= 680 ? 1.46 : 1.58;
     const showcaseScale = baseShowcaseScale * (mobile ? 2 : 1);
-    const revealScale = .78;
     const visibleLogo = mobile ? null : logoVariants.find(logo => logo.getClientRects().length);
     const logoLeft = visibleLogo?.getBoundingClientRect().left ?? bounds.left;
     // The visible metal spans about 89% of the original square PNG.
     const showcaseX = innerWidth <= 800 ? bounds.width * .5
       : logoLeft - bounds.left + coinWidth * showcaseScale * .89 / 2;
-    const startX = bounds.width * .156;
-    const entryX = mobile ? showcaseX : startX + (showcaseX - startX) * entrance;
     const arcX = bounds.width / 2;
     const arcY = bounds.top + arcOffset - stageTop;
     const arcTop = bounds.top + arcOffset;
@@ -211,23 +206,10 @@
     } else {
       clearArc();
     }
-    const entryScale = mobile ? baseShowcaseScale : revealScale;
-    const scale = entryScale + (showcaseScale - entryScale) * entrance;
-    const revealCopy = Number(reveal?.style.getPropertyValue('--reveal-copy-opacity') || 0);
-    const peek = ease((revealCopy - .38) / .60);
-    const startDiameter = coinWidth * revealScale * .89;
-    const parkedOffset = startDiameter * .30;
-    const revealBottom = mobile ? bounds.top : (reveal?.getBoundingClientRect().bottom ?? bounds.top);
-    const parkedY = Math.min(bounds.top + parkedOffset, revealBottom + startDiameter * (.55 - .25 * peek));
-    const showcaseY = height * (innerWidth <= 800 ? .27 : .52);
-    // On mobile, native sticky scrolling handles the entrance and pinning.
-    // Avoid counter-moving the coin against the browser's scroll layer.
-    // Resolve the desktop entrance in viewport space before converting to stage space.
-    // The coin stays in the same fixed layer all the way into its reading position.
-    const arrivalY = parkedY + (showcaseY - parkedY) * entrance;
-    const entryY = mobile ? showcaseY : arrivalY - stageTop;
-
-    const targetY = holding ? showcaseY : entryY + (arcY - entryY) * docking;
+    const scale = mobile ? baseShowcaseScale + (showcaseScale - baseShowcaseScale) * entrance : showcaseScale;
+    const showcaseY = height * (mobile ? .27 : .52);
+    // The coin enters with its section at its reading size and position.
+    const targetY = showcaseY + (arcY - showcaseY) * docking;
     let positionY = targetY;
     if (mobile) {
       const elapsed = Math.min(32, now - (lastMobileFrame ?? now - 16.67));
@@ -246,14 +228,14 @@
     } else {
       mobileDockY = undefined;
     }
-    const positionX = holding ? showcaseX : entryX + (arcX - entryX) * docking;
+    const positionX = showcaseX + (arcX - showcaseX) * docking;
     const positionScale = holding ? showcaseScale : scale + ((mobile ? Math.min(bounds.width * .205, 246) * 2 : Math.min(bounds.width * .175, 246)) / coinWidth - scale) * docking;
     writeStyle(coin, '--coin-x', positionX + 'px', true);
     writeStyle(coin, '--coin-y', positionY + 'px', true);
     writeStyle(coin, '--coin-scale', positionScale, true);
-    if (holding || arriving) {
+    if (holding) {
       writeStyle(coin, '--coin-pin-x', bounds.left + positionX + 'px', true);
-      writeStyle(coin, '--coin-pin-y', (arriving ? arrivalY : showcaseY) + 'px', true);
+      writeStyle(coin, '--coin-pin-y', showcaseY + 'px', true);
       writeStyle(coin, '--coin-pin-width', coinWidth + 'px', true);
     }
     if (holding) {
@@ -261,14 +243,14 @@
       writeStyle(canvas, '--copy-pin-width', bounds.width * (mobile ? .92 : .46) + 'px', true);
       writeStyle(canvas, '--copy-pin-top', height * (mobile ? .61 : .52) + 'px', true);
     }
-    setReadingLayer(holding, mobile, docking > 0 && orbit !== null, holding || arriving);
+    setReadingLayer(holding, mobile, docking > 0 && orbit !== null);
 
     for (const [index, chapter] of chapters.entries()) {
       const progress = (scroll - chapterDistance * index) / chapterDistance;
       // Brief overlap keeps the mobile handoff from fading through an empty frame.
       const fadeIn = mobile
         ? ease((progress + (index === 0 ? 0 : .035)) / (index === 0 ? .16 : .12))
-        : ease(progress / (index === 0 ? .30 : .22));
+        : index === 0 ? 1 : ease(progress / .22);
       const fadeOut = mobile
         ? ease((progress - .915) / .12)
         : ease((progress - .78) / .22);
