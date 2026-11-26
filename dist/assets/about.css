@@ -81,7 +81,7 @@
 .about-story .ab-team-photo {
   display: block;
   height: auto;
-  aspect-ratio: 1;
+  aspect-ratio: auto;
   object-fit: contain;
   background: none;
 }

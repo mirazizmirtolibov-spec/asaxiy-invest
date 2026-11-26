@@ -3,8 +3,8 @@ from html import escape
 
 
 TEAM_MEMBERS = (
-    ("Firuz Allayev", "Hammuassis", "Asaxiy Invest hammuassislaridan biri. Platforma odamlarga sarmoya kiritish jarayonini tushunish va mablag‘i qanday ishlashini kuzatish imkonini berish g‘oyasi asosida tashkil etilgan."),
     ("Eldor G‘afurov", "Hammuassis", "Asaxiy Invest hammuassislaridan biri. Platformaning yondashuvi sarmoyadorlar mablag‘ini real biznes faoliyati bilan bog‘lashga asoslangan."),
+    ("Firuz Allayev", "Hammuassis", "Asaxiy Invest hammuassislaridan biri. Platforma odamlarga sarmoya kiritish jarayonini tushunish va mablag‘i qanday ishlashini kuzatish imkonini berish g‘oyasi asosida tashkil etilgan."),
     ("Tohirjon Mirzajonov", "Strategik direktor", "Kompaniyaning uzoq muddatli maqsadlarini shakllantirish, rivojlanish yo‘nalishlarini belgilash va jamoa ishini shu maqsadlar atrofida muvofiqlashtirish bilan shug‘ullanadi."),
     ("Ibodulloh Abdugafforov", "Sotuv bo‘limi rahbari", "Sotuv jamoasiga rahbarlik qiladi. Jamoa sarmoya kiritish bo‘yicha savollarga javob beradi va platformadan foydalanishni boshlashda mijozlarga yordam beradi."),
     ("Shahlo Sarvarova", "Bosh marketolog", "Asaxiy Invest marketingi va brend kommunikatsiyasini boshqaradi. Platforma qanday ishlashini tushuntiradigan materiallar va kampaniyalar ustida jamoa bilan ishlaydi."),
@@ -12,8 +12,8 @@ TEAM_MEMBERS = (
 
 
 TEAM_PORTRAITS = {
-    "Firuz Allayev": "team-firuz-allayev.jpg",
-    "Eldor G‘afurov": "team-eldor-gafurov.jpg",
+    "Firuz Allayev": "team-firuz-allayev-portrait.webp",
+    "Eldor G‘afurov": "team-eldor-gafurov-portrait.webp",
 }
 
 
@@ -23,7 +23,7 @@ def team_portrait(name):
         return '<div class="ab-team-portrait" aria-hidden="true"></div>'
     return (
         f'<img class="ab-team-portrait ab-team-photo" src="/assets/{photo}"'
-        ' alt="" width="640" height="640" loading="lazy" decoding="async">'
+        ' alt="" width="1122" height="1402" loading="lazy" decoding="async">'
     )
 
 
