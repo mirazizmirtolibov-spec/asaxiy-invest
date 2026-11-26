@@ -272,6 +272,8 @@ def save(route,title,body,home=False):
  if route == 'coin-preview':
   html = html.replace('</head>', '<meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/coin-landing-preview.css?v=3"></head>')
   html = html.replace('<div class="coin-journey__canvas">', '<div class="coin-journey__canvas"><span id="coin-landing" aria-hidden="true"></span>', 1)
+ typography_version = hashlib.sha256((D/'assets/typography.css').read_bytes()).hexdigest()[:12]
+ html = html.replace('</head>', f'<link rel="stylesheet" href="/assets/typography.css?v={typography_version}"></head>')
  path.write_text(html)
 save('', 'Birga o‘sadigan kelajak',HOME,True)
 save('coin-preview', 'Coin animatsiyasi', HOME, True)

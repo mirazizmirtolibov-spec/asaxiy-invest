@@ -1,0 +1,104 @@
+:root {
+  --type-caption: .875rem;
+  --type-control: 1rem;
+  --type-body: 1.125rem;
+  --type-card: clamp(1.5rem, 2.2vw, 1.75rem);
+  --type-section: clamp(2.5rem, 4vw, 3rem);
+  --type-page: clamp(3.5rem, 5.5vw, 4.5rem);
+  --leading-body: 1.6;
+  --leading-title: 1.14;
+}
+
+@media (max-width: 800px) {
+  :root {
+    --type-body: 1rem;
+    --type-card: clamp(1.25rem, 4vw, 1.5rem);
+    --type-section: clamp(1.75rem, 5vw, 2.25rem);
+    --type-page: clamp(2.25rem, 7vw, 2.75rem);
+  }
+}
+
+/* Page titles, editorial headings, and body copy. Preserve the home hero display title. */
+#top .inner-main h1 {
+  font-size: var(--type-page);
+  line-height: var(--leading-title);
+  overflow-wrap: anywhere;
+}
+:is(#top .inner-main, #top.home-page main, #top .home-calculator) h2 {
+  font-size: var(--type-section);
+  line-height: var(--leading-title);
+}
+:is(#top .inner-main, #top.home-page main) h3,
+#top main :is(.coin-journey__chapter h2, .ab-team-copy h3) {
+  font-size: var(--type-card);
+  line-height: var(--leading-title);
+}
+#top .about-story .ab-team .ab-chapter h2 {
+  font-size: var(--type-caption);
+  line-height: 1.4;
+}
+:is(#top .inner-main, #top.home-page main) :is(
+  .article-content p, .article-content li, .inner-hero p, .biz-hero p,
+  .official-intro p, .official-card p, .ab-prose p, .ab-team-copy p,
+  .story-card p, .rv-story-copy p, .coin-journey__chapter p, .faq-list p,
+  .rv-money-detail p, .rv-impact-content p, .rv-sharia p, .rv-hero-copy p,
+  .ab-hero-copy p, .ab-years p, .ab-project-list p, .ab-invest-copy p
+) {
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+}
+
+/* Metadata and short supporting labels. */
+#top :is(
+  .eyebrow, .rv-kicker, .ab-kicker, .ab-chapter, .ab-breadcrumb, .breadcrumbs,
+  .chapter-no, .story-meta, .story-meta > span, .sample-badge, .rv-story-type,
+  .rv-story-copy > span, .inner-hero .meta, figcaption, figcaption small, figcaption span,
+  .ab-stats small, .ab-sources details, .article-aside .eyebrow, .article-aside p,
+  .source-note, .footer-line, .footer-col h3, .rv-demo-caption, .rv-trust-caption > span,
+  .store-link small, .calc-chart-labels, .calc-range-labels, .calc-panel-ticks,
+  .calc-panel-legend, .mur-legend, .biz-form-status, .official-contact-hint
+) {
+  font-size: var(--type-caption);
+  line-height: 1.45;
+}
+
+/* Interactive and decision-critical copy. */
+#top :is(
+  .btn, .menu-toggle, .site-header .nav-links a, .site-header .nav-actions > .lang,
+  .site-header .home-mobile-menu summary, .footer-col a, .article-tags a,
+  .field label, .field input, .field select, .field textarea, .official-field-label,
+  .field small, .official-money span, .biz-form-progress button, .biz-next-hint,
+  .consent, .form-note, .form-result, .footer-risk, .ab-risk, .article-content .note,
+  .calc-disclaimer, .calc-error, .calc-status, .calc-method, .calc-method p,
+  .calc-compact .calc-breakdown > div, .calc-compact .calc-breakdown span,
+  .calc-panel-method, .calc-panel-error, .mur-note, .mur-error, .mur-breakdown > div,
+  .mur-result-label, .mur-result > p, .calc-result-label, .calc-panel-reinvest,
+  .calc-presets button, .mur-presets button, .rv-goal-tabs button,
+  .calc-field label, .calc-field label > span, .calc-period > label,
+  .calc-compact .calc-reinvest strong, .calc-reinvest small,
+  .calc-panel-input > span, .calc-panel-input input, .mur-field > label,
+  #mur-term-label, .faq-list summary
+) {
+  font-size: var(--type-control);
+  line-height: 1.4;
+}
+#top :is(.footer-risk, .form-note, .consent, .mur-note, .calc-disclaimer, .calc-panel-method) {
+  line-height: var(--leading-body);
+}
+#top :is(.calc-presets, .mur-presets, .calc-panel-legend, .article-tags) {
+  flex-wrap: wrap;
+}
+#top :is(.calc-presets, .mur-presets) button {
+  white-space: normal;
+}
+#top .site-header .nav-links {
+  font-size: var(--type-control);
+}
+#top .site-header.menu-open .home-mobile-menu :is(a, summary) {
+  font-size: var(--type-control);
+}
+@media (min-width: 801px) and (max-width: 1000px) {
+  #top .site-header .nav-links { gap: 12px; }
+  #top .site-header .nav-actions { gap: 8px; }
+  #top .site-header .nav-actions > .btn { padding-inline: 10px; }
+}
