@@ -22,6 +22,7 @@ incomplete.input();
 assert.equal(incomplete.controls['.biz-next'].disabled,true);
 incomplete.go(2);
 assert.equal(incomplete.sections[2].hidden,false);
+assert.equal(incomplete.controls['.biz-submit'].disabled,true);
 incomplete.submit();
 assert.equal(incomplete.sections[0].hidden,false);
 assert.equal(incomplete.storage.size,0);
@@ -38,7 +39,9 @@ x.form.elements.phone.value='123';x.next();assert.equal(x.sections[0].hidden,fal
 x.form.elements.phone.value='+998901234567';x.form.elements.tin.valid=false;x.next();assert.equal(x.sections[0].hidden,false);
 x.form.elements.tin.valid=true;x.next();assert.equal(x.sections[1].hidden,false);x.next();assert.equal(x.sections[1].hidden,false);assert.match(x.channels[0].custom,/tanlang/);
 x.channels[0].checked=x.channels[2].checked=true;x.next();assert.equal(x.sections[2].hidden,false);x.back();assert.equal(x.channels[2].checked,true);x.next();
-x.form.elements.amount.valid=false;x.submit();assert.equal(x.storage.size,0);x.form.elements.amount.valid=true;x.submit();
+assert.equal(x.controls['.biz-submit'].disabled,false);
+x.form.elements.amount.valid=false;x.input();assert.equal(x.controls['.biz-submit'].disabled,true);x.submit();assert.equal(x.storage.size,0);
+x.form.elements.amount.valid=true;x.input();assert.equal(x.controls['.biz-submit'].disabled,false);x.submit();
 const saved=JSON.parse(x.storage.get('asaxiy-demo-business-applications'));assert.equal(saved.length,1);for(const f of x.fields)assert.equal(saved[0][f.name],f.value);assert.deepEqual(saved[0].sales_channels,['Asaxiy','Chakana']);
 x=setup(true);x.channels[1].checked=true;x.next();x.next();x.submit();assert.match(x.controls['.form-result'].textContent,/saqlab bo‘lmadi/);
 console.log('Passed: official form navigation, phone/TIN checks, sales-channel validation, multiple selections, all fields retained, storage failure.');

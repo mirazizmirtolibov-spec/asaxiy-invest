@@ -29,8 +29,9 @@
     return [...sections[index].querySelectorAll('input, select, textarea')].find(input => !input.checkValidity());
   }
 
-  function updateNext() {
+  function updateButtons() {
     next.disabled = step === last || Boolean(firstInvalid(step));
+    submit.disabled = step !== last || sections.some((_, index) => firstInvalid(index));
     next.parentElement?.setAttribute('tabindex', next.disabled && step < last ? '0' : '-1');
   }
 
@@ -45,7 +46,7 @@
     back.hidden = index === 0;
     next.hidden = index === last;
     submit.hidden = index !== last;
-    updateNext();
+    updateButtons();
     if (focus) sections[index].querySelector('input, select, textarea').focus();
   }
 
@@ -56,9 +57,9 @@
   progress.forEach((button, index) => button.addEventListener('click', () => show(index, true)));
   next.addEventListener('click', advance);
   back.addEventListener('click', () => show(step - 1, true));
-  form.addEventListener('input', updateNext);
-  form.addEventListener('change', updateNext);
-  window.addEventListener('pageshow', updateNext);
+  form.addEventListener('input', updateButtons);
+  form.addEventListener('change', updateButtons);
+  window.addEventListener('pageshow', updateButtons);
   form.noValidate = true;
 
   form.addEventListener('submit', event => {

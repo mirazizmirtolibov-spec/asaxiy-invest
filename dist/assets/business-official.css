@@ -279,3 +279,10 @@
   background: rgb(25 28 29 / 8%);
   pointer-events: none;
 }
+
+.for-business-page .biz-form .biz-submit:disabled {
+  background: #e4ebea;
+  border-color: #e4ebea;
+  color: #536966;
+  cursor: default;
+}
