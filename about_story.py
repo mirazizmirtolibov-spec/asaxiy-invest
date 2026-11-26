@@ -39,8 +39,7 @@ def team_profiles(people):
 
 
 TEAM = f'''<section class="ab-wrap ab-section ab-team" id="jamoamiz" aria-labelledby="ab-team-title">
-<div class="ab-chapter"><span>07 / JAMOAMIZ</span><span class="ab-rule"></span></div>
-<h2 id="ab-team-title">Asaxiy Invest jamoasi</h2>
+<div class="ab-chapter"><h2 id="ab-team-title">07 / JAMOAMIZ</h2><span class="ab-rule"></span></div>
 {team_profiles(TEAM_MEMBERS)}
 </section>
 '''

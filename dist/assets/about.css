@@ -15,8 +15,10 @@
 
 .ab-books-number strong span{color:#fff}
 
-.about-story .ab-team h2 {
-  margin: 0 0 clamp(36px, 6vw, 72px);
+.about-story .ab-team .ab-chapter h2 {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
 }
 .ab-team-profile {
   display: grid;
