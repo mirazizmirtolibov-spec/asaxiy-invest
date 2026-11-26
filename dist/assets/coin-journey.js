@@ -132,13 +132,13 @@
     element.style.setProperty(name, value);
   }
 
-  function setReadingLayer(holding, mobile, transferring = false) {
+  function setReadingLayer(holding, mobile, transferring = false, pinned = holding) {
     // Keep viewport-pinned content outside the sticky stage's scroll layer.
     const readingParent = holding && mobile ? canvas : stage;
-    const coinParent = holding ? canvas : transferring && !mobile ? transferLayer : stage;
+    const coinParent = pinned ? canvas : transferring && !mobile ? transferLayer : stage;
     if (coin.parentNode !== coinParent) coinParent.append(coin);
     if (copy.parentNode !== readingParent) readingParent.append(copy);
-    coin.classList.toggle('is-viewport-pinned', holding);
+    coin.classList.toggle('is-viewport-pinned', pinned);
     canvas.classList.toggle('is-reading', holding);
   }
 
@@ -175,12 +175,12 @@
       ? Math.min(Math.max(0, bounds.top), bounds.bottom - height)
       : stage.getBoundingClientRect().top;
     const scroll = -bounds.top;
-    const arrivalLead = height * .16;
     const entrance = ease((scroll + height * .72) / (height * .56));
     const chapterDistance = height * .55;
     const holdEnd = chapterDistance * (chapters.length + (mobile ? .035 : 0));
     // Keep the coin anchored to its sticky stage while any chapter is visible.
     const holding = scroll >= 0 && scroll <= holdEnd;
+    const arriving = !mobile && scroll < 0 && entrance > 0;
     const arcOffset = height * 4.05;
     const dockAt = Math.max(holdEnd + 1, arcOffset - height * .64);
     const docking = ease((scroll - holdEnd) / (dockAt - holdEnd));
@@ -222,9 +222,10 @@
     const showcaseY = height * (innerWidth <= 800 ? .27 : .52);
     // On mobile, native sticky scrolling handles the entrance and pinning.
     // Avoid counter-moving the coin against the browser's scroll layer.
-    const entryY = mobile ? showcaseY
-      : parkedY - stageTop + (showcaseY - parkedOffset - arrivalLead) * entrance
-        + Math.max(0, scroll + arrivalLead);
+    // Resolve the desktop entrance in viewport space before converting to stage space.
+    // The coin stays in the same fixed layer all the way into its reading position.
+    const arrivalY = parkedY + (showcaseY - parkedY) * entrance;
+    const entryY = mobile ? showcaseY : arrivalY - stageTop;
 
     const targetY = holding ? showcaseY : entryY + (arcY - entryY) * docking;
     let positionY = targetY;
@@ -250,9 +251,9 @@
     writeStyle(coin, '--coin-x', positionX + 'px', true);
     writeStyle(coin, '--coin-y', positionY + 'px', true);
     writeStyle(coin, '--coin-scale', positionScale, true);
-    if (holding) {
-      writeStyle(coin, '--coin-pin-x', bounds.left + showcaseX + 'px', true);
-      writeStyle(coin, '--coin-pin-y', showcaseY + 'px', true);
+    if (holding || arriving) {
+      writeStyle(coin, '--coin-pin-x', bounds.left + positionX + 'px', true);
+      writeStyle(coin, '--coin-pin-y', (arriving ? arrivalY : showcaseY) + 'px', true);
       writeStyle(coin, '--coin-pin-width', coinWidth + 'px', true);
     }
     if (holding) {
@@ -260,7 +261,7 @@
       writeStyle(canvas, '--copy-pin-width', bounds.width * (mobile ? .92 : .46) + 'px', true);
       writeStyle(canvas, '--copy-pin-top', height * (mobile ? .61 : .52) + 'px', true);
     }
-    setReadingLayer(holding, mobile, docking > 0 && orbit !== null);
+    setReadingLayer(holding, mobile, docking > 0 && orbit !== null, holding || arriving);
 
     for (const [index, chapter] of chapters.entries()) {
       const progress = (scroll - chapterDistance * index) / chapterDistance;
