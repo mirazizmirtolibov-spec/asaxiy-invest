@@ -115,7 +115,8 @@ def story_cards():
   finance = 'source' in entry
   url = f"/{'maqolalar' if finance else 'hikoyalar'}/{entry['slug']}/"
   badge = '' if finance else '<span class="sample-badge">Namuna hikoya</span>'
-  cards.append(f'''<a class="story-card reveal" href="{url}">
+  card_class = "story-card finance-story-card reveal" if finance else "story-card reveal"
+  cards.append(f'''<a class="{card_class}" href="{url}">
    <div class="story-image"><img src="/assets/{entry['image']}" alt="" loading="lazy">{badge}</div>
    <div><div class="story-meta"><span>{entry['type']}</span></div><span class="story-arrow" aria-hidden="true">↗</span><h3>{entry['title']}</h3><p>{entry['short']}</p></div>
   </a>''')
@@ -196,9 +197,9 @@ def save(route,title,body,home=False):
  if route=='bizneslar-uchun':
   html=html.replace('class="inner-page"','class="inner-page for-business-page"').replace('class="site-header"','class="site-header over-business-hero"').replace('</head>','<link rel="stylesheet" href="/assets/for-business.css?v=83"><link rel="stylesheet" href="/assets/business-official.css?v=85"><script src="/assets/for-business.js?v=73" defer></script><script src="/assets/business-scenes.js?v=67" defer></script><script src="/assets/business-murabaha.js?v=70" defer></script></head>')
  if route.startswith('maqolalar/'):
-  html=html.replace('class="inner-page"','class="inner-page finance-article-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=61"></head>')
+  html=html.replace('class="inner-page"','class="inner-page finance-article-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=62"></head>')
  if route=='bizneslar':
-  html=html.replace('class="inner-page"','class="inner-page business-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=61"></head>')
+  html=html.replace('class="inner-page"','class="inner-page business-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=62"></head>')
  if route=='shariy-kengash':
   html=html.replace('class="inner-page"','class="inner-page sharia-page"').replace('</head>','<link rel="stylesheet" href="/assets/sharia.css?v=60"></head>')
  if route=='hujjatlar':

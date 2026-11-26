@@ -23,12 +23,12 @@
 }
 @media(prefers-reduced-motion:reduce){.business-page .story-image img{transition:none}}
 
-.business-page .story-card .story-image {
+.business-page .finance-story-card .story-image {
   align-self: center;
   min-height: 0;
   height: auto;
 }
-.business-page .story-card .story-image img {
+.business-page .finance-story-card .story-image img {
   position: static;
   height: auto;
   object-fit: contain;
