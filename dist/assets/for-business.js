@@ -59,6 +59,19 @@
   back.addEventListener('click', () => show(step - 1, true));
   form.addEventListener('input', updateButtons);
   form.addEventListener('change', updateButtons);
+  form.addEventListener('calculator-application', event => {
+    event.preventDefault();
+    const missing = sections.map(section => [...section.querySelectorAll('input, select, textarea')].find(input => {
+      if (input.name === 'sales_channels') return !channels.some(channel => channel.checked);
+      return input.required && (input.type === 'checkbox' ? !input.checked : !input.value.trim());
+    }));
+    const invalid = missing.some(Boolean) ? missing : sections.map((_, index) => firstInvalid(index));
+    const index = invalid.findIndex(Boolean);
+    show(index === -1 ? last : index);
+    const target = invalid[index] || submit;
+    target.focus({preventScroll: true});
+    target.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center'});
+  });
   window.addEventListener('pageshow', updateButtons);
   form.noValidate = true;
 

@@ -190,3 +190,11 @@
     font-size: 16px;
   }
 }
+
+.mur-field > #mur-term-label {
+  display: block;
+  margin-bottom: 12px;
+}
+.mur-duration .mur-presets {
+  gap: 14px;
+}

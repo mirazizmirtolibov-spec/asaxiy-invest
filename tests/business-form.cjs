@@ -3,7 +3,7 @@ function setup(blocked=false){
  const handlers=new Map(),storage=new Map();
  const button=()=>({hidden:false,addEventListener(e,fn){handlers.set(this.id+e,fn)}});
  const names=['founder','phone','company','tin','business_age','monthly_revenue','bank_turnover','gross_margin','net_profit','total_debt','credit_payment','purchase_type','amount','term','consent'];
- const make=name=>({name,value:name==='phone'?'+998901234567':name==='tin'?'123456789':name==='amount'?'50000000':'Test',custom:'',valid:true,focus(){},setCustomValidity(v){this.custom=v},checkValidity(){return this.valid&&!this.custom&&this.value!==''},reportValidity(){return this.checkValidity()},addEventListener(){}});
+ const make=name=>({name,required:true,value:name==='phone'?'+998901234567':name==='tin'?'123456789':name==='amount'?'50000000':'Test',custom:'',valid:true,focus(){},setCustomValidity(v){this.custom=v},checkValidity(){return this.valid&&!this.custom&&this.value!==''},scrollIntoView(){this.scrolled=true},reportValidity(){return this.checkValidity()},addEventListener(){}});
  const fields=names.map(make),channels=['Asaxiy','Uzum','Chakana','B2B'].map(value=>({...make('sales_channels'),value,checked:false}));
  const groups=[fields.slice(0,4),[...fields.slice(4,11),...channels],fields.slice(11)];
  const sections=groups.map(items=>({hidden:false,querySelectorAll(){return items},querySelector(){return items[0]}}));
@@ -14,12 +14,15 @@ function setup(blocked=false){
  const context={window:{addEventListener(){}},document:{querySelector(){return form},querySelectorAll(){return progress}},FormData,Date,matchMedia:()=>({matches:true}),localStorage:{getItem:k=>storage.get(k),setItem(k,v){if(blocked)throw Error('denied');storage.set(k,v)}}};
  vm.runInNewContext(fs.readFileSync('dist/assets/for-business.js','utf8'),context);
  const event={preventDefault(){}};
- return {form,fields,channels,sections,controls,storage,go:i=>handlers.get("step"+i+"click")(),input:()=>handlers.get("forminput")(),next:()=>handlers.get('.biz-nextclick')(),back:()=>handlers.get('.biz-backclick')(),submit:()=>handlers.get('formsubmit')(event)};
+ return {form,fields,channels,sections,controls,storage,go:i=>handlers.get("step"+i+"click")(),input:()=>handlers.get("forminput")(),open:()=>handlers.get('formcalculator-application')(event),next:()=>handlers.get('.biz-nextclick')(),back:()=>handlers.get('.biz-backclick')(),submit:()=>handlers.get('formsubmit')(event)};
 }
 let incomplete=setup();
 incomplete.form.elements.founder.value='';
 incomplete.input();
 assert.equal(incomplete.controls['.biz-next'].disabled,true);
+incomplete.open();
+assert.equal(incomplete.form.elements.founder.scrolled,true);
+assert.equal(incomplete.sections[0].hidden,false);
 incomplete.go(2);
 assert.equal(incomplete.sections[2].hidden,false);
 assert.equal(incomplete.controls['.biz-submit'].disabled,true);
