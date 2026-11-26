@@ -173,3 +173,17 @@
     object-position: 50% 37%;
   }
 }
+
+/* Inset glass on the hero, behind the existing navigation. */
+.for-business-page .site-header.over-business-hero:not(.menu-open)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 8px clamp(10px, 1.7vw, 32px);
+  border: 1px solid rgb(255 255 255 / 9%);
+  border-radius: 16px;
+  background: rgb(26 23 22 / 40%);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  backdrop-filter: blur(18px) saturate(125%);
+  pointer-events: none;
+}
