@@ -272,7 +272,7 @@ def save(route,title,body,home=False):
  if home:
   html = html.replace('</head>', '<link rel="stylesheet" href="/assets/coin-journey.css?v=25"><script src="/assets/coin-journey.js?v=42" defer></script></head>')
  if has_investment_calculator:
-  html = html.replace('</head>', '<link rel="stylesheet" href="/assets/calculator-panel.css?v=8"></head>')
+  html = html.replace('</head>', '<link rel="stylesheet" href="/assets/calculator-panel.css?v=9"></head>')
  if home:
   mobile_version = hashlib.sha256((D/'assets/home-mobile.css').read_bytes()).hexdigest()[:12]
   html = html.replace('</head>', f'<link rel="stylesheet" href="/assets/home-mobile.css?v={mobile_version}"></head>')
