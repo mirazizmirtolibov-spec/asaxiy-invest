@@ -9,6 +9,11 @@
   const stage = history.querySelector('.ab-history-stage');
   const historyList = history.querySelector('.ab-history-list');
   const years = [...historyList.children];
+  const readingTimes = years.map(year => {
+    const copy = [...year.querySelectorAll('h3, p')].map(part => part.textContent).join(' ').trim();
+    const words = copy.split(/\s+/).length;
+    return Math.max(5500, 1500 + words * 375);
+  });
   const historyControls = history.querySelector('.ab-history-controls');
   const historyPause = history.querySelector('[data-history-pause]');
   let currentYear = 0;
@@ -75,7 +80,7 @@
     historyTimer = setTimeout(() => {
       if (!historyControls.contains(document.activeElement)) showYear(currentYear + 1);
       scheduleHistory();
-    }, 3000);
+    }, readingTimes[currentYear]);
   }
 
   historyControls.addEventListener('click', event => {
