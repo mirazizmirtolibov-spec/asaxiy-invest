@@ -1,6 +1,25 @@
 #top .about-redesign {padding-top:0!important; overflow:visible}
 .ab-new-hero,.ab-history {background:#000;color:#fff}
 .ab-new-hero {display:grid;align-items:center;min-height:100vh;min-height:100dvh;padding-block:clamp(88px,12vh,130px) clamp(28px,7vh,76px)}
+.ab-new-hero {overflow:hidden}
+.ab-new-hero>.ab-wrap {position:relative;isolation:isolate}
+.ab-new-hero>.ab-wrap::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  inset:calc(.55em + 4px) auto auto 0;
+  width:min(1200px,105vw);
+  height:clamp(270px,36vw,540px);
+  transform:translate(-4%, -46%);
+  background:
+    radial-gradient(ellipse at 4% 50%, #007c7c 0%, #007c7c85 10%, transparent 38%),
+    conic-gradient(from 68deg at 4% 50%, transparent 0deg, #007c7c68 14deg,
+      #007c7c9e 22deg, #007c7c68 30deg, transparent 44deg);
+  mask-image:radial-gradient(ellipse 92% 58% at 4% 50%, #000 5%, transparent 100%);
+  filter:blur(clamp(12px,2vw,30px));
+  opacity:.82;
+}
 .ab-new-hero h1,.ab-mission h2,.ab-ecosystem h2,.ab-documents h2 {margin:0 0 24px;letter-spacing:-.04em}
 .ab-new-hero p,.ab-mission p,.ab-ecosystem p,.ab-documents p {max-width:58ch;font-size:var(--type-body);line-height:1.6;margin:0 0 24px}
 .ab-new-hero .btn {background:#fff;color:#131616;border-color:#fff}
