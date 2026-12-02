@@ -17,12 +17,12 @@
   const historyControls = history.querySelector('.ab-history-controls');
   const historyPause = history.querySelector('[data-history-pause]');
   let currentYear = 0;
-  let scrollYear = -1;
+  let scrollStep;
   let historyPaused = false;
   let historyVisible = false;
   let leavingTimer;
   let historyTimer;
-  const firstGroup = 3;
+  const scrollSteps = 3;
 
   function yearIndex(index) {
     return (index + years.length) % years.length;
@@ -66,11 +66,13 @@
     const travel = Math.max(1, bounds.height - stageBounds.height);
     const stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
     const progress = Math.max(0, Math.min(1, (stickyTop - bounds.top) / travel));
-    const step = Math.min(firstGroup - 1, Math.floor(progress * firstGroup));
-    if (scrollYear !== step) {
-      scrollYear = step;
-      showYear(step);
+    const step = Math.min(scrollSteps, Math.floor(progress * (scrollSteps + 1)));
+    if (scrollStep !== undefined && step !== scrollStep) {
+      const offset = step - scrollStep;
+      const target = Math.max(0, currentYear + offset);
+      if (target !== currentYear) showYear(target);
     }
+    scrollStep = step;
   }
 
   function scheduleHistory() {
