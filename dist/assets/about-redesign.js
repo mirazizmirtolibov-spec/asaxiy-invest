@@ -60,7 +60,9 @@
   historyControls.hidden = false;
   showYear(0);
 
-  function updateHistory() {
+  function updateHistory(trackScroll) {
+    const wasVisible = historyVisible;
+    let changedYear = false;
     const bounds = history.getBoundingClientRect();
     const stageBounds = stage.getBoundingClientRect();
     historyVisible = stageBounds.top < innerHeight * .68 && stageBounds.bottom > innerHeight * .34;
@@ -68,12 +70,16 @@
     const stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
     const progress = Math.max(0, Math.min(1, (stickyTop - bounds.top) / travel));
     const step = Math.min(scrollSteps, Math.floor(progress * (scrollSteps + 1)));
-    if (scrollStep !== undefined && step !== scrollStep) {
+    if (trackScroll && scrollStep !== undefined && Math.abs(step - scrollStep) === 1) {
       const offset = step - scrollStep;
       const target = Math.max(0, currentYear + offset);
-      if (target !== currentYear) showYear(target);
+      if (target !== currentYear) {
+        showYear(target);
+        changedYear = true;
+      }
     }
     scrollStep = step;
+    if (changedYear || historyVisible !== wasVisible) scheduleHistory();
   }
 
   function scheduleHistory() {
@@ -176,8 +182,18 @@
   });
 
   let frame = 0;
-  function update() {
+  let lastScrollY = window.scrollY;
+  let lastFrameTime = performance.now();
+  let fastScrollUntil = 0;
+
+  function update(now = performance.now()) {
     frame = 0;
+    const distance = Math.abs(window.scrollY - lastScrollY);
+    const elapsed = Math.max(8, Math.min(32, now - lastFrameTime));
+    if (distance / elapsed > 1.25) fastScrollUntil = now + 120;
+    const trackScroll = distance > 0 && now >= fastScrollUntil;
+    lastScrollY = window.scrollY;
+    lastFrameTime = now;
     if (header && hero) {
       const bar = header.getBoundingClientRect();
       const overHero = hero.getBoundingClientRect().bottom > bar.top;
@@ -188,8 +204,7 @@
       header.classList.toggle('over-story-hero', overHero);
       header.classList.toggle('over-story-content', overContent);
     }
-    updateHistory();
-    scheduleHistory();
+    updateHistory(trackScroll);
     depths.forEach(layer => {
       const bounds = layer.parentElement.getBoundingClientRect();
       if (motion.matches || bounds.bottom < 0 || bounds.top > innerHeight) return;
