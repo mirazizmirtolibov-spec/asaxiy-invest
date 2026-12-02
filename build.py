@@ -245,7 +245,7 @@ def save(route,title,body,home=False):
   html=html.replace('class="inner-page"', 'class="inner-page about-story-page"')
   html=html.replace('class="site-header" id="header"', 'class="site-header over-story-hero" id="header"')
   html=html.replace('/assets/city-life.jpg"', '/assets/about-forum-hero.webp"')
-  html=html.replace('</head>', '<link rel="stylesheet" href="/assets/about.css?v=39"><link rel="stylesheet" href="/assets/about-redesign.css?v=11"><script src="/assets/about-redesign.js?v=11" defer></script></head>')
+  html=html.replace('</head>', '<link rel="stylesheet" href="/assets/about.css?v=39"><link rel="stylesheet" href="/assets/about-redesign.css?v=12"><script src="/assets/about-redesign.js?v=12" defer></script></head>')
   html=html.replace('Biznes hikoyalari va stock tasvirlar tushuntirish uchun tanlangan; ular haqiqiy hamkorlik yoki natijani tasdiqlamaydi.', 'Ushbu sahifadagi Asaxiy do‘konlari suratlari va tarixiy raqamlar manbalari yuqorida keltirilgan.')
  html=html.replace('href="/ilova/"', 'href="/#ilovani-yuklash"')
  if 'id="kalkulyator"' in html:

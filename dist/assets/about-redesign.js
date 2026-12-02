@@ -165,6 +165,21 @@
   new IntersectionObserver(([entry]) => { docsVisible = entry.isIntersecting; }, { threshold: .3 }).observe(carousel);
   scheduleDocument();
 
+  if (!motion.matches) {
+    const portraits = page.querySelectorAll('.ab-team .ab-team-photo');
+    const portraitObserver = new IntersectionObserver(entries => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        target.classList.remove('ab-portrait-pending');
+        portraitObserver.unobserve(target);
+      });
+    }, { threshold: .12 });
+    portraits.forEach(portrait => {
+      portrait.classList.add('ab-portrait-pending');
+      portraitObserver.observe(portrait);
+    });
+  }
+
   const depths = [...page.querySelectorAll('.ab-depth')];
   depths.forEach(layer => {
     const banner = layer.parentElement;

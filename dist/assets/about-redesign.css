@@ -139,3 +139,14 @@
   .ab-ecosystem,.ab-documents .ab-wrap {grid-template-columns:minmax(0,1fr)}
   .ab-history-list li {grid-template-columns:clamp(72px,22vw,120px) minmax(0,1fr)}
 }
+
+
+@media (prefers-reduced-motion:no-preference) {
+  .about-redesign .ab-team-photo {
+    transition:opacity .64s ease-out,transform .72s cubic-bezier(.22,.65,.3,1);
+  }
+  .about-redesign .ab-team-photo.ab-portrait-pending {
+    opacity:0;
+    transform:translateY(24px);
+  }
+}
