@@ -10,6 +10,7 @@
     return contents;
   });
   const heroMedia = [...hero.querySelectorAll('.btn, img, video')];
+  const touchViewport = matchMedia('(max-width: 800px) and (pointer: coarse)');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const history = page.querySelector('.ab-history');
   const stage = history.querySelector('.ab-history-stage');
@@ -79,9 +80,9 @@
     const bounds = history.getBoundingClientRect();
     const stageBounds = stage.getBoundingClientRect();
     historyVisible = stageBounds.top < innerHeight * .85 && stageBounds.bottom > innerHeight * .15;
-    const travel = Math.max(1, bounds.height - stageBounds.height);
+    const travel = bounds.height - stageBounds.height;
     const stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
-    const progress = Math.max(0, Math.min(1, (stickyTop - bounds.top) / travel));
+    const progress = travel > 1 ? Math.max(0, Math.min(1, (stickyTop - bounds.top) / travel)) : 0;
     const step = Math.min(scrollSteps, Math.floor(progress * (scrollSteps + 1)));
     if (trackScroll && scrollStep !== undefined && Math.abs(step - scrollStep) === 1) {
       const offset = step - scrollStep;
@@ -219,7 +220,8 @@
     const distance = Math.abs(window.scrollY - lastScrollY);
     const gap = now - lastFrameTime;
     const elapsed = gap > 50 ? 16 : Math.max(12, gap);
-    if (distance / elapsed > fastScrollSpeed) fastScrollUntil = now + scrollMomentumMs;
+    const speedLimit = touchViewport.matches ? 1.65 : fastScrollSpeed;
+    if (distance / elapsed > speedLimit) fastScrollUntil = now + scrollMomentumMs;
     const trackScroll = distance > 0 && now >= fastScrollUntil;
     lastScrollY = window.scrollY;
     lastFrameTime = now;

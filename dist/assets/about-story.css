@@ -134,19 +134,10 @@
 .ab-awards img {display:block;margin-inline:auto;width:clamp(75px,12vw,155px);height:clamp(90px,14vw,175px);object-fit:contain}
 .ab-awards figcaption {max-width:25ch;margin:24px auto 0;font-size:var(--type-control);line-height:1.45}
 @media(max-width:800px) {
- .about-story-page #header .nav-inner {height:76px}
- .ab-new-stats .ab-wrap {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
- .ab-new-stats .ab-wrap>div {padding:18px;min-height:140px}
- .ab-ecosystem,.ab-documents .ab-wrap {grid-template-columns:1fr}
- .ab-history-list li {grid-template-columns:clamp(72px,22vw,120px) minmax(0,1fr)}
- .ab-history-list h3 {font-size:clamp(19px,4.7vw,24px)!important}
- .ab-history.enhanced .ab-history-list {--wheel-gap:clamp(100px,18vh,145px);--wheel-scale:.72}
+  .about-story-page #header .nav-inner {height:76px}
 }
 @media(max-width:600px) {
- .about-story-page #header .nav-inner {height:64px}
-}
-@media(max-width:540px) {
- .ab-awards {grid-template-columns:1fr;gap:42px}
+  .about-story-page #header .nav-inner {height:64px}
 }
 @media(prefers-reduced-motion:reduce) {
  .ab-depth {transform:none}
@@ -179,13 +170,57 @@
 .ab-doc-slides {min-height:0}
 .ab-doc-slides img {height:clamp(240px,33.5vw,510px);margin-inline:auto}
 .ab-awards {padding-top:clamp(48px,10vw,151px);border-bottom:1px solid rgb(25 28 29 / .12)}
-@media(max-width:800px) {
+@media (max-width:800px) {
+  .about-redesign {--story-gutter:clamp(16px,5vw,32px)}
   .about-redesign :is(.ab-new-hero,.ab-new-stats,.ab-mission,.ab-documents)>.ab-wrap,
-  .ab-history.enhanced .ab-history-stage>.ab-wrap,.ab-ecosystem.ab-wrap,.ab-awards.ab-wrap {width:calc(100% - 40px)}
-  .ab-ecosystem,.ab-documents .ab-wrap {grid-template-columns:minmax(0,1fr)}
-  .ab-history-list li {grid-template-columns:clamp(72px,22vw,120px) minmax(0,1fr)}
+  .ab-history.enhanced .ab-history-stage>.ab-wrap,
+  .about-redesign :is(.ab-ecosystem,.ab-awards,.ab-team,.ab-final).ab-wrap {
+    width:calc(100% - 2 * var(--story-gutter));
+  }
+  .ab-new-hero {min-height:100svh;padding-block:90px 40px}
+  #top .about-redesign .ab-new-hero h1 {font-size:clamp(30px,8.9vw,44px);overflow-wrap:normal}
+  .ab-new-hero>.ab-wrap::before {width:125%;transform:translate(-16%,-46%)}
+  .ab-new-stats .ab-wrap {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .ab-new-stats .ab-wrap>div {padding:16px;min-height:132px;border-radius:18px}
+  .ab-new-stats p {font-size:14px}
+  .ab-mission {padding-top:70px}
+  .ab-mission>img {margin-top:44px}
+  .ab-history {
+    --history-stage:clamp(350px,68svh,540px);
+    --history-travel:clamp(180px,36svh,300px);
+    scroll-margin-top:76px;
+  }
+  .ab-history-stage {padding-block:28px;overflow:clip}
+  .ab-history.enhanced .ab-history-stage {top:76px}
+  .ab-history.enhanced .ab-history-list {
+    height:calc(var(--history-stage) - 56px);
+    --wheel-gap:clamp(104px,18svh,146px);
+    --wheel-scale:.78;
+  }
+  .ab-history-list li {grid-template-columns:clamp(62px,20vw,112px) minmax(0,1fr);gap:12px;padding-block:0}
+  .ab-history-year {font-size:clamp(29px,8vw,54px)}
+  #top .about-redesign .ab-history-list h3 {font-size:clamp(17px,4.5vw,24px);line-height:1.18;margin-bottom:6px}
+  .ab-history-list p {font-size:14px;line-height:1.4}
+  .ab-history-list li:is([data-wheel-slot="top"],[data-wheel-slot="bottom"]) p {display:none}
+  .ab-ecosystem,.ab-documents .ab-wrap {grid-template-columns:minmax(0,1fr);gap:26px;padding-block:60px}
+  .about-redesign .ab-team-profile {gap:20px;margin-top:36px}
+  .about-redesign .ab-team-portrait {max-width:min(100%,420px)}
+  .ab-doc-slides img {height:clamp(245px,72vw,390px)}
+  .ab-awards {grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-block:52px}
+  .ab-awards img {width:62px;max-width:100%;height:86px}
+  .ab-awards figcaption {margin-top:14px;font-size:14px;overflow-wrap:break-word}
 }
-
+@media (max-width:360px) {
+  .ab-awards {grid-template-columns:1fr;gap:30px}
+}
+@media (max-width:600px) {
+  .ab-history {scroll-margin-top:64px}
+  .ab-history.enhanced .ab-history-stage {top:64px}
+}
+@media (max-width:800px) and (max-height:480px) {
+  .ab-history {--history-travel:0px}
+  .ab-history.enhanced .ab-history-stage {position:relative;top:auto}
+}
 
 @media (prefers-reduced-motion:no-preference) {
   .about-redesign .ab-team-photo {
