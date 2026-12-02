@@ -263,7 +263,7 @@ def save(route,title,body,home=False):
   html = html.replace('</head>', f'<link rel="stylesheet" href="/assets/inner-mobile.css?v={inner_mobile}"></head>')
  if home: html=html.replace('href="/#ilovani-yuklash"','href="#ilovani-yuklash"').replace('/assets/city-life.jpg"','/assets/city-life-fast.jpg"')
  if has_investment_calculator:
-  html = html.replace('</head>', '<script src="/assets/calculator.js?v=50" defer></script></head>')
+  html = html.replace('</head>', '<script src="/assets/calculator.js?v=51" defer></script></head>')
  if home:
   preload_images = ['city-life', 'goal-home']
   html=html.replace('</head>', ''.join('<link rel="preload" as="image" href="/assets/'+n+'-fast.jpg">' for n in preload_images)+'</head>')
@@ -272,7 +272,7 @@ def save(route,title,body,home=False):
  if home:
   html = html.replace('</head>', '<link rel="stylesheet" href="/assets/coin-journey.css?v=25"><script src="/assets/coin-journey.js?v=42" defer></script></head>')
  if has_investment_calculator:
-  html = html.replace('</head>', '<link rel="stylesheet" href="/assets/calculator-panel.css?v=9"></head>')
+  html = html.replace('</head>', '<link rel="stylesheet" href="/assets/calculator-panel.css?v=10"></head>')
  if home:
   mobile_version = hashlib.sha256((D/'assets/home-mobile.css').read_bytes()).hexdigest()[:12]
   html = html.replace('</head>', f'<link rel="stylesheet" href="/assets/home-mobile.css?v={mobile_version}"></head>')

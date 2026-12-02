@@ -45,9 +45,12 @@ function render(){
   const reverseCapital=result.points.map((p,i)=>'L'+x(i)+','+y(p.invested)).reverse().join(' ');
   add(path('invested')+' L512 180 L8 180 Z','calc-area');
   add(path('total')+' '+reverseCapital+' Z','calc-profit-area');
-  const intervals=Math.min(5,months);
+  // Use a whole-month step that divides the term exactly.
+  let intervals = Math.min(5, months);
+  while (months % intervals !== 0) intervals--;
+  const monthStep = months / intervals;
   const ticks=Array.from({length:intervals+1},(_,i)=>{
-   const month=Math.round(i*months/intervals);
+   const month = i * monthStep;
    const tick=document.createElement('span');
    tick.style.left=(x(month)/520*100)+'%';
    tick.textContent=month?month+' oy':'Bugun';

@@ -211,7 +211,7 @@
   .calc-panel-chart { height: clamp(110px, 27cqi, 180px); }
 }
 @container calculator (width <= 20rem) {
-  .calc-panel-ticks span:nth-child(even):not(:last-child) { display: none; }
+  .calc-panel-ticks span:not(:first-child):not(:last-child) { display: none; }
 }
 
 @container calculator (width > 44rem) {
