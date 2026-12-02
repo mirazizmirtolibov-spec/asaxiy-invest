@@ -14,9 +14,9 @@
   let currentYear = 0;
   let scrollYear = -1;
   let historyPaused = false;
-  let historyHovered = false;
   let historyVisible = false;
   let leavingTimer;
+  let historyTimer;
   const firstGroup = 3;
 
   function yearIndex(index) {
@@ -25,11 +25,14 @@
 
   function showYear(index) {
     const next = yearIndex(index);
-    const before = yearIndex(next - 1);
+    const before = next === 0 ? -1 : next - 1;
     const after = yearIndex(next + 1);
     clearTimeout(leavingTimer);
-    const oldSlots = [yearIndex(currentYear - 1), currentYear, yearIndex(currentYear + 1)];
-    const backwards = next === oldSlots[0];
+    const backwards = next === yearIndex(currentYear - 1);
+    const oldSlots = years.flatMap((year, position) =>
+      ['top', 'center', 'bottom'].includes(year.dataset.wheelSlot) ? [position] : []
+    );
+    history.dataset.wheelDirection = backwards ? 'backward' : 'forward';
     currentYear = next;
     years.forEach((year, position) => {
       if (position === before) year.dataset.wheelSlot = 'top';
@@ -56,12 +59,23 @@
     const stageBounds = stage.getBoundingClientRect();
     historyVisible = stageBounds.top < innerHeight * .68 && stageBounds.bottom > innerHeight * .34;
     const travel = Math.max(1, bounds.height - stageBounds.height);
-    const passed = Math.max(0, stageBounds.top - bounds.top);
-    const step = Math.min(firstGroup - 1, Math.floor(passed / travel * 3.65));
+    const stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
+    const progress = Math.max(0, Math.min(1, (stickyTop - bounds.top) / travel));
+    const step = Math.min(firstGroup - 1, Math.floor(progress * firstGroup));
     if (scrollYear !== step) {
       scrollYear = step;
       showYear(step);
     }
+  }
+
+  function scheduleHistory() {
+    clearTimeout(historyTimer);
+    if (motion.matches || !historyVisible || historyPaused ||
+        document.hidden || scrollYear !== firstGroup - 1) return;
+    historyTimer = setTimeout(() => {
+      if (!historyControls.contains(document.activeElement)) showYear(currentYear + 1);
+      scheduleHistory();
+    }, 3000);
   }
 
   historyControls.addEventListener('click', event => {
@@ -72,11 +86,11 @@
       button.textContent = historyPaused ? '▶' : 'Ⅱ';
       button.setAttribute('aria-label', historyPaused ? 'Avtomatik almashishni davom ettirish' : 'Avtomatik almashishni to‘xtatish');
     } else {
-      showYear(currentYear + Number(button.dataset.historyStep));
+      const offset = Number(button.dataset.historyStep);
+      if (currentYear > 0 || offset > 0) showYear(currentYear + offset);
     }
+    scheduleHistory();
   });
-  historyList.addEventListener('pointerenter', event => { historyHovered = event.pointerType === 'mouse'; });
-  historyList.addEventListener('pointerleave', () => { historyHovered = false; });
   let touchStart;
   historyList.addEventListener('touchstart', event => {
     touchStart = event.touches[0];
@@ -87,13 +101,11 @@
     const dx = end.clientX - touchStart.clientX;
     const dy = end.clientY - touchStart.clientY;
     touchStart = undefined;
-    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) showYear(currentYear + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) && (dx < 0 || currentYear > 0)) {
+      showYear(currentYear + (dx < 0 ? 1 : -1));
+      scheduleHistory();
+    }
   }, { passive: true });
-  setInterval(() => {
-    if (!motion.matches && historyVisible && !historyPaused && !historyHovered &&
-        !historyControls.contains(document.activeElement) && !document.hidden &&
-        scrollYear === firstGroup - 1) showYear(currentYear + 1);
-  }, 3000);
 
   const carousel = page.querySelector('.ab-doc-carousel');
   const slides = [...carousel.querySelectorAll('figure')];
@@ -160,6 +172,7 @@
       header.classList.toggle('over-story-hero', hero.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom);
     }
     updateHistory();
+    scheduleHistory();
     depths.forEach(layer => {
       const bounds = layer.parentElement.getBoundingClientRect();
       if (motion.matches || bounds.bottom < 0 || bounds.top > innerHeight) return;
@@ -173,5 +186,7 @@
   }
   addEventListener('scroll', requestUpdate, { passive: true });
   addEventListener('resize', requestUpdate, { passive: true });
+  document.addEventListener('visibilitychange', scheduleHistory);
+  motion.addEventListener('change', scheduleHistory);
   update();
 })();
