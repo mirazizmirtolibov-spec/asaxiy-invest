@@ -1,0 +1,113 @@
+#top .about-redesign {padding-top:0!important; overflow:visible}
+.ab-new-hero,.ab-history {background:#000;color:#fff}
+.ab-new-hero {display:grid;align-items:center;min-height:clamp(580px,65vw,982px);padding:112px 0 64px}
+.ab-new-hero h1,.ab-mission h2,.ab-ecosystem h2,.ab-documents h2 {margin:0 0 24px;letter-spacing:-.04em}
+.ab-new-hero p,.ab-mission p,.ab-ecosystem p,.ab-documents p {max-width:58ch;font-size:var(--type-body);line-height:1.6;margin:0 0 24px}
+.ab-new-hero .btn {background:#fff;color:#131616;border-color:#fff}
+body:has(.about-redesign) .site-header:not(.scrolled) {background:#000;color:#fff}
+body:has(.about-redesign) .site-header:not(.scrolled) .nav-links a,
+body:has(.about-redesign) .site-header:not(.scrolled) .nav-actions .lang {color:#fff}
+body:has(.about-redesign) .site-header:not(.scrolled) .brand-logo-dark {opacity:0}
+body:has(.about-redesign) .site-header:not(.scrolled) .brand-logo-light {opacity:1}
+.ab-new-stats {background:#08c4b6;padding:48px 0}
+.ab-new-stats .ab-wrap {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.ab-new-stats .ab-wrap>div {background:#fff;border-radius:24px;padding:28px;min-height:180px}
+.ab-new-stats span,.ab-new-stats strong {display:block}
+.ab-new-stats span {font-size:24px;line-height:1}
+.ab-new-stats strong {font-size:clamp(24px,2.65vw,40px);letter-spacing:-.04em;margin:12px 0 6px}
+.ab-new-stats p {margin:0;font-size:var(--type-control);line-height:1.4}
+.ab-mission,.ab-documents {isolation:isolate;position:relative;overflow:hidden}
+.ab-mission {background:#818181;color:#fff;padding:clamp(80px,13vw,210px) 0 0}
+.ab-depth {position:absolute;z-index:-1;inset:-7%;pointer-events:none;transform:perspective(1100px) translate3d(var(--depth-x,0px),var(--depth-y,0px),0) rotateX(var(--depth-rx,0deg)) rotateY(var(--depth-ry,0deg)) scale(1.07);background:radial-gradient(ellipse at 78% 30%,#fff2,transparent 62%),linear-gradient(145deg,#0002,transparent 55%,#fff1)}
+.ab-mission .ab-wrap {position:relative;z-index:1}
+.ab-mission>img {display:block;width:100%;max-height:340px;object-fit:contain;object-position:center bottom;margin:clamp(30px,6vw,88px) auto 0;mix-blend-mode:multiply;opacity:.58}
+.ab-history {--history-stage: 78svh;--history-travel: min(68svh,580px);scroll-margin-top:72px}
+.ab-history-stage {min-height:var(--history-stage);display:grid;align-items:center;padding:64px 0}
+.ab-history-list {padding:0;list-style:none;margin:0}
+.ab-history-list li {display:grid;grid-template-columns:minmax(114px, .52fr) 1fr;gap:clamp(16px,5vw,80px);align-items:center;width:min(100%,1100px);margin:auto;padding:16px 0}
+.ab-history-year {font-size:clamp(40px,8vw,116px);font-weight:700;line-height:1;letter-spacing:-.06em}
+.ab-history-list h3 {margin:0 0 8px}
+.ab-history-list p {margin:0;color:#c5c5c5;font-size:var(--type-control);line-height:1.45}
+.ab-history.enhanced {height:calc(var(--history-stage) + var(--history-travel))}
+.ab-history.enhanced .ab-history-stage {height:var(--history-stage);position:sticky;top:clamp(0px,8svh,80px)}
+.ab-history.enhanced .ab-history-list {position:relative;height:clamp(220px,36vh,360px);touch-action:pan-y}
+.ab-history.enhanced li {position:absolute;inset:0;height:max-content;top:40%;translate:0 -50%;opacity:0;visibility:hidden;transform:translateY(65%);transition:transform .52s cubic-bezier(.22,.64,.28,1),opacity .48s,visibility .52s}
+.ab-history.enhanced li.is-current {visibility:visible;opacity:1;transform:none;z-index:2}
+.ab-history.enhanced li.is-next {visibility:visible;opacity:.42;transform:translateY(clamp(79px,17vh,148px)) scale(.65);z-index:1}
+.ab-history.enhanced li.is-leaving {visibility:visible;opacity:0;transform:translateY(-75%)}
+.ab-history-controls,.ab-doc-controls {display:flex;justify-content:center;gap:10px}
+.ab-history-controls[hidden] {display:none}
+:is(.ab-history-controls,.ab-doc-controls) button {width:40px;height:40px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font-size:18px;cursor:pointer}
+.ab-ecosystem,.ab-documents .ab-wrap {display:grid;align-items:center;grid-template-columns:1.18fr 1fr;gap:clamp(38px,8vw,132px);padding:clamp(64px,11vw,174px) 0}
+.ab-ecosystem ul {list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.ab-ecosystem h3,.ab-ecosystem li p {margin:0}
+.ab-ecosystem li:last-child h3 {color:#007c7c}
+.ab-documents {background:#adfff9;color:#122728}
+.ab-documents .ab-wrap {padding-block:clamp(60px,10vw,150px)}
+.ab-documents a {color:#005b59;text-decoration:underline;text-underline-offset:4px}
+.ab-documents a+a {margin-left:14px}
+.ab-doc-carousel {min-width:0;text-align:center}
+.ab-doc-slides {display:grid;place-items:center;min-height:clamp(290px,35vw,515px);overflow:hidden}
+.ab-doc-slides figure {grid-area:1/1;margin:0;width:min(100%,365px)}
+.ab-doc-slides img {display:block;width:100%;height:clamp(235px,30vw,450px);object-fit:contain}
+.ab-doc-slides figcaption {padding:10px 0;font-size:var(--type-caption)}
+.ab-doc-slides figure.is-entering {animation:ab-doc-in .48s both}
+@keyframes ab-doc-in {from {opacity:0;transform:translateX(var(--doc-direction,24px))}to {opacity:1;transform:none}}
+.ab-awards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;text-align:center;padding:clamp(64px,10vw,145px) 0}
+.ab-awards figure {margin:0}
+.ab-awards img {width:clamp(75px,12vw,155px);height:clamp(90px,14vw,175px);object-fit:contain}
+.ab-awards figcaption {max-width:25ch;margin:24px auto 0;font-size:var(--type-control);line-height:1.45}
+@media(max-width:800px) {
+ .ab-new-stats .ab-wrap {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .ab-new-stats .ab-wrap>div {padding:18px;min-height:140px}
+ .ab-ecosystem,.ab-documents .ab-wrap {grid-template-columns:1fr}
+ .ab-documents a {display:inline-block;margin-bottom:8px}
+ .ab-history-list li {grid-template-columns:clamp(72px,22vw,120px) minmax(0,1fr)}
+ .ab-history-list h3 {font-size:clamp(19px,4.7vw,24px)!important}
+ .ab-history.enhanced li.is-next {transform:translateY(clamp(115px,21vh,150px)) scale(.82)}
+}
+@media(max-width:540px) {
+ .ab-awards {grid-template-columns:1fr;gap:42px}
+ .ab-new-hero {min-height:76svh}
+}
+@media(prefers-reduced-motion:reduce) {
+ .ab-depth {transform:none}
+ .ab-history.enhanced li {transition:none}
+ .ab-doc-slides figure.is-entering {animation:none}
+}
+
+/* Story mockup proportions. Team and the final CTA use their existing layout. */
+.about-redesign :is(.ab-new-hero,.ab-new-stats,.ab-mission,.ab-documents)>.ab-wrap {
+  width:min(1200px,79%);
+}
+.ab-new-hero {
+  min-height:clamp(540px,65vw,982px);
+  padding:88px 0 0;
+}
+.ab-new-hero h1 {max-width:760px}
+.ab-new-hero p {max-width:64ch}
+.ab-new-stats {padding:clamp(24px,3.25vw,49px) 0}
+.ab-new-stats .ab-wrap {gap:clamp(12px,1.65vw,25px)}
+.ab-new-stats .ab-wrap>div {height:100%;min-height:clamp(145px,14.6vw,221px)}
+.ab-mission {padding:clamp(96px,18vw,274px) 0 0}
+.ab-mission>img {width:100%;max-height:none;margin-top:clamp(40px,8vw,121px)}
+.ab-history-stage {position:relative}
+.ab-history.enhanced .ab-history-stage>.ab-wrap {width:min(1110px,72%)}
+.ab-history-list li {grid-template-columns:minmax(114px,.5fr) 1fr}
+.ab-history-controls,.ab-doc-controls {
+  position:absolute;inset:auto 0 10px;width:max-content;margin-inline:auto;opacity:0;
+}
+.ab-history-controls:focus-within,.ab-doc-controls:focus-within {opacity:1}
+.ab-ecosystem.ab-wrap,.ab-awards.ab-wrap {width:min(1272px,84%)}
+.ab-ecosystem {grid-template-columns:minmax(0,1.75fr) minmax(0,.75fr)}
+.ab-documents .ab-wrap {grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:clamp(24px,4vw,62px)}
+.ab-doc-carousel {position:relative}
+.ab-doc-slides {min-height:0}
+.ab-doc-slides img {height:clamp(240px,33.5vw,510px);margin-inline:auto}
+.ab-awards {padding-top:clamp(48px,10vw,151px)}
+@media(max-width:800px) {
+  .about-redesign :is(.ab-new-hero,.ab-new-stats,.ab-mission,.ab-documents)>.ab-wrap,
+  .ab-history.enhanced .ab-history-stage>.ab-wrap,.ab-ecosystem.ab-wrap,.ab-awards.ab-wrap {width:calc(100% - 40px)}
+  .ab-ecosystem,.ab-documents .ab-wrap {grid-template-columns:minmax(0,1fr)}
+  .ab-history-list li {grid-template-columns:clamp(72px,22vw,120px) minmax(0,1fr)}
+}
