@@ -132,7 +132,7 @@
 .ab-doc-carousel {position:relative}
 .ab-doc-slides {min-height:0}
 .ab-doc-slides img {height:clamp(240px,33.5vw,510px);margin-inline:auto}
-.ab-awards {padding-top:clamp(48px,10vw,151px)}
+.ab-awards {padding-top:clamp(48px,10vw,151px);border-bottom:1px solid rgb(25 28 29 / .12)}
 @media(max-width:800px) {
   .about-redesign :is(.ab-new-hero,.ab-new-stats,.ab-mission,.ab-documents)>.ab-wrap,
   .ab-history.enhanced .ab-history-stage>.ab-wrap,.ab-ecosystem.ab-wrap,.ab-awards.ab-wrap {width:calc(100% - 40px)}
