@@ -39,7 +39,7 @@ def team_profiles(people):
 
 
 TEAM = f'''<section class="ab-wrap ab-section ab-team" id="jamoamiz" aria-labelledby="ab-team-title">
-<div class="ab-chapter"><h2 id="ab-team-title">07 / JAMOAMIZ</h2><span class="ab-rule"></span></div>
+<div class="ab-chapter"><h2 id="ab-team-title">Jamoamiz</h2><span class="ab-rule"></span></div>
 {team_profiles(TEAM_MEMBERS)}
 </section>
 '''
@@ -63,14 +63,14 @@ TIMELINE_ITEMS = "".join(
 )
 
 STATS = (
-    ('<circle cx="6" cy="6" r="2.4"/><circle cx="12" cy="6" r="2.6"/><circle cx="18" cy="6" r="2.4"/><path d="M5.8 9.4a4.8 4.8 0 0 0-4.6 4.8v3a1 1 0 0 0 1 1h1.6v2a1 1 0 0 0 1 1h2.5v-3H6a1.8 1.8 0 0 1-1.8-1.8v-2.2a6.5 6.5 0 0 1 2.1-4.8zm12.4 0a4.8 4.8 0 0 1 4.6 4.8v3a1 1 0 0 1-1 1h-1.6v2a1 1 0 0 1-1 1h-2.5v-3H18a1.8 1.8 0 0 0 1.8-1.8v-2.2a6.5 6.5 0 0 0-2.1-4.8zM12 9.6a5.2 5.2 0 0 0-5.2 5.2v2.6a1 1 0 0 0 1 1h1.6v2.8a1 1 0 0 0 1 1h3.2a1 1 0 0 0 1-1v-2.8h1.6a1 1 0 0 0 1-1v-2.6A5.2 5.2 0 0 0 12 9.6z"/>', "1 mln+", "Asaxiy mijozlari"),
-    ('<path d="M7 1a1 1 0 0 1 1 1v2h8V2a1 1 0 1 1 2 0v2h2a2 2 0 0 1 2 2v2H2V6a2 2 0 0 1 2-2h2V2a1 1 0 0 1 1-1zM2 10h20v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm15.7 3.7a1 1 0 0 0-1.4-1.4l-5.1 5.1-2.5-2.5a1 1 0 1 0-1.4 1.4l3.2 3.2a1 1 0 0 0 1.4 0z"/>', "11+ yil", "Elektron tijoratdagi tajriba"),
-    ('<circle cx="12" cy="6" r="5.1"/><path d="M3.2 22.5a1 1 0 0 1-1-1.1 9.9 9.9 0 0 1 19.6 0 1 1 0 0 1-1 1.1z"/>', "6000+", "Asaxiy Invest sarmoyadorlari"),
-    ('<path fill-rule="evenodd" d="M9.7 1.6a.9.9 0 0 1 .4 1.2L6.5 9h11l-3.6-6.2a.9.9 0 1 1 1.6-.9L19.6 9H23a1 1 0 0 1 0 2h-.7l-2.1 9.2a2 2 0 0 1-2 1.5H5.8a2 2 0 0 1-2-1.5L1.7 11H1a1 1 0 0 1 0-2h3.4l4.1-7.1a.9.9 0 0 1 1.2-.3zM7 13a.8.8 0 0 0-.8.8l.5 4.2a.8.8 0 0 0 1.6-.2l-.5-4.1A.8.8 0 0 0 7 13zm5 0a.8.8 0 0 0-.8.8v4.1a.8.8 0 0 0 1.6 0v-4.1a.8.8 0 0 0-.8-.8zm5 0a.8.8 0 0 0-.8.7l-.5 4.1a.8.8 0 0 0 1.6.2l.5-4.2a.8.8 0 0 0-.8-.8z"/>', "15+", "Asaxiy filiallari"),
+    ('202 1063 30 24', '<path d="M205.375 1067.12C205.375 1066.19 205.844 1065.34 206.688 1064.88C207.484 1064.41 208.469 1064.41 209.312 1064.88C210.109 1065.34 210.625 1066.19 210.625 1067.12C210.625 1068.11 210.109 1068.95 209.312 1069.42C208.469 1069.89 207.484 1069.89 206.688 1069.42C205.844 1068.95 205.375 1068.11 205.375 1067.12ZM205 1074.53C204.531 1075.05 204.25 1075.75 204.25 1076.5C204.25 1077.3 204.531 1078 205 1078.52V1074.53ZM211.75 1072.23C210.344 1073.45 209.5 1075.28 209.5 1077.25C209.5 1078.89 210.062 1080.34 211 1081.52V1082.5C211 1083.34 210.297 1084 209.5 1084H206.5C205.656 1084 205 1083.34 205 1082.5V1081.28C203.219 1080.44 202 1078.61 202 1076.5C202 1073.64 204.344 1071.25 207.25 1071.25H208.75C209.875 1071.25 210.906 1071.62 211.75 1072.23ZM223 1082.5V1081.52C223.938 1080.34 224.5 1078.89 224.5 1077.25C224.5 1075.28 223.609 1073.45 222.203 1072.23C223.047 1071.62 224.125 1071.25 225.25 1071.25H226.75C229.609 1071.25 232 1073.64 232 1076.5C232 1078.61 230.734 1080.44 229 1081.28V1082.5C229 1083.34 228.297 1084 227.5 1084H224.5C223.656 1084 223 1083.34 223 1082.5ZM223.375 1067.12C223.375 1066.19 223.844 1065.34 224.688 1064.88C225.484 1064.41 226.469 1064.41 227.312 1064.88C228.109 1065.34 228.625 1066.19 228.625 1067.12C228.625 1068.11 228.109 1068.95 227.312 1069.42C226.469 1069.89 225.484 1069.89 224.688 1069.42C223.844 1068.95 223.375 1068.11 223.375 1067.12ZM229 1074.53V1078.52C229.469 1078 229.75 1077.3 229.75 1076.55C229.75 1075.75 229.469 1075.05 229 1074.53ZM217 1064.5C218.031 1064.5 219.016 1065.11 219.578 1066C220.094 1066.94 220.094 1068.11 219.578 1069C219.016 1069.94 218.031 1070.5 217 1070.5C215.922 1070.5 214.938 1069.94 214.375 1069C213.859 1068.11 213.859 1066.94 214.375 1066C214.938 1065.11 215.922 1064.5 217 1064.5ZM213.25 1077.25C213.25 1078.05 213.531 1078.7 214 1079.27V1075.28C213.531 1075.8 213.25 1076.5 213.25 1077.25ZM220 1075.28V1079.27C220.469 1078.75 220.75 1078.05 220.75 1077.3C220.75 1076.5 220.469 1075.8 220 1075.28ZM223 1077.25C223 1079.36 221.734 1081.19 220 1082.03V1084C220 1084.84 219.297 1085.5 218.5 1085.5H215.5C214.656 1085.5 214 1084.84 214 1084V1082.03C212.219 1081.19 211 1079.36 211 1077.25C211 1074.39 213.344 1072 216.25 1072H217.75C220.609 1072 223 1074.39 223 1077.25Z" fill="black"/>', '1 mln+', 'xizmat ko‘rsatilgan mijozlar'),
+    ('508 1063 30 24', '<path d="M514 1063C514.797 1063 515.5 1063.7 515.5 1064.5V1066H521.5V1064.5C521.5 1063.7 522.156 1063 523 1063C523.797 1063 524.5 1063.7 524.5 1064.5V1066H526.75C527.969 1066 529 1067.03 529 1068.25V1070.5H508V1068.25C508 1067.03 508.984 1066 510.25 1066H512.5V1064.5C512.5 1063.7 513.156 1063 514 1063ZM508 1072H529V1084.75C529 1086.02 527.969 1087 526.75 1087H510.25C508.984 1087 508 1086.02 508 1084.75V1072ZM523.422 1077.3C523.844 1076.88 523.844 1076.17 523.422 1075.75C522.953 1075.28 522.25 1075.28 521.828 1075.75L517.375 1080.2L515.172 1078C514.703 1077.53 514 1077.53 513.578 1078C513.109 1078.42 513.109 1079.12 513.578 1079.55L516.578 1082.55C517 1083.02 517.703 1083.02 518.172 1082.55L523.422 1077.3Z" fill="black"/>', '11+ yil', 'elektron tijoratdagi tajriba'),
+    ('814 1063 30 24', '<path d="M824.5 1075C822.344 1075 820.375 1073.88 819.297 1072C818.219 1070.17 818.219 1067.88 819.297 1066C820.375 1064.17 822.344 1063 824.5 1063C826.609 1063 828.578 1064.17 829.656 1066C830.734 1067.88 830.734 1070.17 829.656 1072C828.578 1073.88 826.609 1075 824.5 1075ZM822.344 1077.25H826.609C831.25 1077.25 835 1081 835 1085.64C835 1086.39 834.344 1087 833.594 1087H815.359C814.609 1087 814 1086.39 814 1085.64C814 1081 817.703 1077.25 822.344 1077.25Z" fill="black"/>', '6000+', 'bizga ishonch bildirgan investorlar'),
+    ('1120 1063 30 24', '<path d="M1131.86 1064.69L1128.02 1072H1138.94L1135.09 1064.69C1134.81 1064.12 1135.05 1063.42 1135.56 1063.14C1136.12 1062.86 1136.83 1063.09 1137.11 1063.61L1141.47 1072H1145.5C1146.3 1072 1147 1072.7 1147 1073.5C1147 1074.34 1146.3 1075 1145.5 1075L1143.06 1084.75C1142.73 1086.06 1141.52 1087 1140.16 1087H1126.84C1125.44 1087 1124.27 1086.06 1123.89 1084.75L1121.5 1075C1120.66 1075 1120 1074.34 1120 1073.5C1120 1072.7 1120.66 1072 1121.5 1072H1125.48L1129.84 1063.61C1130.12 1063.09 1130.83 1062.86 1131.39 1063.14C1131.91 1063.42 1132.14 1064.12 1131.86 1064.69ZM1129 1077.25C1129 1076.88 1128.62 1076.5 1128.25 1076.5C1127.83 1076.5 1127.5 1076.88 1127.5 1077.25V1081.75C1127.5 1082.17 1127.83 1082.5 1128.25 1082.5C1128.62 1082.5 1129 1082.17 1129 1081.75V1077.25ZM1133.5 1076.5C1133.08 1076.5 1132.75 1076.88 1132.75 1077.25V1081.75C1132.75 1082.17 1133.08 1082.5 1133.5 1082.5C1133.88 1082.5 1134.25 1082.17 1134.25 1081.75V1077.25C1134.25 1076.88 1133.88 1076.5 1133.5 1076.5ZM1139.5 1077.25C1139.5 1076.88 1139.12 1076.5 1138.75 1076.5C1138.33 1076.5 1138 1076.88 1138 1077.25V1081.75C1138 1082.17 1138.33 1082.5 1138.75 1082.5C1139.12 1082.5 1139.5 1082.17 1139.5 1081.75V1077.25Z" fill="black"/>', '15+', 'O‘zbekiston bo‘ylab filiallar soni'),
 )
 STAT_CARDS = "".join(
-    f'<div><svg class="ab-stat-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{icon}</svg><strong>{number}</strong><p>{label}</p></div>'
-    for icon, number, label in STATS
+    f'<div><svg class="ab-stat-icon" viewBox="{view_box}" aria-hidden="true" focusable="false">{icon}</svg><strong>{number}</strong><p>{label}</p></div>'
+    for view_box, icon, number, label in STATS
 )
 
 DOCUMENTS = (
@@ -86,13 +86,13 @@ DOCUMENT_SLIDES = "".join(
 ABOUT = f'''<main id="main" class="inner-main about-story about-redesign">
 <section class="ab-new-hero"><div class="ab-wrap">
 <h1>Bir g‘oyadan boshlandi.<br>Siz bilan ulg‘aydi.</h1>
-<p>Onlayn savdodan boshlangan Asaxiy hikoyasi bugun xarid, kitobxonlik va sarmoya kiritish imkoniyatlarini birlashtiradi.</p>
-<a class="btn" href="#boshlanish">Hikoyamiz</a>
+<p>Avval xaridni qulayroq qilishni istadik. Keyin kitoblar bozorini kengaytirdik.<br>Bugun esa ribosiz pul jamg‘arish yo‘lini ochyapmiz.</p>
+<a class="btn" href="/#ilovani-yuklash">Ilovani yuklash</a>
 </div></section>
 <section class="ab-new-stats" aria-label="Asaxiy raqamlarda"><div class="ab-wrap">{STAT_CARDS}</div></section>
 <section class="ab-mission"><div class="ab-depth" aria-hidden="true"></div><div class="ab-wrap">
 <h2>Bugungi hayotni yengillashtirib,<br>ertangi imkoniyatlarni kengaytiramiz.</h2>
-<p>Bizning maqsadimiz — O‘zbekistonning har bir hududida odamlar zamonaviy texnologiyalar va bilimdan bemalol foydalanishi, shu orqali kundalik ishlarini yengillashtirishi va maqsadlariga yaqinlashishi uchun sharoit yaratish.</p>
+<p>Bizning maqsadimiz — har bir odam zamonaviy texnologiya va bilimdan bemalol foydalanishi, shu orqali kundalik ishlarini yengillashtirishi va oldiga qo‘ygan maqsadlariga yaqinlashishi uchun sharoit yaratish.</p>
 </div><img src="/assets/about-mission-portraits.webp" alt="" loading="lazy"></section>
 <section class="ab-history" id="boshlanish" aria-label="Asaxiy tarixi">
 <div class="ab-history-stage"><div class="ab-wrap">
@@ -100,19 +100,19 @@ ABOUT = f'''<main id="main" class="inner-main about-story about-redesign">
 <div class="ab-history-controls" hidden><button type="button" data-history-step="-1" aria-label="Oldingi yil">↑</button><button type="button" data-history-step="1" aria-label="Keyingi yil">↓</button><button type="button" data-history-pause aria-label="Avtomatik almashishni to‘xtatish">Ⅱ</button></div>
 </div></div></section>
 <section class="ab-wrap ab-ecosystem">
-<div><h2>Bir nom ostida.<br>Turli ehtiyojlar uchun.</h2><p>Asaxiy kundalik xarid, kitobxonlik va sarmoya kiritish imkoniyatlarini bir ekotizimga birlashtiradi.</p></div>
-<ul><li><h3>Asaxiy Market</h3><p>Texnika va kundalik xaridlar.</p></li><li><h3>Asaxiy Books</h3><p>Sara kitoblar, tarjima va nashriyot.</p></li><li><h3>Asaxiy Murobaha</h3><p>Mahsulotlarni bo‘lib to‘lash.</p></li><li><h3>Asaxiy Invest</h3><p>Real faoliyatga sarmoya kiritish.</p></li></ul>
+<div><h2>Bir nom ostida.<br>Turli ehtiyojlar uchun.</h2><p>Xarid qilish, o‘rganish, uyga qulaylik yaratish yoki kelajak uchun mablag‘ ajratish. Har bir loyihamizning ortida insonlarning muammolariga yechim mavjud.</p></div>
+<ul><li><h3>Asaxiy Market</h3><p>Texnika va kundalik xaridlar</p></li><li><h3>Asaxiy Books</h3><p>Kitoblar, tarjima va nashriyot</p></li><li><h3>Asaxiy Murobaha</h3><p>Mahsulotlarni bo‘lib to‘lash</p></li><li><h3>Asaxiy Invest</h3><p>Qadriyatlarga asoslangan sarmoya</p></li></ul>
 </section>
 {TEAM}
 <section class="ab-documents"><div class="ab-depth" aria-hidden="true"></div><div class="ab-wrap">
-<div><h2>Huquqiy asos va<br>islom moliyasi tamoyillari</h2><p>Asaxiy Invest O‘zbekiston qonunchiligi asosida kommandit shirkat shaklida faoliyat yuritadi. Investitsiya modelimiz islom moliyasi tamoyillariga asoslanadi.</p></div>
+<div><h2>Huquqiy asos va<br>islom moliyasi tamoyillari</h2><p>Asaxiy Invest O‘zbekiston qonunchiligi va Islom moliyasi tamoyillariga asoslanib faoliyat yuritadi.</p></div>
 <div class="ab-doc-carousel" aria-label="Sertifikat va kompaniya hujjatlari"><div class="ab-doc-slides">{DOCUMENT_SLIDES}</div>
 <div class="ab-doc-controls"><button type="button" data-doc-step="-1" aria-label="Oldingi hujjat">‹</button><button type="button" data-doc-pause aria-label="Slaydlarni to‘xtatish">Ⅱ</button><button type="button" data-doc-step="1" aria-label="Keyingi hujjat">›</button></div>
 </div></div></section>
 <section class="ab-wrap ab-awards" aria-label="Kompaniya yutuqlari">
-<figure><img src="/assets/about-award-cibe.png" alt="" loading="lazy"><figcaption>MDHdagi eng yaxshi islomiy investitsiya platformasi · 2026</figcaption></figure>
-<figure><img src="/assets/about-award-tahsin.png" alt="" loading="lazy"><figcaption>Tahsin · 2019<br>Kitobxonlikni rivojlantirishdagi tashabbus uchun</figcaption></figure>
-<figure><img src="/assets/about-award-shuhrat.png" alt="" loading="lazy"><figcaption>«Shuhrat» medali · 2022<br>Asaxiy hammuassisi Firuz Allayevga topshirilgan</figcaption></figure>
+<figure><img src="/assets/about-award-cibe.png" alt="" loading="lazy"><figcaption>MDH davlatlari orasidagi eng yaxshi islomiy sarmoya platformasi 2026</figcaption></figure>
+<figure><img src="/assets/about-award-tahsin.png" alt="" loading="lazy"><figcaption>Tahsin-2019: Kitobxonlikni rivojlantirishdagi tashabbusi uchun</figcaption></figure>
+<figure><img src="/assets/about-award-shuhrat.png" alt="" loading="lazy"><figcaption>Asaxiy hammuassisi Firuz Allayev Shuhrat medali bilan taqdirlandi.</figcaption></figure>
 </section>
 ''' + '''<section class="ab-wrap ab-final"><span class="ab-kicker">HAR BIR REJANING KEYINGI QADAMI BOR</span><h2>Hikoyamiz davom etadi.<br>Unda <em>sizning rolingiz katta.</em></h2><p>Kimdir bizdan ilk kitobini oldi. Kimdir birinchi sarmoyasini kiritdi. Sizning rejangiz qanday? Keling, uning keyingi qadamini birga boshlaymiz.</p><div><a class="btn" href="/#ilovani-yuklash">Ilovani yuklash ↗</a><a class="btn outline" href="/aloqa/">Biz bilan bog‘lanish</a></div></section>
 </main>'''

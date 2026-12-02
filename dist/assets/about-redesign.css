@@ -20,7 +20,7 @@
 .ab-new-stats .ab-wrap {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .ab-new-stats .ab-wrap>div {background:#fff;border-radius:24px;padding:28px;min-height:180px}
 .ab-new-stats strong {display:block}
-.ab-stat-icon {display:block;width:28px;height:28px;fill:#000}
+.ab-stat-icon {display:block;width:30px;height:24px;fill:#000}
 .ab-new-stats strong {font-size:clamp(24px,2.65vw,40px);letter-spacing:-.04em;margin:12px 0 6px}
 .ab-new-stats p {margin:0;font-size:var(--type-control);line-height:1.4}
 .ab-mission,.ab-documents {isolation:isolate;position:relative;overflow:hidden}
@@ -100,7 +100,7 @@
   width:min(1200px,79%);
 }
 .ab-new-hero h1 {max-width:760px}
-.ab-new-hero p {max-width:64ch}
+.ab-new-hero p {max-width:78ch}
 .ab-new-stats {padding:clamp(24px,3.25vw,49px) 0}
 .ab-new-stats .ab-wrap {gap:clamp(12px,1.65vw,25px)}
 .ab-new-stats .ab-wrap>div {height:100%;min-height:clamp(145px,14.6vw,221px)}
