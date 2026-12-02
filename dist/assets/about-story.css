@@ -11,18 +11,28 @@
   inset:calc(.55em + 4px) auto auto 0;
   width:min(1200px,105vw);
   height:clamp(270px,36vw,540px);
-  transform:translate(-4%, -46%);
+  transform:translate(-16%, -46%);
   background:
-    radial-gradient(ellipse at 4% 50%, #007c7c 0%, #007c7c85 10%, transparent 38%),
-    conic-gradient(from 68deg at 4% 50%, transparent 0deg, #007c7c68 14deg,
+    radial-gradient(ellipse at 16% 50%, #007c7c 0%, #007c7c85 10%, transparent 38%),
+    conic-gradient(from 68deg at 16% 50%, transparent 0deg, #007c7c68 14deg,
       #007c7c9e 22deg, #007c7c68 30deg, transparent 44deg);
-  mask-image:radial-gradient(ellipse 92% 58% at 4% 50%, #000 5%, transparent 100%);
+  mask-image:
+    radial-gradient(ellipse 92% 52% at 16% 50%, #000 5%, transparent 100%),
+    linear-gradient(to right, transparent, #000 16% 74%, transparent);
+  mask-composite:intersect;
   filter:blur(clamp(12px,2vw,30px));
   opacity:.82;
 }
 .ab-new-hero h1,.ab-mission h2,.ab-ecosystem h2,.ab-documents h2 {margin:0 0 24px;letter-spacing:-.04em}
 .ab-new-hero p,.ab-mission p,.ab-ecosystem p,.ab-documents p {max-width:58ch;font-size:var(--type-body);line-height:1.6;margin:0 0 24px}
 .ab-new-hero .btn {background:#fff;color:#131616;border-color:#fff}
+.about-story-page #header {
+  position:fixed;
+  inset:0 0 auto;
+  margin:0;
+  transition:none;
+}
+.about-story-page #header .nav-inner {height:86px}
 .about-story-page #header.over-story-hero:not(.menu-open) {
   background:transparent;color:#fff;box-shadow:none;border:0;backdrop-filter:none;
 }
@@ -36,6 +46,11 @@
 .about-story-page #header.over-story-hero:not(.menu-open) .brand-logo-light {display:block}
 .about-story-page #header.over-story-hero:not(.menu-open) .nav-actions .btn {
   background:#ffffffe8;color:#173d38;border-color:transparent;
+}
+.about-story-page #header:not(.over-story-hero):not(.menu-open) {
+  background:#ffffffef;color:var(--ink);box-shadow:0 1px 0 #0000000d;
+  -webkit-backdrop-filter:blur(25px);
+  backdrop-filter:blur(25px);
 }
 .about-story-page #header.scrolled:not(.over-story-hero) .nav-actions .btn {
   background:#007c7c;color:#fff;border-color:#007c7c;
@@ -54,7 +69,7 @@
 .ab-mission>img {display:block;width:100%;max-height:340px;object-fit:contain;object-position:center bottom;margin:clamp(30px,6vw,88px) auto 0;mix-blend-mode:multiply;opacity:.58}
 .ab-history {--history-stage: 78svh;--history-travel: min(50svh,450px);scroll-margin-top:72px}
 .ab-history-stage {min-height:var(--history-stage);display:grid;align-items:center;padding:64px 0}
-.ab-history-list {padding:0;list-style:none;margin:0}
+.ab-history-list {padding:0;list-style:none;margin:0;caret-color:transparent}
 .ab-history-list li {display:grid;grid-template-columns:minmax(114px, .52fr) 1fr;gap:clamp(16px,5vw,80px);align-items:center;width:min(100%,1100px);margin:auto;padding:16px 0}
 .ab-history-year {font-size:clamp(40px,8vw,116px);font-weight:700;line-height:1;letter-spacing:-.06em}
 .ab-history-list h3 {margin:0 0 8px}
@@ -65,7 +80,7 @@
 .ab-history.enhanced .ab-history-list {--wheel-gap:clamp(90px,16vh,155px);--wheel-scale:.65}
 .ab-history.enhanced .ab-history-list>li {
   position:absolute;left:0;right:0;top:calc(50% + var(--wheel-gap) + 42px);
-  height:max-content;visibility:hidden;opacity:0;caret-color:transparent;
+  height:max-content;visibility:hidden;opacity:0;
   transform:translateY(-50%) scale(.45);
   transition:top .52s cubic-bezier(.22,.64,.28,1),transform .52s,opacity .48s,visibility .52s;
 }
@@ -82,12 +97,20 @@
 .ab-history.enhanced .ab-history-list>li[data-wheel-slot="top"] {top:calc(50% - var(--wheel-gap))}
 .ab-history.enhanced .ab-history-list>li[data-wheel-slot="bottom"] {top:calc(50% + var(--wheel-gap))}
 .ab-history.enhanced .ab-history-list>li[data-wheel-slot="exit-top"] {top:calc(50% - var(--wheel-gap) - 42px)}
+.ab-history.enhanced .ab-history-list>li[data-wheel-entering] {
+  animation:ab-year-in .52s cubic-bezier(.22,.64,.28,1) both;
+}
+.ab-history[data-wheel-direction="backward"] .ab-history-list {--wheel-entry:calc(50% - var(--wheel-gap) - 42px)}
+@keyframes ab-year-in {
+  from {top:var(--wheel-entry,calc(50% + var(--wheel-gap) + 42px));opacity:0;transform:translateY(-50%) scale(.45)}
+}
 .ab-history-controls,.ab-doc-controls {display:flex;justify-content:center;gap:10px}
 .ab-history-controls[hidden] {display:none}
 :is(.ab-history-controls,.ab-doc-controls) button {width:40px;height:40px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font-size:18px;cursor:pointer}
 .ab-ecosystem,.ab-documents .ab-wrap {display:grid;align-items:center;grid-template-columns:1.18fr 1fr;gap:clamp(38px,8vw,132px);padding:clamp(64px,11vw,174px) 0}
 .ab-ecosystem ul {list-style:none;margin:0;padding:0;display:grid;gap:22px}
 .ab-ecosystem h3,.ab-ecosystem li p {margin:0}
+.ab-ecosystem h2 em {color:#007c7c}
 .ab-ecosystem li:last-child h3 {color:#007c7c}
 .ab-documents {background:#adfff9;color:#122728}
 .ab-documents .ab-wrap {padding-block:clamp(60px,10vw,150px)}
@@ -104,13 +127,14 @@
 }
 @keyframes ab-doc-out {
  from {visibility:visible;opacity:1;transform:none}
- to {visibility:hidden;opacity:0;transform:translateX(calc(0px - var(--doc-offset,30px))) scale(.96)}
+ to {visibility:hidden;opacity:0;filter:blur(3px);transform:translateX(calc(0px - var(--doc-offset,30px))) scale(.96)}
 }
 .ab-awards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;text-align:center;padding:clamp(64px,10vw,145px) 0}
 .ab-awards figure {margin:0}
 .ab-awards img {display:block;margin-inline:auto;width:clamp(75px,12vw,155px);height:clamp(90px,14vw,175px);object-fit:contain}
 .ab-awards figcaption {max-width:25ch;margin:24px auto 0;font-size:var(--type-control);line-height:1.45}
 @media(max-width:800px) {
+ .about-story-page #header .nav-inner {height:76px}
  .ab-new-stats .ab-wrap {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .ab-new-stats .ab-wrap>div {padding:18px;min-height:140px}
  .ab-ecosystem,.ab-documents .ab-wrap {grid-template-columns:1fr}
@@ -118,12 +142,15 @@
  .ab-history-list h3 {font-size:clamp(19px,4.7vw,24px)!important}
  .ab-history.enhanced .ab-history-list {--wheel-gap:clamp(100px,18vh,145px);--wheel-scale:.72}
 }
+@media(max-width:600px) {
+ .about-story-page #header .nav-inner {height:64px}
+}
 @media(max-width:540px) {
  .ab-awards {grid-template-columns:1fr;gap:42px}
 }
 @media(prefers-reduced-motion:reduce) {
  .ab-depth {transform:none}
- .ab-history.enhanced .ab-history-list>li {transition:none}
+ .ab-history.enhanced .ab-history-list>li {transition:none;animation:none}
  .ab-doc-slides figure:is(.is-entering,.is-exiting) {animation:none}
 }
 

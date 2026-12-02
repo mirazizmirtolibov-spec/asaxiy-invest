@@ -245,7 +245,9 @@ def save(route,title,body,home=False):
   html=html.replace('class="inner-page"', 'class="inner-page about-story-page"')
   html=html.replace('class="site-header" id="header"', 'class="site-header over-story-hero" id="header"')
   html=html.replace('/assets/city-life.jpg"', '/assets/about-forum-hero.webp"')
-  html=html.replace('</head>', '<link rel="stylesheet" href="/assets/about.css?v=39"><link rel="stylesheet" href="/assets/about-story.css?v=2"><script src="/assets/about-story.js?v=1" defer></script></head>')
+  story_css = hashlib.sha256((D/'assets/about-story.css').read_bytes()).hexdigest()[:12]
+  story_js = hashlib.sha256((D/'assets/about-story.js').read_bytes()).hexdigest()[:12]
+  html=html.replace('</head>', f'<link rel="stylesheet" href="/assets/about.css?v=39"><link rel="stylesheet" href="/assets/about-story.css?v={story_css}"><script src="/assets/about-story.js?v={story_js}" defer></script></head>')
   html=html.replace('Biznes hikoyalari va stock tasvirlar tushuntirish uchun tanlangan; ular haqiqiy hamkorlik yoki natijani tasdiqlamaydi.', 'Ushbu sahifadagi Asaxiy do‘konlari suratlari va tarixiy raqamlar manbalari yuqorida keltirilgan.')
  html=html.replace('href="/ilova/"', 'href="/#ilovani-yuklash"')
  if 'id="kalkulyator"' in html:

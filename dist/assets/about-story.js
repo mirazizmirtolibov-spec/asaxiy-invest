@@ -4,7 +4,12 @@
 
   const header = document.getElementById('header');
   const hero = page.querySelector('.ab-new-hero');
-  const heroContent = hero ? [...hero.querySelectorAll('h1, p, .btn, img, video')] : [];
+  const heroText = [...hero.querySelectorAll('h1, p')].map(element => {
+    const contents = document.createRange();
+    contents.selectNodeContents(element);
+    return contents;
+  });
+  const heroMedia = [...hero.querySelectorAll('.btn, img, video')];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const history = page.querySelector('.ab-history');
   const stage = history.querySelector('.ab-history-stage');
@@ -18,6 +23,7 @@
   const historyControls = history.querySelector('.ab-history-controls');
   const historyPause = history.querySelector('[data-history-pause]');
   let currentYear = 0;
+  let historyWrapped = false;
   let scrollStep;
   const fastScrollSpeed = 1.25;
   const scrollMomentumMs = 120;
@@ -31,18 +37,22 @@
     return (index + years.length) % years.length;
   }
 
-  function showYear(index) {
+  function showYear(index, direction = 1) {
     const next = yearIndex(index);
-    const before = next === 0 ? -1 : next - 1;
+    if (index >= years.length) historyWrapped = true;
+    const before = next === 0 && !historyWrapped ? -1 : yearIndex(next - 1);
     const after = yearIndex(next + 1);
     clearTimeout(leavingTimer);
-    const backwards = next === yearIndex(currentYear - 1);
     const oldSlots = years.flatMap((year, position) =>
       ['top', 'center', 'bottom'].includes(year.dataset.wheelSlot) ? [position] : []
     );
+    const backwards = direction < 0;
     history.dataset.wheelDirection = backwards ? 'backward' : 'forward';
     currentYear = next;
     years.forEach((year, position) => {
+      delete year.dataset.wheelEntering;
+      const entering = position === before || position === next || position === after;
+      if (entering && oldSlots.length && !oldSlots.includes(position)) year.dataset.wheelEntering = '';
       if (position === before) year.dataset.wheelSlot = 'top';
       else if (position === next) year.dataset.wheelSlot = 'center';
       else if (position === after) year.dataset.wheelSlot = 'bottom';
@@ -54,6 +64,7 @@
     leavingTimer = setTimeout(() => {
       years.forEach(year => {
         if (year.dataset.wheelSlot?.startsWith('exit-')) delete year.dataset.wheelSlot;
+        delete year.dataset.wheelEntering;
       });
     }, 550);
   }
@@ -67,16 +78,15 @@
     let changedYear = false;
     const bounds = history.getBoundingClientRect();
     const stageBounds = stage.getBoundingClientRect();
-    historyVisible = stageBounds.top < innerHeight * .68 && stageBounds.bottom > innerHeight * .34;
+    historyVisible = stageBounds.top < innerHeight * .85 && stageBounds.bottom > innerHeight * .15;
     const travel = Math.max(1, bounds.height - stageBounds.height);
     const stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
     const progress = Math.max(0, Math.min(1, (stickyTop - bounds.top) / travel));
     const step = Math.min(scrollSteps, Math.floor(progress * (scrollSteps + 1)));
     if (trackScroll && scrollStep !== undefined && Math.abs(step - scrollStep) === 1) {
       const offset = step - scrollStep;
-      const target = Math.max(0, currentYear + offset);
-      if (target !== currentYear) {
-        showYear(target);
+      if (offset > 0 || currentYear > 0 || historyWrapped) {
+        showYear(currentYear + offset, offset);
         changedYear = true;
       }
     }
@@ -102,7 +112,7 @@
       button.setAttribute('aria-label', historyPaused ? 'Avtomatik almashishni davom ettirish' : 'Avtomatik almashishni to‘xtatish');
     } else {
       const offset = Number(button.dataset.historyStep);
-      if (currentYear > 0 || offset > 0) showYear(currentYear + offset);
+      if (currentYear > 0 || offset > 0 || historyWrapped) showYear(currentYear + offset, offset);
     }
     scheduleHistory();
   });
@@ -116,8 +126,9 @@
     const dx = end.clientX - touchStart.clientX;
     const dy = end.clientY - touchStart.clientY;
     touchStart = undefined;
-    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) && (dx < 0 || currentYear > 0)) {
-      showYear(currentYear + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) && (dx < 0 || currentYear > 0 || historyWrapped)) {
+      const direction = dx < 0 ? 1 : -1;
+      showYear(currentYear + direction, direction);
       scheduleHistory();
     }
   }, { passive: true });
@@ -206,7 +217,8 @@
   function update(now = performance.now()) {
     frame = 0;
     const distance = Math.abs(window.scrollY - lastScrollY);
-    const elapsed = Math.max(8, Math.min(32, now - lastFrameTime));
+    const gap = now - lastFrameTime;
+    const elapsed = gap > 50 ? 16 : Math.max(12, gap);
     if (distance / elapsed > fastScrollSpeed) fastScrollUntil = now + scrollMomentumMs;
     const trackScroll = distance > 0 && now >= fastScrollUntil;
     lastScrollY = window.scrollY;
@@ -214,10 +226,13 @@
     if (header && hero) {
       const bar = header.getBoundingClientRect();
       const overHero = hero.getBoundingClientRect().bottom > bar.top;
-      const overContent = overHero && heroContent.some(element => {
-        const bounds = element.getBoundingClientRect();
-        return bounds.top < bar.bottom && bounds.bottom > bar.top;
-      });
+      const overlapsBar = bounds => bounds.height > 0 && bounds.width > 0 &&
+        bounds.top < bar.bottom && bounds.bottom > bar.top &&
+        bounds.left < bar.right && bounds.right > bar.left;
+      const overContent = overHero && (
+        heroText.some(contents => [...contents.getClientRects()].some(overlapsBar)) ||
+        heroMedia.some(element => overlapsBar(element.getBoundingClientRect()))
+      );
       header.classList.toggle('over-story-hero', overHero);
       header.classList.toggle('over-story-content', overContent);
     }
