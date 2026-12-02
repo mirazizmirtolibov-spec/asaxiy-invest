@@ -101,7 +101,7 @@ ABOUT = f'''<main id="main" class="inner-main about-story about-redesign">
 <div class="ab-history-controls" hidden><button type="button" data-history-step="-1" aria-label="Oldingi yil">↑</button><button type="button" data-history-step="1" aria-label="Keyingi yil">↓</button><button type="button" data-history-pause aria-label="Avtomatik almashishni to‘xtatish">Ⅱ</button></div>
 </div></div></section>
 <section class="ab-wrap ab-ecosystem">
-<div><h2>Bir nom ostida.<br>Turli ehtiyojlar uchun.</h2><p>Xarid qilish, o‘rganish, uyga qulaylik yaratish yoki kelajak uchun mablag‘ ajratish. Har bir loyihamizning ortida insonlarning muammolariga yechim mavjud.</p></div>
+<div><h2>Bir nom ostida.<br>Turli <em>ehtiyojlar</em> uchun.</h2><p>Xarid qilish, o‘rganish, uyga qulaylik yaratish yoki kelajak uchun mablag‘ ajratish. Har bir loyihamizning ortida insonlarning muammolariga yechim mavjud.</p></div>
 <ul><li><h3>Asaxiy Market</h3><p>Texnika va kundalik xaridlar</p></li><li><h3>Asaxiy Books</h3><p>Kitoblar, tarjima va nashriyot</p></li><li><h3>Asaxiy Murobaha</h3><p>Mahsulotlarni bo‘lib to‘lash</p></li><li><h3>Asaxiy Invest</h3><p>Qadriyatlarga asoslangan sarmoya</p></li></ul>
 </section>
 {TEAM}
