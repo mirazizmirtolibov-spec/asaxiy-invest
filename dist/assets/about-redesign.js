@@ -75,8 +75,7 @@
 
   function scheduleHistory() {
     clearTimeout(historyTimer);
-    if (motion.matches || !historyVisible || historyPaused ||
-        document.hidden || scrollYear !== firstGroup - 1) return;
+    if (motion.matches || !historyVisible || historyPaused || document.hidden) return;
     historyTimer = setTimeout(() => {
       if (!historyControls.contains(document.activeElement)) showYear(currentYear + 1);
       scheduleHistory();
