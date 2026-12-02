@@ -2,6 +2,8 @@
   const page = document.querySelector('.about-redesign');
   if (!page) return;
 
+  const header = document.getElementById('header');
+  const hero = page.querySelector('.ab-new-hero');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const history = page.querySelector('.ab-history');
   const stage = history.querySelector('.ab-history-stage');
@@ -153,6 +155,9 @@
   let frame = 0;
   function update() {
     frame = 0;
+    if (header && hero) {
+      header.classList.toggle('over-story-hero', hero.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom);
+    }
     updateHistory();
     depths.forEach(layer => {
       const bounds = layer.parentElement.getBoundingClientRect();

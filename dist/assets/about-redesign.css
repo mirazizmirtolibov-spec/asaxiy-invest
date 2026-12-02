@@ -1,14 +1,21 @@
 #top .about-redesign {padding-top:0!important; overflow:visible}
 .ab-new-hero,.ab-history {background:#000;color:#fff}
-.ab-new-hero {display:grid;align-items:center;min-height:clamp(580px,65vw,982px);padding:112px 0 64px}
+.ab-new-hero {display:grid;align-items:center;min-height:100vh;min-height:100dvh;padding-block:clamp(88px,12vh,130px) clamp(28px,7vh,76px)}
 .ab-new-hero h1,.ab-mission h2,.ab-ecosystem h2,.ab-documents h2 {margin:0 0 24px;letter-spacing:-.04em}
 .ab-new-hero p,.ab-mission p,.ab-ecosystem p,.ab-documents p {max-width:58ch;font-size:var(--type-body);line-height:1.6;margin:0 0 24px}
 .ab-new-hero .btn {background:#fff;color:#131616;border-color:#fff}
-body:has(.about-redesign) .site-header:not(.scrolled) {background:#000;color:#fff}
-body:has(.about-redesign) .site-header:not(.scrolled) .nav-links a,
-body:has(.about-redesign) .site-header:not(.scrolled) .nav-actions .lang {color:#fff}
-body:has(.about-redesign) .site-header:not(.scrolled) .brand-logo-dark {opacity:0}
-body:has(.about-redesign) .site-header:not(.scrolled) .brand-logo-light {opacity:1}
+.about-story-page #header.over-story-hero:not(.menu-open) {
+  background:transparent;color:#fff;box-shadow:none;border:0;backdrop-filter:none;
+}
+.about-story-page #header.over-story-hero:not(.menu-open) :is(.nav-links>a,.lang,.menu-toggle) {color:#fff}
+.about-story-page #header.over-story-hero:not(.menu-open) .brand-logo-dark {display:none}
+.about-story-page #header.over-story-hero:not(.menu-open) .brand-logo-light {display:block}
+.about-story-page #header.over-story-hero:not(.menu-open) .nav-actions .btn {
+  background:#ffffffe8;color:#173d38;border-color:transparent;
+}
+.about-story-page #header.scrolled:not(.over-story-hero) .nav-actions .btn {
+  background:#007c7c;color:#fff;border-color:#007c7c;
+}
 .ab-new-stats {background:#08c4b6;padding:48px 0}
 .ab-new-stats .ab-wrap {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .ab-new-stats .ab-wrap>div {background:#fff;border-radius:24px;padding:28px;min-height:180px}
@@ -72,7 +79,6 @@ body:has(.about-redesign) .site-header:not(.scrolled) .brand-logo-light {opacity
 }
 @media(max-width:540px) {
  .ab-awards {grid-template-columns:1fr;gap:42px}
- .ab-new-hero {min-height:76svh}
 }
 @media(prefers-reduced-motion:reduce) {
  .ab-depth {transform:none}
@@ -83,10 +89,6 @@ body:has(.about-redesign) .site-header:not(.scrolled) .brand-logo-light {opacity
 /* Story mockup proportions. Team and the final CTA use their existing layout. */
 .about-redesign :is(.ab-new-hero,.ab-new-stats,.ab-mission,.ab-documents)>.ab-wrap {
   width:min(1200px,79%);
-}
-.ab-new-hero {
-  min-height:clamp(540px,65vw,982px);
-  padding:88px 0 0;
 }
 .ab-new-hero h1 {max-width:760px}
 .ab-new-hero p {max-width:64ch}
