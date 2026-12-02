@@ -19,6 +19,8 @@
   const historyPause = history.querySelector('[data-history-pause]');
   let currentYear = 0;
   let scrollStep;
+  const fastScrollSpeed = 1.25;
+  const scrollMomentumMs = 120;
   let historyPaused = false;
   let historyVisible = false;
   let leavingTimer;
@@ -205,7 +207,7 @@
     frame = 0;
     const distance = Math.abs(window.scrollY - lastScrollY);
     const elapsed = Math.max(8, Math.min(32, now - lastFrameTime));
-    if (distance / elapsed > 1.25) fastScrollUntil = now + 120;
+    if (distance / elapsed > fastScrollSpeed) fastScrollUntil = now + scrollMomentumMs;
     const trackScroll = distance > 0 && now >= fastScrollUntil;
     lastScrollY = window.scrollY;
     lastFrameTime = now;
