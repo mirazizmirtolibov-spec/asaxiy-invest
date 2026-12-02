@@ -32,17 +32,18 @@
     const backwards = next === oldSlots[0];
     currentYear = next;
     years.forEach((year, position) => {
-      const visible = position === before || position === next || position === after;
-      year.classList.toggle('is-previous', position === before);
-      year.classList.toggle('is-current', position === next);
-      year.classList.toggle('is-next', position === after);
-      year.classList.toggle('is-leaving', !visible && oldSlots.includes(position));
-      year.classList.toggle('is-leaving-down', backwards && !visible && oldSlots.includes(position));
+      if (position === before) year.dataset.wheelSlot = 'top';
+      else if (position === next) year.dataset.wheelSlot = 'center';
+      else if (position === after) year.dataset.wheelSlot = 'bottom';
+      else if (oldSlots.includes(position)) year.dataset.wheelSlot = backwards ? 'exit-bottom' : 'exit-top';
+      else delete year.dataset.wheelSlot;
       if (position === next) year.setAttribute('aria-current', 'step');
       else year.removeAttribute('aria-current');
     });
     leavingTimer = setTimeout(() => {
-      years.forEach(year => year.classList.remove('is-leaving', 'is-leaving-down'));
+      years.forEach(year => {
+        if (year.dataset.wheelSlot?.startsWith('exit-')) delete year.dataset.wheelSlot;
+      });
     }, 550);
   }
 
