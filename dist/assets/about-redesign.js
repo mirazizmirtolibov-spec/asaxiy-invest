@@ -4,6 +4,7 @@
 
   const header = document.getElementById('header');
   const hero = page.querySelector('.ab-new-hero');
+  const heroContent = hero ? [...hero.querySelectorAll('h1, p, .btn, img, video')] : [];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const history = page.querySelector('.ab-history');
   const stage = history.querySelector('.ab-history-stage');
@@ -178,7 +179,14 @@
   function update() {
     frame = 0;
     if (header && hero) {
-      header.classList.toggle('over-story-hero', hero.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom);
+      const bar = header.getBoundingClientRect();
+      const overHero = hero.getBoundingClientRect().bottom > bar.top;
+      const overContent = overHero && heroContent.some(element => {
+        const bounds = element.getBoundingClientRect();
+        return bounds.top < bar.bottom && bounds.bottom > bar.top;
+      });
+      header.classList.toggle('over-story-hero', overHero);
+      header.classList.toggle('over-story-content', overContent);
     }
     updateHistory();
     scheduleHistory();
