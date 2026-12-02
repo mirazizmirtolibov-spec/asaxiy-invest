@@ -17,20 +17,31 @@
   let leavingTimer;
   const firstGroup = 3;
 
+  function yearIndex(index) {
+    return (index + years.length) % years.length;
+  }
+
   function showYear(index) {
-    const next = (index + years.length) % years.length;
+    const next = yearIndex(index);
+    const before = yearIndex(next - 1);
+    const after = yearIndex(next + 1);
     clearTimeout(leavingTimer);
-    const previous = currentYear;
+    const oldSlots = [yearIndex(currentYear - 1), currentYear, yearIndex(currentYear + 1)];
+    const backwards = next === oldSlots[0];
     currentYear = next;
     years.forEach((year, position) => {
+      const visible = position === before || position === next || position === after;
+      year.classList.toggle('is-previous', position === before);
       year.classList.toggle('is-current', position === next);
-      year.classList.toggle('is-next', position === (next + 1) % years.length);
-      year.classList.toggle('is-leaving', position === previous && position !== next &&
-        position !== (next + 1) % years.length);
+      year.classList.toggle('is-next', position === after);
+      year.classList.toggle('is-leaving', !visible && oldSlots.includes(position));
+      year.classList.toggle('is-leaving-down', backwards && !visible && oldSlots.includes(position));
       if (position === next) year.setAttribute('aria-current', 'step');
       else year.removeAttribute('aria-current');
     });
-    leavingTimer = setTimeout(() => years[previous].classList.remove('is-leaving'), 550);
+    leavingTimer = setTimeout(() => {
+      years.forEach(year => year.classList.remove('is-leaving', 'is-leaving-down'));
+    }, 550);
   }
 
   history.classList.add('enhanced');

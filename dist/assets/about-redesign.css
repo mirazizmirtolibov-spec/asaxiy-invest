@@ -31,10 +31,14 @@ body:has(.about-redesign) .site-header:not(.scrolled) .brand-logo-light {opacity
 .ab-history.enhanced {height:calc(var(--history-stage) + var(--history-travel))}
 .ab-history.enhanced .ab-history-stage {height:var(--history-stage);position:sticky;top:clamp(0px,8svh,80px)}
 .ab-history.enhanced .ab-history-list {position:relative;height:clamp(220px,36vh,360px);touch-action:pan-y}
-.ab-history.enhanced li {position:absolute;inset:0;height:max-content;top:40%;translate:0 -50%;opacity:0;visibility:hidden;transform:translateY(65%);transition:transform .52s cubic-bezier(.22,.64,.28,1),opacity .48s,visibility .52s}
+.ab-history.enhanced li {position:absolute;inset:0;height:max-content;top:40%;translate:0 -50%;opacity:0;visibility:hidden;transform:translateY(65%);transition:transform .52s cubic-bezier(.22,.64,.28,1),opacity .48s,filter .48s,visibility .52s}
 .ab-history.enhanced li.is-current {visibility:visible;opacity:1;transform:none;z-index:2}
-.ab-history.enhanced li.is-next {visibility:visible;opacity:.42;transform:translateY(clamp(79px,17vh,148px)) scale(.65);z-index:1}
-.ab-history.enhanced li.is-leaving {visibility:visible;opacity:0;transform:translateY(-75%)}
+.ab-history.enhanced .ab-history-list {--wheel-gap:clamp(90px,16vh,155px);--wheel-scale:.65}
+.ab-history.enhanced li:is(.is-previous,.is-next) {visibility:visible;opacity:.48;filter:blur(1.35px);z-index:1}
+.ab-history.enhanced li.is-previous {transform:translateY(calc(-1 * var(--wheel-gap))) scale(var(--wheel-scale))}
+.ab-history.enhanced li.is-next {transform:translateY(var(--wheel-gap)) scale(var(--wheel-scale))}
+.ab-history.enhanced li.is-leaving {visibility:visible;opacity:0;transform:translateY(calc(-1.75 * var(--wheel-gap))) scale(.45)}
+.ab-history.enhanced li.is-leaving-down {transform:translateY(calc(1.75 * var(--wheel-gap))) scale(.45)}
 .ab-history-controls,.ab-doc-controls {display:flex;justify-content:center;gap:10px}
 .ab-history-controls[hidden] {display:none}
 :is(.ab-history-controls,.ab-doc-controls) button {width:40px;height:40px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font-size:18px;cursor:pointer}
@@ -64,7 +68,7 @@ body:has(.about-redesign) .site-header:not(.scrolled) .brand-logo-light {opacity
  .ab-documents a {display:inline-block;margin-bottom:8px}
  .ab-history-list li {grid-template-columns:clamp(72px,22vw,120px) minmax(0,1fr)}
  .ab-history-list h3 {font-size:clamp(19px,4.7vw,24px)!important}
- .ab-history.enhanced li.is-next {transform:translateY(clamp(115px,21vh,150px)) scale(.82)}
+ .ab-history.enhanced .ab-history-list {--wheel-gap:clamp(100px,18vh,145px);--wheel-scale:.72}
 }
 @media(max-width:540px) {
  .ab-awards {grid-template-columns:1fr;gap:42px}

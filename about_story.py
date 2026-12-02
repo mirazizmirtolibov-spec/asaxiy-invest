@@ -46,17 +46,15 @@ TEAM = f'''<section class="ab-wrap ab-section ab-team" id="jamoamiz" aria-labell
 
 
 MILESTONES = (
-    ("2014", "$400 bilan boshlandi", "Firuz Allayev va Eldor G‘afurov Asaxiyga asos soldi."),
-    ("2015", "Asaxiy rasman ochildi", "6-yanvar kuni Asaxiy.uz internet-do‘koni ishga tushdi."),
-    ("2017", "Savdo hududlarga kengaydi", "Navoiyda do‘kon ochildi va tarmoq boshqa hududlarga kengaydi."),
-    ("2018", "Asaxiy Books tashkil etildi", "Loyiha ilk kitobini nashr qildi."),
+    ("2015", "Asaxiy rasman ochildi", "6-yanvar kuni Asaxiy internet-do‘koni rasman ishga tushirildi."),
+    ("2017", "Birinchi filiallar ish boshladi", "Navoiyda do‘kon ochildi. Keyinchalik tarmoq qariyb 10 ta viloyatga yoyildi."),
+    ("2018", "Asaxiy Books tashkil etildi", "Loyiha doirasida ilk kitob o‘zbek tiliga tarjima qilindi."),
     ("2020", "Mobil ilovalar yaratildi", "Asaxiy Market va Asaxiy Books ilovalari ishlab chiqildi."),
-    ("2021", "Murobaha va ilk sarmoya", "Asaxiy Murobaha ishga tushdi. Asaxiy Invest modeliga ilk investordan $10 ming jalb qilindi."),
-    ("2022", "El-yurt ishonchi dasturi boshlandi", "Talabalar va yoshlarga chegirmali xarid dasturi e’lon qilindi. Murobaha $1,1 mln sarmoya jalb qildi."),
-    ("2023", "Books hamkorligi va Market reyestri", "Asaxiy Books Xalq banki bilan hamkorlik shartnomasini imzoladi. Market elektron savdo maydonchalari reyestriga kiritildi."),
-    ("2024", "Kitob savdosi va Murobaha ko‘lami oshdi", "2,5 mln dan ortiq kitob sotilgani qayd etildi. Murobaha portfeli $5,2 mln ga yetdi."),
-    ("2025", "Asaxiy Plus, Pro va Invest", "Plus obunasi taqdim etildi. Asaxiy Pro e’lon qilindi va Asaxiy Invest keng jamoatchilikka ochildi."),
-    ("2026", "Asaxiy Invest mintaqaviy e’tirof oldi", "Kompaniya $10 mln ga baholandi va MDHdagi eng yaxshi islomiy investitsiya platformasi deb e’tirof etildi."),
+    ("2021", "Murobaha va ilk sarmoya", "Asaxiy Murobaha loyihasi ishga tushdi. Asaxiy Invest loyihasi test rejimida ish boshlab, birinchi 10 ming dollar sarmoya jalb qilindi."),
+    ("2022", "El-yurt ishonchi dasturi boshlandi", "20-may kuni talaba va yoshlar uchun chegirmali xarid dasturi e’lon qilindi. Murobaha qo‘shimcha 1,1 mln dollar sarmoya jalb qildi."),
+    ("2024", "Kitob savdosi va Murobaha hajmi oshdi", "Asaxiy tarixida 2,5 mln dan ortiq kitob sotilgani qayd etildi. Murobaha portfeli 5,2 mln dollarga yetdi."),
+    ("2025", "Asaxiy Plus, Pro va Invest", "Plus yetkazib berish, xarid imtiyozlari va raqamli kitoblarni birlashtirdi. Pro professional adabiyotlar yo‘nalishini kengaytirdi. Invest keng jamoatchilikka ochildi."),
+    ("2026", "Asaxiy Invest $10 mln bahoga yetdi", "Qo‘shimcha 100 ming dollar sarmoya jalb qilingach, kompaniya 10 mln dollarga baholandi. Shu yili AlHuda CIBE Asaxiy Invest’ni MDHdagi eng yaxshi islomiy investitsiya platformasi deb e’tirof etdi."),
 )
 
 TIMELINE_ITEMS = "".join(
