@@ -65,13 +65,13 @@ TIMELINE_ITEMS = "".join(
 )
 
 STATS = (
-    ("♟", "1 mln+", "Asaxiy mijozlari"),
-    ("◷", "11+ yil", "Elektron tijoratdagi tajriba"),
-    ("♙", "6000+", "Asaxiy Invest sarmoyadorlari"),
-    ("▣", "15+", "Asaxiy filiallari"),
+    ('<circle cx="6" cy="6" r="2.4"/><circle cx="12" cy="6" r="2.6"/><circle cx="18" cy="6" r="2.4"/><path d="M5.8 9.4a4.8 4.8 0 0 0-4.6 4.8v3a1 1 0 0 0 1 1h1.6v2a1 1 0 0 0 1 1h2.5v-3H6a1.8 1.8 0 0 1-1.8-1.8v-2.2a6.5 6.5 0 0 1 2.1-4.8zm12.4 0a4.8 4.8 0 0 1 4.6 4.8v3a1 1 0 0 1-1 1h-1.6v2a1 1 0 0 1-1 1h-2.5v-3H18a1.8 1.8 0 0 0 1.8-1.8v-2.2a6.5 6.5 0 0 0-2.1-4.8zM12 9.6a5.2 5.2 0 0 0-5.2 5.2v2.6a1 1 0 0 0 1 1h1.6v2.8a1 1 0 0 0 1 1h3.2a1 1 0 0 0 1-1v-2.8h1.6a1 1 0 0 0 1-1v-2.6A5.2 5.2 0 0 0 12 9.6z"/>', "1 mln+", "Asaxiy mijozlari"),
+    ('<path d="M7 1a1 1 0 0 1 1 1v2h8V2a1 1 0 1 1 2 0v2h2a2 2 0 0 1 2 2v2H2V6a2 2 0 0 1 2-2h2V2a1 1 0 0 1 1-1zM2 10h20v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm15.7 3.7a1 1 0 0 0-1.4-1.4l-5.1 5.1-2.5-2.5a1 1 0 1 0-1.4 1.4l3.2 3.2a1 1 0 0 0 1.4 0z"/>', "11+ yil", "Elektron tijoratdagi tajriba"),
+    ('<circle cx="12" cy="6" r="5.1"/><path d="M3.2 22.5a1 1 0 0 1-1-1.1 9.9 9.9 0 0 1 19.6 0 1 1 0 0 1-1 1.1z"/>', "6000+", "Asaxiy Invest sarmoyadorlari"),
+    ('<path fill-rule="evenodd" d="M9.7 1.6a.9.9 0 0 1 .4 1.2L6.5 9h11l-3.6-6.2a.9.9 0 1 1 1.6-.9L19.6 9H23a1 1 0 0 1 0 2h-.7l-2.1 9.2a2 2 0 0 1-2 1.5H5.8a2 2 0 0 1-2-1.5L1.7 11H1a1 1 0 0 1 0-2h3.4l4.1-7.1a.9.9 0 0 1 1.2-.3zM7 13a.8.8 0 0 0-.8.8l.5 4.2a.8.8 0 0 0 1.6-.2l-.5-4.1A.8.8 0 0 0 7 13zm5 0a.8.8 0 0 0-.8.8v4.1a.8.8 0 0 0 1.6 0v-4.1a.8.8 0 0 0-.8-.8zm5 0a.8.8 0 0 0-.8.7l-.5 4.1a.8.8 0 0 0 1.6.2l.5-4.2a.8.8 0 0 0-.8-.8z"/>', "15+", "Asaxiy filiallari"),
 )
 STAT_CARDS = "".join(
-    f'<div><span aria-hidden="true">{icon}</span><strong>{number}</strong><p>{label}</p></div>'
+    f'<div><svg class="ab-stat-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{icon}</svg><strong>{number}</strong><p>{label}</p></div>'
     for icon, number, label in STATS
 )
 

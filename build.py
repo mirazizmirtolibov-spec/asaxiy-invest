@@ -243,7 +243,7 @@ def save(route,title,body,home=False):
   html = html.replace('href="#kalkulyator"', 'href="/#kalkulyator"')
  if route=='biz-haqimizda':
   html=html.replace('/assets/city-life.jpg"', '/assets/about-forum-hero.webp"')
-  html=html.replace('</head>', '<link rel="stylesheet" href="/assets/about.css?v=39"><link rel="stylesheet" href="/assets/about-redesign.css?v=3"><script src="/assets/about-redesign.js?v=1" defer></script></head>')
+  html=html.replace('</head>', '<link rel="stylesheet" href="/assets/about.css?v=39"><link rel="stylesheet" href="/assets/about-redesign.css?v=4"><script src="/assets/about-redesign.js?v=1" defer></script></head>')
   html=html.replace('Biznes hikoyalari va stock tasvirlar tushuntirish uchun tanlangan; ular haqiqiy hamkorlik yoki natijani tasdiqlamaydi.', 'Ushbu sahifadagi Asaxiy do‘konlari suratlari va tarixiy raqamlar manbalari yuqorida keltirilgan.')
  html=html.replace('href="/ilova/"', 'href="/#ilovani-yuklash"')
  if 'id="kalkulyator"' in html:
