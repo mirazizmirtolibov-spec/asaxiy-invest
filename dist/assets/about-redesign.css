@@ -67,15 +67,21 @@
 .ab-ecosystem li:last-child h3 {color:#007c7c}
 .ab-documents {background:#adfff9;color:#122728}
 .ab-documents .ab-wrap {padding-block:clamp(60px,10vw,150px)}
-.ab-documents a {color:#005b59;text-decoration:underline;text-underline-offset:4px}
-.ab-documents a+a {margin-left:14px}
 .ab-doc-carousel {min-width:0;text-align:center}
 .ab-doc-slides {display:grid;place-items:center;min-height:clamp(290px,35vw,515px);overflow:hidden}
-.ab-doc-slides figure {grid-area:1/1;margin:0;width:min(100%,365px)}
+.ab-doc-slides figure {grid-area:1/1;margin:0;width:min(100%,365px);visibility:hidden;opacity:0}
 .ab-doc-slides img {display:block;width:100%;height:clamp(235px,30vw,450px);object-fit:contain}
-.ab-doc-slides figcaption {padding:10px 0;font-size:var(--type-caption)}
-.ab-doc-slides figure.is-entering {animation:ab-doc-in .48s both}
-@keyframes ab-doc-in {from {opacity:0;transform:translateX(var(--doc-direction,24px))}to {opacity:1;transform:none}}
+.ab-doc-slides figure.is-active {visibility:visible;opacity:1;z-index:1}
+.ab-doc-slides figure.is-entering {animation:ab-doc-in .74s cubic-bezier(.2,.65,.27,1) both}
+.ab-doc-slides figure.is-exiting {animation:ab-doc-out .62s cubic-bezier(.42,0,.62,1) both}
+@keyframes ab-doc-in {
+ from {opacity:0;transform:translateX(var(--doc-offset,30px)) scale(.96)}
+ to {opacity:1;transform:none}
+}
+@keyframes ab-doc-out {
+ from {visibility:visible;opacity:1;transform:none}
+ to {visibility:hidden;opacity:0;transform:translateX(calc(0px - var(--doc-offset,30px))) scale(.96)}
+}
 .ab-awards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;text-align:center;padding:clamp(64px,10vw,145px) 0}
 .ab-awards figure {margin:0}
 .ab-awards img {display:block;margin-inline:auto;width:clamp(75px,12vw,155px);height:clamp(90px,14vw,175px);object-fit:contain}
@@ -84,7 +90,6 @@
  .ab-new-stats .ab-wrap {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .ab-new-stats .ab-wrap>div {padding:18px;min-height:140px}
  .ab-ecosystem,.ab-documents .ab-wrap {grid-template-columns:1fr}
- .ab-documents a {display:inline-block;margin-bottom:8px}
  .ab-history-list li {grid-template-columns:clamp(72px,22vw,120px) minmax(0,1fr)}
  .ab-history-list h3 {font-size:clamp(19px,4.7vw,24px)!important}
  .ab-history.enhanced .ab-history-list {--wheel-gap:clamp(100px,18vh,145px);--wheel-scale:.72}
@@ -95,7 +100,7 @@
 @media(prefers-reduced-motion:reduce) {
  .ab-depth {transform:none}
  .ab-history.enhanced .ab-history-list>li {transition:none}
- .ab-doc-slides figure.is-entering {animation:none}
+ .ab-doc-slides figure:is(.is-entering,.is-exiting) {animation:none}
 }
 
 /* Story mockup proportions. Team and the final CTA use their existing layout. */

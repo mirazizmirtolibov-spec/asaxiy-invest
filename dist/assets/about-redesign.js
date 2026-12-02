@@ -122,13 +122,16 @@
   let slideTimer;
 
   function showDocument(direction) {
-    slides[documentIndex].hidden = true;
-    slides[documentIndex].classList.remove('is-entering');
+    const outgoing = slides[documentIndex];
     documentIndex = (documentIndex + direction + slides.length) % slides.length;
-    const slide = slides[documentIndex];
-    slide.style.setProperty('--doc-direction', direction > 0 ? '24px' : '-24px');
-    slide.hidden = false;
-    slide.classList.add('is-entering');
+    const incoming = slides[documentIndex];
+    carousel.style.setProperty('--doc-offset', direction > 0 ? '30px' : '-30px');
+    slides.forEach(slide => slide.classList.remove('is-entering', 'is-exiting'));
+    outgoing.classList.remove('is-active');
+    outgoing.classList.add('is-exiting');
+    outgoing.setAttribute('aria-hidden', 'true');
+    incoming.removeAttribute('aria-hidden');
+    incoming.classList.add('is-active', 'is-entering');
   }
   function scheduleDocument() {
     clearInterval(slideTimer);

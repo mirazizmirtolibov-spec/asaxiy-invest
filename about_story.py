@@ -74,13 +74,14 @@ STAT_CARDS = "".join(
 )
 
 DOCUMENTS = (
-    ("mezon-certificate.webp", "Islom moliyasiga muvofiqlik sertifikati", "https://asaxiyinvest.com/uz/shariah"),
-    ("about-state-registration.webp", "Davlat ro‘yxatidan o‘tganlik guvohnomasi", "/assets/about-state-registration.pdf"),
-    ("about-tax-registration.webp", "Soliq to‘lovchi guvohnomasi", "/assets/about-tax-registration.pdf"),
+    ("mezon-certificate.webp", "Islom moliyasiga muvofiqlik sertifikati"),
+    ("about-state-registration.webp", "Davlat ro‘yxatidan o‘tganlik guvohnomasi"),
+    ("about-tax-registration.webp", "Soliq to‘lovchi guvohnomasi"),
 )
 DOCUMENT_SLIDES = "".join(
-    f'<figure{" hidden" if index else ""}><a href="{url}" target="_blank" rel="noopener"><img src="/assets/{image}" alt="{label}" decoding="async"></a></figure>'
-    for index, (image, label, url) in enumerate(DOCUMENTS)
+    ('<figure aria-hidden="true">' if index else '<figure class="is-active">') +
+    f'<img src="/assets/{image}" alt="{label}" decoding="async"></figure>'
+    for index, (image, label) in enumerate(DOCUMENTS)
 )
 
 ABOUT = f'''<main id="main" class="inner-main about-story about-redesign">
