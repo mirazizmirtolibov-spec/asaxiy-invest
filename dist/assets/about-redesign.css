@@ -55,7 +55,7 @@ body:has(.about-redesign) .site-header:not(.scrolled) .brand-logo-light {opacity
 @keyframes ab-doc-in {from {opacity:0;transform:translateX(var(--doc-direction,24px))}to {opacity:1;transform:none}}
 .ab-awards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;text-align:center;padding:clamp(64px,10vw,145px) 0}
 .ab-awards figure {margin:0}
-.ab-awards img {width:clamp(75px,12vw,155px);height:clamp(90px,14vw,175px);object-fit:contain}
+.ab-awards img {display:block;margin-inline:auto;width:clamp(75px,12vw,155px);height:clamp(90px,14vw,175px);object-fit:contain}
 .ab-awards figcaption {max-width:25ch;margin:24px auto 0;font-size:var(--type-control);line-height:1.45}
 @media(max-width:800px) {
  .ab-new-stats .ab-wrap {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
