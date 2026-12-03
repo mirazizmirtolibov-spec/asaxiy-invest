@@ -68,9 +68,14 @@ STATS = (
     ('814 1063 30 24', '<path d="M824.5 1075C822.344 1075 820.375 1073.88 819.297 1072C818.219 1070.17 818.219 1067.88 819.297 1066C820.375 1064.17 822.344 1063 824.5 1063C826.609 1063 828.578 1064.17 829.656 1066C830.734 1067.88 830.734 1070.17 829.656 1072C828.578 1073.88 826.609 1075 824.5 1075ZM822.344 1077.25H826.609C831.25 1077.25 835 1081 835 1085.64C835 1086.39 834.344 1087 833.594 1087H815.359C814.609 1087 814 1086.39 814 1085.64C814 1081 817.703 1077.25 822.344 1077.25Z" fill="black"/>', '6000+', 'bizga ishonch bildirgan investorlar'),
     ('1120 1063 30 24', '<path d="M1131.86 1064.69L1128.02 1072H1138.94L1135.09 1064.69C1134.81 1064.12 1135.05 1063.42 1135.56 1063.14C1136.12 1062.86 1136.83 1063.09 1137.11 1063.61L1141.47 1072H1145.5C1146.3 1072 1147 1072.7 1147 1073.5C1147 1074.34 1146.3 1075 1145.5 1075L1143.06 1084.75C1142.73 1086.06 1141.52 1087 1140.16 1087H1126.84C1125.44 1087 1124.27 1086.06 1123.89 1084.75L1121.5 1075C1120.66 1075 1120 1074.34 1120 1073.5C1120 1072.7 1120.66 1072 1121.5 1072H1125.48L1129.84 1063.61C1130.12 1063.09 1130.83 1062.86 1131.39 1063.14C1131.91 1063.42 1132.14 1064.12 1131.86 1064.69ZM1129 1077.25C1129 1076.88 1128.62 1076.5 1128.25 1076.5C1127.83 1076.5 1127.5 1076.88 1127.5 1077.25V1081.75C1127.5 1082.17 1127.83 1082.5 1128.25 1082.5C1128.62 1082.5 1129 1082.17 1129 1081.75V1077.25ZM1133.5 1076.5C1133.08 1076.5 1132.75 1076.88 1132.75 1077.25V1081.75C1132.75 1082.17 1133.08 1082.5 1133.5 1082.5C1133.88 1082.5 1134.25 1082.17 1134.25 1081.75V1077.25C1134.25 1076.88 1133.88 1076.5 1133.5 1076.5ZM1139.5 1077.25C1139.5 1076.88 1139.12 1076.5 1138.75 1076.5C1138.33 1076.5 1138 1076.88 1138 1077.25V1081.75C1138 1082.17 1138.33 1082.5 1138.75 1082.5C1139.12 1082.5 1139.5 1082.17 1139.5 1081.75V1077.25Z" fill="black"/>', '15+', 'O‘zbekiston bo‘ylab filiallar soni'),
 )
-STAT_CARDS = "".join(
-    f'<div><svg class="ab-stat-icon" viewBox="{view_box}" aria-hidden="true" focusable="false">{icon}</svg><strong>{number}</strong><p>{label}</p></div>'
-    for view_box, icon, number, label in STATS
+STAT_ITEMS = "".join(
+    f'<div><svg class="ab-stat-icon" viewBox="{view_box}" aria-hidden="true" focusable="false">'
+    f'<defs><linearGradient id="ab-stat-metal-{index}" x2="1" y2="1">'
+    '<stop stop-color="#e8edf4"/><stop offset=".36" stop-color="#8a98ab"/>'
+    '<stop offset=".64" stop-color="#d5dde7"/><stop offset="1" stop-color="#5c6c7f"/>'
+    f'</linearGradient></defs><g fill="url(#ab-stat-metal-{index})">{icon}</g></svg>'
+    f'<strong>{number}</strong><p>{label}</p></div>'
+    for index, (view_box, icon, number, label) in enumerate(STATS)
 )
 
 DOCUMENTS = (
@@ -90,7 +95,6 @@ ABOUT = f'''<main id="main" class="inner-main about-story about-redesign">
 <p>Avval xaridni qulayroq qilishni istadik. Keyin kitoblar bozorini kengaytirdik.<br>Bugun esa ribosiz pul jamg‘arish yo‘lini ochyapmiz.</p>
 <a class="btn" href="/#ilovani-yuklash">Ilovani yuklash</a>
 </div></section>
-<section class="ab-new-stats" aria-label="Asaxiy raqamlarda"><div class="ab-wrap">{STAT_CARDS}</div></section>
 <section class="ab-mission"><div class="ab-depth" aria-hidden="true"></div><div class="ab-wrap">
 <h2>Bugungi hayotni yengillashtirib,<br>ertangi imkoniyatlarni kengaytiramiz.</h2>
 <p>Bizning maqsadimiz — har bir odam zamonaviy texnologiya va bilimdan bemalol foydalanishi, shu orqali kundalik ishlarini yengillashtirishi va oldiga qo‘ygan maqsadlariga yaqinlashishi uchun sharoit yaratish.</p>
@@ -100,6 +104,7 @@ ABOUT = f'''<main id="main" class="inner-main about-story about-redesign">
 <ol class="ab-history-list">{TIMELINE_ITEMS}</ol>
 <div class="ab-history-controls" hidden><button type="button" data-history-step="-1" aria-label="Oldingi yil">↑</button><button type="button" data-history-step="1" aria-label="Keyingi yil">↓</button><button type="button" data-history-pause aria-label="Avtomatik almashishni to‘xtatish">Ⅱ</button></div>
 </div></div></section>
+<section class="ab-new-stats" aria-label="Asaxiy raqamlarda"><div class="ab-wrap">{STAT_ITEMS}</div></section>
 <section class="ab-wrap ab-ecosystem">
 <div><h2>Bir nom ostida.<br>Turli <em>ehtiyojlar</em> uchun.</h2><p>Xarid qilish, o‘rganish, uyga qulaylik yaratish yoki kelajak uchun mablag‘ ajratish. Har bir loyihamizning ortida insonlarning muammolariga yechim mavjud.</p></div>
 <ul><li><h3>Asaxiy Market</h3><p>Texnika va kundalik xaridlar</p></li><li><h3>Asaxiy Books</h3><p>Kitoblar, tarjima va nashriyot</p></li><li><h3>Asaxiy Murobaha</h3><p>Mahsulotlarni bo‘lib to‘lash</p></li><li><h3>Asaxiy Invest</h3><p>Qadriyatlarga asoslangan sarmoya</p></li></ul>

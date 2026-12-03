@@ -32,7 +32,7 @@
   let historyVisible = false;
   let leavingTimer;
   let historyTimer;
-  const scrollSteps = 3;
+  const scrollStops = years.length;
 
   function yearIndex(index) {
     return (index + years.length) % years.length;
@@ -70,6 +70,7 @@
     }, 550);
   }
 
+  history.style.setProperty('--history-scroll-stops', scrollStops);
   history.classList.add('enhanced');
   historyControls.hidden = false;
   showYear(0);
@@ -83,7 +84,7 @@
     const travel = bounds.height - stageBounds.height;
     const stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
     const progress = travel > 1 ? Math.max(0, Math.min(1, (stickyTop - bounds.top) / travel)) : 0;
-    const step = Math.min(scrollSteps, Math.floor(progress * (scrollSteps + 1)));
+    const step = Math.min(scrollStops - 1, Math.floor(progress * scrollStops));
     if (trackScroll && scrollStep !== undefined && Math.abs(step - scrollStep) === 1) {
       const offset = step - scrollStep;
       if (offset > 0 || currentYear > 0 || historyWrapped) {
