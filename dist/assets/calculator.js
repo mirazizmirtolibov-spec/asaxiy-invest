@@ -91,7 +91,7 @@ function render(){
  }
  chart.replaceChildren();
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 520 190');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
- const shortTermMagnification=5.25;
+ const shortTermMagnification=1.6;
  const progressToUnscaledTerm=Math.max(0,months-12)/(60-12);
  const magnification=Math.max(1,shortTermMagnification/(1+(shortTermMagnification-1)*progressToUnscaledTerm));
  const visualProfit=result.profit*magnification;
