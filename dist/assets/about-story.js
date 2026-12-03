@@ -10,7 +10,6 @@
     return contents;
   });
   const heroMedia = [...hero.querySelectorAll('.btn, img, video')];
-  const touchViewport = matchMedia('(max-width: 800px) and (pointer: coarse)');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const history = page.querySelector('.ab-history');
   const stage = history.querySelector('.ab-history-stage');
@@ -26,8 +25,6 @@
   let currentYear = 0;
   let historyWrapped = false;
   let scrollStep;
-  const fastScrollSpeed = 1.25;
-  const scrollMomentumMs = 120;
   let historyPaused = false;
   let historyVisible = false;
   let leavingTimer;
@@ -75,30 +72,30 @@
   historyControls.hidden = false;
   showYear(0);
 
-  function historyPosition(stageBounds = stage.getBoundingClientRect()) {
-    const bounds = history.getBoundingClientRect();
-    const travel = bounds.height - stageBounds.height;
-    const stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
-    const offset = stickyTop - bounds.top;
-    const progress = travel > 1 ? Math.max(0, Math.min(1, offset / travel)) : 0;
-    const step = Math.min(scrollStops - 1, Math.floor(progress * scrollStops));
-    return { offset, travel, step };
-  }
-
-  function updateHistory(trackScroll) {
+  function updateHistory(scrolled) {
     const wasVisible = historyVisible;
-    let changedYear = false;
     const stageBounds = stage.getBoundingClientRect();
     historyVisible = stageBounds.top < innerHeight * .85 && stageBounds.bottom > innerHeight * .15;
-    const { step } = historyPosition(stageBounds);
-    if (trackScroll && scrollStep !== undefined && Math.abs(step - scrollStep) === 1) {
-      const offset = step - scrollStep;
-      if (offset > 0 || currentYear > 0 || historyWrapped) {
-        showYear(currentYear + offset, offset);
-        changedYear = true;
+    let changedYear = false;
+
+    if (scrolled) {
+      // Like the coin chapters, each year owns a fixed portion of the native scroll range.
+      const bounds = history.getBoundingClientRect();
+      const travel = bounds.height - stageBounds.height;
+      const stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
+      const offset = stickyTop - bounds.top;
+
+      if (travel > 0 && offset >= 0 && offset <= travel) {
+        const step = Math.min(scrollStops - 1, Math.floor(offset / travel * scrollStops));
+        if (step !== scrollStep && step !== currentYear) {
+          showYear(step, step > (scrollStep ?? currentYear) ? 1 : -1);
+          changedYear = true;
+        }
+        scrollStep = step;
+      } else {
+        scrollStep = undefined;
       }
     }
-    scrollStep = step;
     if (changedYear || historyVisible !== wasVisible) scheduleHistory();
   }
 
@@ -218,91 +215,12 @@
   });
 
   let frame = 0;
-  let lastScrollY = window.scrollY;
-  let lastFrameTime = performance.now();
-  let fastScrollUntil = 0;
+  let lastScrollY;
 
-  let lastWheelTime = -Infinity;
-  let lastWheelDirection = 0;
-  let wheelBurstCount = 0;
-  let wheelBurstDistance = 0;
-  let wheelBypassUntil = 0;
-  let wheelDistance = 0;
-  let wheelStepTimer;
-
-  function scrollHistoryTo(offset, trackScroll) {
-    window.scrollBy({ top: offset, behavior: 'instant' });
-    lastScrollY = window.scrollY;
-    updateHistory(trackScroll);
-  }
-
-  function handleHistoryWheel(event) {
-    if (event.ctrlKey || !event.cancelable || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
-    const units = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
-    const delta = event.deltaY * units;
-    const now = performance.now();
-    const gap = now - lastWheelTime;
-    const direction = Math.sign(delta);
-    const changedDirection = direction !== lastWheelDirection;
-    lastWheelTime = now;
-    lastWheelDirection = direction;
-    if (gap > 48 || changedDirection) {
-      wheelBurstCount = 0;
-      wheelBurstDistance = 0;
-    }
-    wheelBurstCount++;
-    wheelBurstDistance += Math.abs(delta);
-    // Hardware and OS settings can produce a large delta for one ordinary notch.
-    const largeFlick = Math.abs(delta) >= Math.max(640, innerHeight * .8);
-    const rapidBurst = wheelBurstCount >= 3 && wheelBurstDistance >= 280;
-    if (largeFlick || rapidBurst) wheelBypassUntil = now + scrollMomentumMs;
-    const bypass = now < wheelBypassUntil;
-    if (bypass || changedDirection) {
-      clearTimeout(wheelStepTimer);
-      wheelStepTimer = undefined;
-      wheelDistance = 0;
-      if (bypass) return;
-    }
-    if (gap > 180) wheelDistance = 0;
-
-    const { offset, travel, step } = historyPosition();
-    if (offset < -1 || offset > travel + 1) {
-      const edge = direction > 0 ? 0 : travel;
-      if ((offset - edge) * direction < 0 && (offset + delta - edge) * direction >= 0) {
-        event.preventDefault();
-        scrollHistoryTo(edge - offset, false);
-      }
-      return;
-    }
-    const nextStep = step + direction;
-    if (nextStep < 0 || nextStep >= scrollStops || travel < 1) return;
-
-    event.preventDefault();
-    wheelDistance += delta;
-    if (wheelStepTimer !== undefined || Math.abs(wheelDistance) < 48) return;
-    // A short wait lets a rapid follow-up packet cancel the step before the year changes.
-    wheelStepTimer = setTimeout(() => {
-      wheelStepTimer = undefined;
-      const current = historyPosition();
-      if (current.step !== step || current.offset < -1 || current.offset > current.travel + 1) return;
-      wheelDistance = 0;
-      const target = nextStep === scrollStops - 1 ? current.travel :
-        (nextStep + .5) * current.travel / scrollStops;
-      updateHistory(false);
-      scrollHistoryTo(target - current.offset, true);
-    }, 85);
-  }
-
-  function update(now = performance.now()) {
+  function update() {
     frame = 0;
-    const distance = Math.abs(window.scrollY - lastScrollY);
-    const gap = now - lastFrameTime;
-    const elapsed = gap > 50 ? 16 : Math.max(12, gap);
-    const speedLimit = touchViewport.matches ? 1.65 : fastScrollSpeed;
-    if (distance / elapsed > speedLimit) fastScrollUntil = now + scrollMomentumMs;
-    const trackScroll = distance > 0 && now >= Math.max(fastScrollUntil, wheelBypassUntil);
+    const scrolled = window.scrollY !== lastScrollY;
     lastScrollY = window.scrollY;
-    lastFrameTime = now;
     if (header && hero) {
       const bar = header.getBoundingClientRect();
       const overHero = hero.getBoundingClientRect().bottom > bar.top;
@@ -316,7 +234,7 @@
       header.classList.toggle('over-story-hero', overHero);
       header.classList.toggle('over-story-content', overContent);
     }
-    updateHistory(trackScroll);
+    updateHistory(scrolled);
     depths.forEach(layer => {
       const bounds = layer.parentElement.getBoundingClientRect();
       if (motion.matches || bounds.bottom < 0 || bounds.top > innerHeight) return;
@@ -328,9 +246,11 @@
   function requestUpdate() {
     if (!frame) frame = requestAnimationFrame(update);
   }
-  addEventListener('wheel', handleHistoryWheel, { passive: false });
   addEventListener('scroll', requestUpdate, { passive: true });
-  addEventListener('resize', requestUpdate, { passive: true });
+  addEventListener('resize', () => {
+    lastScrollY = undefined;
+    requestUpdate();
+  }, { passive: true });
   document.addEventListener('visibilitychange', scheduleHistory);
   motion.addEventListener('change', scheduleHistory);
   update();

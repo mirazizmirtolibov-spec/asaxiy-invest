@@ -87,7 +87,7 @@
 .ab-history {
   --history-sticky-top: 86px;
   --history-stage: max(350px, calc(100svh - var(--history-sticky-top)));
-  --history-step-size: clamp(94px, 14svh, 132px);
+  --history-step-size: max(300px, 55svh);
   --history-travel: calc(var(--history-step-size) * var(--history-scroll-stops, 1));
   scroll-margin-top: 72px;
 }
@@ -207,7 +207,6 @@
   .ab-mission>img {margin-top:44px}
   .ab-history {
     --history-sticky-top:76px;
-    --history-step-size:clamp(80px,13svh,110px);
     scroll-margin-top:76px;
   }
   .ab-history-stage {padding-block:28px;overflow:clip}
