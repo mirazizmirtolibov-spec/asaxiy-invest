@@ -1,7 +1,27 @@
 #top .about-redesign {padding-top:0!important; overflow:visible}
 .ab-new-hero,.ab-history {background:#000;color:#fff}
-.ab-new-hero {display:grid;align-items:center;min-height:100vh;min-height:100dvh;padding-block:clamp(88px,12vh,130px) clamp(28px,7vh,76px)}
-.ab-new-hero {overflow:hidden}
+.ab-new-hero {
+  --hero-backdrop:#251b15;
+  display:grid;
+  align-items:center;
+  min-height:100vh;
+  min-height:100dvh;
+  padding-block:clamp(88px,12vh,130px) clamp(28px,7vh,76px);
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:var(--hero-backdrop);
+}
+.ab-new-hero::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / .26), transparent 63%) center / cover no-repeat,
+    url("/assets/about-hero-piyola.jpg") right 75% / cover no-repeat;
+}
 .ab-new-hero>.ab-wrap {position:relative;isolation:isolate}
 .ab-new-hero>.ab-wrap::before {
   content:"";
@@ -21,7 +41,7 @@
     linear-gradient(to right, transparent, #000 16% 74%, transparent);
   mask-composite:intersect;
   filter:blur(clamp(12px,2vw,30px));
-  opacity:.82;
+  opacity:.18;
 }
 .ab-new-hero h1,.ab-mission h2,.ab-ecosystem h2,.ab-documents h2 {margin:0 0 24px;letter-spacing:calc(-.04em + var(--site-tracking-gain))}
 .ab-new-hero p,.ab-mission p,.ab-ecosystem p,.ab-documents p {max-width:58ch;font-size:var(--type-body);line-height:1.6;margin:0 0 24px}
@@ -173,8 +193,11 @@
 .about-redesign :is(.ab-new-hero,.ab-new-stats,.ab-mission,.ab-documents)>.ab-wrap {
   width:min(1200px,79%);
 }
-.ab-new-hero h1 {max-width:760px}
-.ab-new-hero p {max-width:78ch}
+#top .about-redesign .ab-new-hero h1 {
+  max-width:min(660px,44vw);
+  font-size:clamp(34px,4.05vw,69px);
+}
+.ab-new-hero p {max-width:min(57ch,41vw)}
 .ab-mission {padding:clamp(96px,18vw,274px) 0 0}
 .ab-mission>img {width:100%;max-height:none;margin-top:clamp(40px,8vw,121px)}
 .ab-history-stage {position:relative}
@@ -198,8 +221,20 @@
   .about-redesign :is(.ab-ecosystem,.ab-awards,.ab-team,.ab-final).ab-wrap {
     width:calc(100% - 2 * var(--story-gutter));
   }
-  .ab-new-hero {min-height:100svh;padding-block:90px 40px}
-  #top .about-redesign .ab-new-hero h1 {font-size:clamp(30px,8.9vw,44px);overflow-wrap:normal}
+  .ab-new-hero {
+    --hero-photo-height:clamp(246px,48svh,440px);
+    min-height:100svh;
+    padding-block:clamp(92px,13svh,120px) var(--hero-photo-height);
+  }
+  .ab-new-hero::before {
+    top:auto;
+    height:var(--hero-photo-height);
+    background:
+      linear-gradient(var(--hero-backdrop), transparent 30%) center / cover no-repeat,
+      url("/assets/about-hero-piyola.jpg") 88% bottom / cover no-repeat;
+  }
+  #top .about-redesign .ab-new-hero h1 {max-width:100%;font-size:clamp(30px,8.9vw,44px);overflow-wrap:normal}
+  .ab-new-hero p {max-width:57ch}
   .ab-new-hero>.ab-wrap::before {width:125%;transform:translate(-16%,-46%)}
   .ab-new-stats .ab-wrap {grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}
   .ab-new-stats p {font-size:14px}
@@ -227,6 +262,18 @@
   .ab-awards {grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-block:52px}
   .ab-awards img {width:62px;max-width:100%;height:86px}
   .ab-awards figcaption {margin-top:14px;font-size:14px;overflow-wrap:break-word}
+}
+@media (max-width:800px) and (orientation:landscape) and (max-height:480px) {
+  .ab-new-hero {padding-block:86px 24px}
+  .ab-new-hero::before {
+    top:0;
+    height:auto;
+    background:
+      linear-gradient(90deg, rgb(0 0 0 / .38), transparent 68%) center / cover no-repeat,
+      url("/assets/about-hero-piyola.jpg") right 75% / cover no-repeat;
+  }
+  #top .about-redesign .ab-new-hero h1 {max-width:46vw;font-size:clamp(27px,4.6vw,38px);margin-bottom:12px}
+  .ab-new-hero p {max-width:43vw;font-size:14px;line-height:1.45;margin-bottom:16px}
 }
 @media (max-width:360px) {
   .ab-awards {grid-template-columns:1fr;gap:30px}
