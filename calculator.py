@@ -11,15 +11,15 @@ HOME_CALCULATOR = '''<section class="investment-calculator calc-panel" id="kalku
     <form class="calc-panel-inputs" id="investment-form">
       <div>
         <label for="calc-initial">Boshlang‘ich sarmoya</label>
-        <div class="calc-panel-input"><input id="calc-initial" name="initial" type="text" inputmode="numeric" autocomplete="off" value="5 000 000" required aria-describedby="calc-error"><span>so‘m</span></div>
+        <div class="calc-panel-input"><input id="calc-initial" name="initial" type="text" inputmode="numeric" autocomplete="off" value="5 000 000" placeholder="5 000 000" required aria-describedby="calc-error"><span>so‘m</span></div>
       </div>
       <div>
         <label for="calc-monthly">Har oylik sarmoya</label>
-        <div class="calc-panel-input"><input id="calc-monthly" name="monthly" type="text" inputmode="numeric" autocomplete="off" value="5 000 000" required aria-describedby="calc-error"><span>so‘m</span></div>
+        <div class="calc-panel-input"><input id="calc-monthly" name="monthly" type="text" inputmode="numeric" autocomplete="off" value="5 000 000" placeholder="5 000 000" required aria-describedby="calc-error"><span>so‘m</span></div>
       </div>
       <div>
         <label for="calc-months-number">Sarmoya muddati</label>
-        <div class="calc-panel-input"><input id="calc-months-number" name="months" type="number" min="1" max="60" step="1" value="12" required aria-describedby="calc-period-unit calc-error"><span id="calc-period-unit">oy</span></div>
+        <div class="calc-panel-input"><input id="calc-months-number" name="months" type="number" min="1" max="60" step="1" value="12" placeholder="12" required aria-describedby="calc-period-unit calc-error"><span id="calc-period-unit">oy</span></div>
       </div>
       <p id="calc-error" class="calc-panel-error" role="alert" hidden></p>
       <div class="calc-panel-numbers" aria-live="polite" aria-atomic="true">
