@@ -1,0 +1,135 @@
+:root {
+  --brand-primary: #007c7c;
+  --brand-primary-hover: #006969;
+  --surface: #fff;
+  --surface-subtle: var(--site-muted-surface);
+  --text-primary: #17191b;
+  --text-secondary: #525e66;
+  --border-subtle: #e2e6e9;
+  --radius-panel: clamp(1.25rem, 2vw, 1.5rem);
+  --radius-pill: 999px;
+  --space-section: clamp(3.5rem, 7vw, 6.5rem);
+  --space-panel: clamp(1.25rem, 3vw, 2rem);
+  --content-width: min(var(--site-nav-width), 100% - 2 * var(--site-nav-gutter));
+  --heading-weight: 600;
+  --heading-tracking: -.03em;
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--text-primary);
+}
+
+.wrap {
+  max-width: calc(var(--site-nav-width) + 2 * var(--site-nav-gutter));
+  padding-inline: var(--site-nav-gutter);
+}
+
+#top .impact-story .ic-wrap,
+#top .about-redesign :is(.ab-new-stats, .ab-documents) > .ab-wrap,
+#top .about-redesign :is(.ab-ecosystem, .ab-team, .ab-awards, .ab-final).ab-wrap {
+  width: var(--content-width);
+}
+
+#top :is(.inner-hero, .article-content, .next-section, .offer-document, .faq-page-list) {
+  color: var(--text-primary);
+}
+
+#top :is(.inner-hero .lead, .article-content > p, .article-content > ul, .official-card p) {
+  color: var(--text-secondary);
+}
+
+#top :is(.official-card, .contact-box, .article-aside > div) {
+  border-radius: var(--radius-panel);
+}
+
+#top :is(.contact-box, .official-muted) {
+  background-color: var(--surface-subtle);
+}
+
+#top .official-card {
+  background: var(--surface);
+  border-color: var(--border-subtle);
+  padding: var(--space-panel);
+}
+
+#top :is(.ab-ecosystem, .ab-documents > .ab-wrap, .official-section, .ic-story) {
+  padding-block: var(--space-section);
+}
+
+#top :is(.next-section, .ab-awards, .faq-list details) {
+  border-color: var(--border-subtle);
+}
+
+#top .site-footer {
+  background-color: var(--brand-primary);
+}
+
+#top :is(.inner-hero h1, .ic-hero h1, .official-hero-title, .ab-new-hero h1),
+#top :is(main, .home-calculator) :is(h2, h3):not(.coin-journey__chapter h2, .ab-chapter) {
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+}
+
+#top :is(.inner-hero h1, .ic-hero h1, .official-hero-title) {
+  font-size: var(--type-page);
+  line-height: var(--leading-title);
+}
+
+#top .ic-page :is(.ic-story, .ic-journey, .ic-ambition, .ic-voices, .ic-ending) h2 {
+  font-size: var(--type-section);
+  line-height: var(--leading-title);
+}
+
+#top .inner-main :is(.article-content, .offer-document) h2 {
+  font-size: var(--type-card);
+}
+
+#top .ic-page :is(.ic-hero-copy, .ic-prose, .ic-ambition, .ic-ending) p {
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+}
+
+/* Solid, outline and inverse actions share the same shape and type. */
+#top :is(main, .site-header) .btn {
+  border-radius: var(--radius-pill);
+  font-size: var(--type-control);
+  font-weight: var(--heading-weight);
+}
+
+#top :is(main, .site-header .home-mobile-menu) .btn:where(:not(.biz-next)) {
+  --action-bg: var(--brand-primary);
+  --action-hover: var(--brand-primary-hover);
+  --action-text: #fff;
+  --action-border: transparent;
+  min-height: 44px;
+  background: var(--action-bg);
+  color: var(--action-text);
+  border-color: var(--action-border);
+}
+
+#top main :is(.rv-hero, .rv-phone-reveal, .ab-new-hero, .ic-ending, .biz-hero) .btn:not(.biz-next) {
+  --action-bg: var(--surface);
+  --action-hover: var(--surface-subtle);
+  --action-text: var(--text-primary);
+}
+
+#top :is(main, .site-header .home-mobile-menu) .btn.outline {
+  --action-bg: transparent;
+  --action-hover: var(--surface-subtle);
+  --action-text: var(--brand-primary);
+  --action-border: currentColor;
+  border-style: solid;
+  border-width: 1px;
+}
+
+#top :is(main, .site-header .home-mobile-menu) .btn:where(:not(.biz-next)):hover {
+  background: var(--action-hover);
+  color: var(--action-text);
+}
+
+#top :is(.btn, .menu-toggle, .faq-list summary):focus-visible {
+  outline: 2px solid var(--surface);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--brand-primary);
+}

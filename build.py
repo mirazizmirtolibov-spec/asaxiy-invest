@@ -209,6 +209,12 @@ HOME = make_home(
 from for_business import make_business
 PAGES['bizneslar-uchun']=('Bizneslar uchun',make_business(AR,ICONS))
 
+def stylesheet(asset):
+ version = hashlib.sha256((D/'assets'/asset).read_bytes()).hexdigest()[:12]
+ return f'<link rel="stylesheet" href="/assets/{asset}?v={version}">'
+
+DESIGN_HEAD = ''.join(stylesheet(asset) for asset in ('typography.css', 'design-system.css'))
+
 def save(route,title,body,home=False):
  path=D/route/'index.html' if route else D/'index.html'
  path.parent.mkdir(parents=True,exist_ok=True)
@@ -279,7 +285,7 @@ def save(route,title,body,home=False):
   preload_images = ['city-life', 'goal-home']
   html=html.replace('</head>', ''.join('<link rel="preload" as="image" href="/assets/'+n+'-fast.jpg">' for n in preload_images)+'</head>')
  html=html.replace('↗','<svg class="arrow-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
- html=html.replace('</head>', '<link rel="stylesheet" href="/assets/site-navigation.css?v=4"></head>')
+ html=html.replace('</head>', stylesheet('site-navigation.css')+'</head>')
  if home:
   coin_css = hashlib.sha256((D/'assets/coin-journey.css').read_bytes()).hexdigest()[:12]
   coin_js = hashlib.sha256((D/'assets/coin-journey.js').read_bytes()).hexdigest()[:12]
@@ -293,13 +299,17 @@ def save(route,title,body,home=False):
  if route == 'coin-preview':
   html = html.replace('</head>', '<meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/coin-landing-preview.css?v=3"></head>')
   html = html.replace('<div class="coin-journey__canvas">', '<div class="coin-journey__canvas"><span id="coin-landing" aria-hidden="true"></span>', 1)
- typography_version = hashlib.sha256((D/'assets/typography.css').read_bytes()).hexdigest()[:12]
- html = html.replace('</head>', f'<link rel="stylesheet" href="/assets/typography.css?v={typography_version}"></head>')
+ html = html.replace('</head>', f'{DESIGN_HEAD}</head>')
  path.write_text(html)
 save('', 'Birga o‘sadigan kelajak',HOME,True)
 save('coin-preview', 'Coin animatsiyasi', HOME, True)
 for route,(title,body) in PAGES.items():save(route,title,body)
-(D/'404.html').write_text(f'<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{FONT_HEAD}<link rel="stylesheet" href="/assets/style.css?v={style_version}"><title>Sahifa topilmadi — Asaxiy Invest</title><main class="wrap section"><p class="eyebrow">404</p><h1 style="font-size:clamp(50px,8vw,100px);margin:40px 0">Bu sahifa<br>topilmadi.</h1><a class="btn" href="/">Bosh sahifaga qaytish ↗</a></main></html>')
+(D/'404.html').write_text(
+ f'<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+ f'{FONT_HEAD}{stylesheet("style.css")}{stylesheet("site-navigation.css")}{DESIGN_HEAD}<title>Sahifa topilmadi — Asaxiy Invest</title></head>'
+ '<body id="top" class="inner-page"><main class="wrap section inner-main"><div class="inner-hero"><p class="eyebrow">404</p>'
+ '<h1>Bu sahifa topilmadi.</h1><a class="btn" href="/">Bosh sahifaga qaytish</a></div></main></body></html>'
+)
 (D/'assets/favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-250 -180 2793 2846"><rect x="-250" y="-180" width="2793" height="2846" rx="450" fill="#007c7c"/><path fill="white" d="M1934.68 2462.62l357.66 -162.62 -844.25 -1836.12 -217.92 464.96 704.92 1533.78 -0.42 0zm-1777.49 -455.81c31.61,-13.72 148.9,-102.72 324.4,-173.42 68.61,-27.04 157.2,-56.15 225.82,-72.37l641.29 -1408.19 -428.36 0 -750.66 1626.95c-4.99,9.56 -9.99,18.3 -12.47,27.03l-0.02 0zm-157.2 309.01l367.64 169.68c155.55,-184.24 511.54,-275.74 730.3,-274.08 389.68,2.91 544.81,96.89 631.31,136.83l-220.41 -476.61c-507.8,-115.62 -999.79,-2.91 -1377,321.48 -22.87,18.71 -126.84,107.71 -131.83,122.27l-0.01 0.42zm899.97 -675.82c0,87.34 99.81,60.3 124.34,60.3 71.11,0 111.46,-7.9 195.05,3.74 64.47,8.32 147.23,34.51 182.57,-38.69 22.87,-53.23 -12.47,-98.56 -40.76,-160.96l-139.31 -301.09c-35.35,-47.83 -111.46,-48.24 -141.83,25.79 -24.96,57.8 -180.07,378.03 -180.07,410.48l0 0.42z"/></svg>')
 (D/'robots.txt').write_text('User-agent: *\nDisallow: /\n')
 print(f'Built {len(PAGES)+1} pages')

@@ -14,6 +14,13 @@ A private Uzbek marketing website concept, redesigned around Revolut-inspired fu
 
 Run `python build.py` after changing content. The CSS and JS are edited directly.
 
+## Shared design system
+
+- Use Asaxiy Sans with regular body text and semibold headings and action labels. Use the shared page, section, card, body and caption sizes in `typography.css`.
+- Use white for the page canvas, `#F3F5F7` for quiet panels, and `#007C7C` for primary actions and the footer. Use outlined secondary actions and white buttons over dark photography.
+- Align standard content to the navigation width and gutters. Use the shared panel spacing, radius and subtle borders from `design-system.css`.
+- Keep photo-led openings and storytelling scenes responsive to their own composition. The shared styles apply to the elements around them.
+
 ## Current boundaries
 
 - Stories about a workshop, bakery and commerce are illustrative scenarios, explicitly labelled as examples.
