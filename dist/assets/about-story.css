@@ -20,7 +20,7 @@
   pointer-events:none;
   background:
     linear-gradient(90deg, rgb(0 0 0 / .26), transparent 63%) center / cover no-repeat,
-    url("/assets/about-hero-piyola-wide.jpg") right 75% / cover no-repeat;
+    url("/assets/about-hero-piyola-steam.jpg") right 75% / cover no-repeat;
 }
 .ab-new-hero h1,.ab-mission h2,.ab-ecosystem h2,.ab-documents h2 {margin:0 0 24px;letter-spacing:calc(-.04em + var(--site-tracking-gain))}
 .ab-new-hero p,.ab-mission p,.ab-ecosystem p,.ab-documents p {max-width:58ch;font-size:var(--type-body);line-height:1.6;margin:0 0 24px}
@@ -65,9 +65,7 @@
   width:clamp(43px,4.2vw,64px);
   height:clamp(43px,4.2vw,64px);
   margin-inline:auto;
-  filter:drop-shadow(0 2px 2px rgb(54 70 88 / .25));
 }
-.ab-stat-icon path {fill:inherit}
 .ab-new-stats strong {
   display:block;
   font-size:clamp(24px,2.35vw,35px);
@@ -210,7 +208,7 @@
     height:var(--hero-photo-height);
     background:
       linear-gradient(var(--hero-backdrop), transparent 30%) center / cover no-repeat,
-      url("/assets/about-hero-piyola-wide.jpg") 88% bottom / cover no-repeat;
+      url("/assets/about-hero-piyola-steam.jpg") 88% bottom / cover no-repeat;
   }
   #top .about-redesign .ab-new-hero h1 {max-width:100%;font-size:clamp(30px,8.9vw,44px);overflow-wrap:normal}
   .ab-new-hero p {max-width:57ch}
@@ -249,7 +247,7 @@
     height:auto;
     background:
       linear-gradient(90deg, rgb(0 0 0 / .38), transparent 68%) center / cover no-repeat,
-      url("/assets/about-hero-piyola-wide.jpg") right 75% / cover no-repeat;
+      url("/assets/about-hero-piyola-steam.jpg") right 75% / cover no-repeat;
   }
   #top .about-redesign .ab-new-hero h1 {max-width:46vw;font-size:clamp(27px,4.6vw,38px);margin-bottom:12px}
   .ab-new-hero p {max-width:43vw;font-size:14px;line-height:1.45;margin-bottom:16px}

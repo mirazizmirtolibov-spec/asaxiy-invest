@@ -69,13 +69,9 @@ STATS = (
     ('1120 1063 30 24', '<path d="M1131.86 1064.69L1128.02 1072H1138.94L1135.09 1064.69C1134.81 1064.12 1135.05 1063.42 1135.56 1063.14C1136.12 1062.86 1136.83 1063.09 1137.11 1063.61L1141.47 1072H1145.5C1146.3 1072 1147 1072.7 1147 1073.5C1147 1074.34 1146.3 1075 1145.5 1075L1143.06 1084.75C1142.73 1086.06 1141.52 1087 1140.16 1087H1126.84C1125.44 1087 1124.27 1086.06 1123.89 1084.75L1121.5 1075C1120.66 1075 1120 1074.34 1120 1073.5C1120 1072.7 1120.66 1072 1121.5 1072H1125.48L1129.84 1063.61C1130.12 1063.09 1130.83 1062.86 1131.39 1063.14C1131.91 1063.42 1132.14 1064.12 1131.86 1064.69ZM1129 1077.25C1129 1076.88 1128.62 1076.5 1128.25 1076.5C1127.83 1076.5 1127.5 1076.88 1127.5 1077.25V1081.75C1127.5 1082.17 1127.83 1082.5 1128.25 1082.5C1128.62 1082.5 1129 1082.17 1129 1081.75V1077.25ZM1133.5 1076.5C1133.08 1076.5 1132.75 1076.88 1132.75 1077.25V1081.75C1132.75 1082.17 1133.08 1082.5 1133.5 1082.5C1133.88 1082.5 1134.25 1082.17 1134.25 1081.75V1077.25C1134.25 1076.88 1133.88 1076.5 1133.5 1076.5ZM1139.5 1077.25C1139.5 1076.88 1139.12 1076.5 1138.75 1076.5C1138.33 1076.5 1138 1076.88 1138 1077.25V1081.75C1138 1082.17 1138.33 1082.5 1138.75 1082.5C1139.12 1082.5 1139.5 1082.17 1139.5 1081.75V1077.25Z" fill="black"/>', '15+', 'O‘zbekiston bo‘ylab filiallar soni'),
 )
 STAT_ITEMS = "".join(
-    f'<div><svg class="ab-stat-icon" viewBox="{view_box}" aria-hidden="true" focusable="false">'
-    f'<defs><linearGradient id="ab-stat-metal-{index}" x2="1" y2="1">'
-    '<stop stop-color="#e8edf4"/><stop offset=".36" stop-color="#8a98ab"/>'
-    '<stop offset=".64" stop-color="#d5dde7"/><stop offset="1" stop-color="#5c6c7f"/>'
-    f'</linearGradient></defs><g fill="url(#ab-stat-metal-{index})">{icon}</g></svg>'
+    f'<div><svg class="ab-stat-icon" viewBox="{view_box}" aria-hidden="true" focusable="false">{icon}</svg>'
     f'<strong>{number}</strong><p>{label}</p></div>'
-    for index, (view_box, icon, number, label) in enumerate(STATS)
+    for view_box, icon, number, label in STATS
 )
 
 DOCUMENTS = (
@@ -93,9 +89,9 @@ ABOUT = f'''<main id="main" class="inner-main about-story about-redesign">
 <section class="ab-new-hero"><div class="ab-wrap">
 <h1>Hammasi bir piyola choy ustida boshlandi.</h1>
 <p>O‘sha suhbatda tug‘ilgan g‘oya bugun savdo, kitob va sarmoyani birlashtirgan Asaxiy ekotizimiga aylandi.</p>
-<a class="btn" href="/#ilovani-yuklash">Ilovani yuklash</a>
+<a class="btn" href="#maqsadimiz">Hikoyamiz bilan tanishing</a>
 </div></section>
-<section class="ab-mission"><div class="ab-depth" aria-hidden="true"></div><div class="ab-wrap">
+<section class="ab-mission" id="maqsadimiz"><div class="ab-depth" aria-hidden="true"></div><div class="ab-wrap">
 <h2>Bugungi hayotni yengillashtirib,<br>ertangi imkoniyatlarni kengaytiramiz.</h2>
 <p>Bizning maqsadimiz — har bir odam zamonaviy texnologiya va bilimdan bemalol foydalanishi, shu orqali kundalik ishlarini yengillashtirishi va oldiga qo‘ygan maqsadlariga yaqinlashishi uchun sharoit yaratish.</p>
 </div><img src="/assets/about-mission-portraits.webp" alt="" loading="lazy"></section>
