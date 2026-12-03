@@ -18,15 +18,26 @@ const initial=$('#calc-initial'),monthly=$('#calc-monthly'),range=$('#calc-month
 const chartTicks=$('#calc-chart-ticks');
 
 function panelCurves(start, result, y) {
- // The panel shows a smooth trend between the calculated starting and ending amounts.
+ // Capital tracks equal monthly additions. The profit band shows a normalized growth
+ // trend up to the calculated estimate, with no change to the actual payout model.
  const capitalGrowth=result.invested-start;
- const firstControl=start+capitalGrowth*.055;
- const secondControl=start+capitalGrowth*.59;
- const area=(first,second,end)=>
-  'M0 '+y(start)+' C156 '+y(first)+' 343.2 '+y(second)+' 520 '+y(end)+' L520 190 L0 190 Z';
+ const curvature=5.5;
+ const profitScale=result.profit/Math.expm1(curvature);
+ const totalAt=time=>start+capitalGrowth*time+profitScale*Math.expm1(curvature*time);
+ const totalSlope=time=>capitalGrowth+profitScale*curvature*Math.exp(curvature*time);
+ const width=520,segments=8;
+ const closeArea=' L520 190 L0 190 Z';
+ const capital='M0 '+y(start)+' L520 '+y(result.invested)+closeArea;
+ let total='M0 '+y(start);
+ for(let i=1;i<=segments;i++){
+  const from=(i-1)/segments,to=i/segments,third=(to-from)/3;
+  const control1=(from+third)*width+' '+y(totalAt(from)+totalSlope(from)*third);
+  const control2=(to-third)*width+' '+y(totalAt(to)-totalSlope(to)*third);
+  total+=' C'+control1+' '+control2+' '+(to*width)+' '+y(totalAt(to));
+ }
  return {
-  capital:area(firstControl,secondControl,result.invested),
-  total:area(firstControl,secondControl+result.profit*.4,result.total)
+  capital,
+  total:total+closeArea
  };
 }
 
@@ -80,7 +91,8 @@ function render(){
  }
  chart.append(svg);
  document.querySelectorAll('[data-calc-preset]').forEach(b=>{const active=amount($('#'+b.dataset.calcTarget))===Number(b.dataset.calcPreset);b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active))});
- chart.setAttribute('aria-label',months+' oyda kiritilgan mablag‘ '+money(result.invested)+' so‘m, taxminiy foyda '+money(result.profit)+' so‘m.');
+ const chartLabel=months+' oyda kiritilgan mablag‘ '+money(result.invested)+' so‘m, taxminiy foyda '+money(result.profit)+' so‘m.';
+ chart.setAttribute('aria-label',chartTicks?'O‘sish tendensiyasi. '+chartLabel:chartLabel);
  return true;
 }
 [initial,monthly].forEach(el=>{el.addEventListener('input',()=>{el.setCustomValidity('');el.removeAttribute('aria-invalid');if(chartTicks&&el.value.trim())render()});el.addEventListener('blur',()=>{if(/^\d[\d\s]*$/.test(el.value)&&Number.isSafeInteger(amount(el)))el.value=money(amount(el));render()})});
