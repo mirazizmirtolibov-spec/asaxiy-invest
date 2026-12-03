@@ -1375,6 +1375,10 @@ html:has(.rv-download--qr:target) { scroll-padding-top: var(--download-nav-heigh
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
+.site-footer .footer-col a[href^="mailto:"] {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
 .site-footer .footer-line,
 .site-footer .footer-risk {
   color: #fff;
