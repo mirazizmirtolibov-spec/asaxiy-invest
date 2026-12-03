@@ -33,14 +33,19 @@
 .calc-panel-layout {
   display: grid;
   grid-template-columns: minmax(0, 387fr) minmax(0, 558fr);
-  gap: clamp(24px, 5.9cqi, 65px);
+  grid-template-areas:
+    "form graph"
+    "note action";
+  align-items: start;
+  gap: clamp(16px, 2.28cqi, 25px) clamp(24px, 5.9cqi, 65px);
   border-radius: clamp(24px, 4.1cqi, 45px);
   background: #f3f5f7;
   padding: clamp(18px, 4.1cqi, 45px);
   padding-block-end: clamp(22px, 4.9cqi, 54px);
 }
 
-#kalkulyator :is(.calc-panel-inputs, .calc-panel-results) {
+#kalkulyator .calc-panel-inputs {
+  grid-area: form;
   min-width: 0;
   padding: 0;
   margin: 0;
@@ -118,39 +123,36 @@
 
 .calc-panel-numbers {
   display: grid;
-  max-width: 330px;
+  max-width: 350px;
   gap: clamp(8px, 1.1cqi, 12px);
   margin-top: clamp(0px, .7cqi, 8px);
   font-size: clamp(1rem, 1.82cqi, 1.25rem);
   line-height: 1.35;
 }
 
-.calc-panel-numbers > div {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
+#kalkulyator .calc-panel-numbers > div {
+  display: flex;
+  justify-content: space-between;
   align-items: baseline;
-  column-gap: clamp(8px, 1cqi, 12px);
+  gap: clamp(6px, 1cqi, 12px);
 }
 
-.calc-panel-numbers strong { text-align: right; overflow-wrap: anywhere; }
+.calc-panel-numbers > div > span { flex: none; white-space: nowrap; }
+.calc-panel-numbers strong { min-width: 0; text-align: end; overflow-wrap: anywhere; }
 .calc-panel-numbers #calc-profit { color: var(--calc-capital); }
 
 #top #kalkulyator .calc-panel-method {
+  grid-area: note;
+  align-self: center;
   max-width: 55ch;
-  margin: clamp(0px, .6cqi, 6px) 0 0;
+  margin: 0;
   color: #546168;
   font-size: .8125rem;
   line-height: 1.4;
 }
 
-.calc-panel-results {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  gap: clamp(16px, 2.28cqi, 25px);
-}
-
 .calc-panel-graph {
+  grid-area: graph;
   container: calc-graph / inline-size;
   min-width: 0;
   overflow: hidden;
@@ -268,6 +270,8 @@
 }
 
 .calc-panel-cta {
+  grid-area: action;
+  align-self: center;
   display: grid;
   place-items: center;
   min-height: clamp(52px, 7.27cqi, 80px);
@@ -283,7 +287,12 @@
 }
 
 @container calculator (width <= 48rem) {
-  .calc-panel-layout { grid-template-columns: minmax(0, 1fr); }
+  .calc-panel-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "form" "graph" "note" "action";
+    row-gap: 18px;
+  }
+  .calc-panel-numbers { max-width: none; }
 }
 
 @container calc-graph (width <= 26rem) {
@@ -292,7 +301,6 @@
 }
 
 @container calculator (width <= 25rem) {
-  #kalkulyator .calc-panel-numbers > div { grid-template-columns: max-content minmax(0, 1fr); gap: 6px; }
   #kalkulyator .calc-panel-numbers { font-size: .9375rem; }
 }
 
@@ -310,7 +318,7 @@
     .calc-panel-inputs { gap: clamp(12px, 2.35svh, 20px); }
     .calc-panel-field-name { margin-bottom: 8px; }
     .calc-panel-input { min-height: clamp(44px, 6.5svh, 55px); }
-    .calc-panel-results { gap: clamp(14px, 2.5svh, 22px); }
+    .calc-panel-layout { row-gap: clamp(14px, 2.5svh, 22px); }
     .calc-panel-plot .calc-panel-chart {
       height: calc(min(clamp(136px, 28svh, 226px), 44cqi) + var(--calc-axis-height));
     }

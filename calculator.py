@@ -26,24 +26,22 @@ HOME_CALCULATOR = '''<section class="investment-calculator calc-panel" id="kalku
         <div><span>Jami kiritilgan:</span><strong id="calc-invested">65 000 000 so‘m</strong></div>
         <div><span>Taxminiy foyda:</span><strong id="calc-profit">—</strong></div>
       </div>
-      <p class="calc-panel-method">Ko‘rsatilgan natija taxminiy hisoblanadi va kafolatlangan daromad emas. Haqiqiy foyda qiymati davr yakunlari bo‘yicha aniqlanadi. <span id="calc-graph-scale">Grafikda foyda qatlami kattalashtirilgan.</span></p>
     </form>
-    <div class="calc-panel-results">
-      <div class="calc-panel-graph">
-        <div class="calc-panel-graph-head">
-          <div class="calc-panel-legend"><span>Kiritilgan mablag‘</span><span>Taxminiy foyda</span></div>
-          <label class="calc-panel-reinvest">
-            <span>Qayta investitsiya qilish</span>
-            <input id="calc-reinvest" name="reinvest" form="investment-form" type="checkbox" role="switch" checked>
-            <span class="calc-panel-switch" aria-hidden="true"></span>
-          </label>
-        </div>
-        <div class="calc-panel-plot">
-          <div class="calc-panel-chart" id="calc-chart" role="img" aria-label="Kiritilgan mablag‘ va taxminiy natija grafigi" aria-describedby="calc-graph-scale"></div>
-          <div class="calc-panel-ticks" id="calc-chart-ticks" aria-hidden="true"></div>
-        </div>
+    <div class="calc-panel-graph">
+      <div class="calc-panel-graph-head">
+        <div class="calc-panel-legend"><span>Kiritilgan mablag‘</span><span>Taxminiy foyda</span></div>
+        <label class="calc-panel-reinvest">
+          <span>Qayta investitsiya qilish</span>
+          <input id="calc-reinvest" name="reinvest" form="investment-form" type="checkbox" role="switch" checked>
+          <span class="calc-panel-switch" aria-hidden="true"></span>
+        </label>
       </div>
-      <a class="calc-panel-cta" href="#ilovani-yuklash">Sarmoya kiritish</a>
+      <div class="calc-panel-plot">
+        <div class="calc-panel-chart" id="calc-chart" role="img" aria-label="Kiritilgan mablag‘ va taxminiy natija grafigi" aria-describedby="calc-graph-scale"></div>
+        <div class="calc-panel-ticks" id="calc-chart-ticks" aria-hidden="true"></div>
+      </div>
     </div>
+    <p class="calc-panel-method">Ko‘rsatilgan natija taxminiy hisoblanadi va kafolatlangan daromad emas. Haqiqiy foyda qiymati davr yakunlari bo‘yicha aniqlanadi. <span id="calc-graph-scale">Grafikda foyda qatlami kattalashtirilgan.</span></p>
+    <a class="calc-panel-cta" href="#ilovani-yuklash">Sarmoya kiritish</a>
   </div>
 </section>'''
