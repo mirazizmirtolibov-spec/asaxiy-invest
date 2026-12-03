@@ -75,16 +75,22 @@
   historyControls.hidden = false;
   showYear(0);
 
+  function historyPosition(stageBounds = stage.getBoundingClientRect()) {
+    const bounds = history.getBoundingClientRect();
+    const travel = bounds.height - stageBounds.height;
+    const stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
+    const offset = stickyTop - bounds.top;
+    const progress = travel > 1 ? Math.max(0, Math.min(1, offset / travel)) : 0;
+    const step = Math.min(scrollStops - 1, Math.floor(progress * scrollStops));
+    return { offset, travel, step };
+  }
+
   function updateHistory(trackScroll) {
     const wasVisible = historyVisible;
     let changedYear = false;
-    const bounds = history.getBoundingClientRect();
     const stageBounds = stage.getBoundingClientRect();
     historyVisible = stageBounds.top < innerHeight * .85 && stageBounds.bottom > innerHeight * .15;
-    const travel = bounds.height - stageBounds.height;
-    const stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
-    const progress = travel > 1 ? Math.max(0, Math.min(1, (stickyTop - bounds.top) / travel)) : 0;
-    const step = Math.min(scrollStops - 1, Math.floor(progress * scrollStops));
+    const { step } = historyPosition(stageBounds);
     if (trackScroll && scrollStep !== undefined && Math.abs(step - scrollStep) === 1) {
       const offset = step - scrollStep;
       if (offset > 0 || currentYear > 0 || historyWrapped) {
@@ -216,6 +222,64 @@
   let lastFrameTime = performance.now();
   let fastScrollUntil = 0;
 
+  let lastWheelTime = -Infinity;
+  let wheelDistance = 0;
+  let wheelStepTimer;
+
+  function scrollHistoryTo(offset, trackScroll) {
+    window.scrollBy({ top: offset, behavior: 'instant' });
+    lastScrollY = window.scrollY;
+    updateHistory(trackScroll);
+  }
+
+  function handleHistoryWheel(event) {
+    if (event.ctrlKey || !event.cancelable || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+    const units = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
+    const delta = event.deltaY * units;
+    const now = performance.now();
+    const gap = now - lastWheelTime;
+    lastWheelTime = now;
+    const speed = Math.abs(delta) / Math.max(gap, 12);
+    // A single mouse-wheel notch can move 100 pixels in one frame even at a slow cadence.
+    if (Math.abs(delta) > 160 || (gap < 50 && speed > 2.5)) fastScrollUntil = now + scrollMomentumMs;
+    const changedDirection = wheelDistance && Math.sign(wheelDistance) !== Math.sign(delta);
+    if (now < fastScrollUntil || changedDirection) {
+      clearTimeout(wheelStepTimer);
+      wheelStepTimer = undefined;
+      wheelDistance = 0;
+      if (now < fastScrollUntil) return;
+    }
+    if (gap > 180) wheelDistance = 0;
+
+    const { offset, travel, step } = historyPosition();
+    const direction = Math.sign(delta);
+    if (offset < -1 || offset > travel + 1) {
+      const edge = direction > 0 ? 0 : travel;
+      if ((offset - edge) * direction < 0 && (offset + delta - edge) * direction >= 0) {
+        event.preventDefault();
+        scrollHistoryTo(edge - offset, false);
+      }
+      return;
+    }
+    const nextStep = step + direction;
+    if (nextStep < 0 || nextStep >= scrollStops || travel < 1) return;
+
+    event.preventDefault();
+    wheelDistance += delta;
+    if (wheelStepTimer !== undefined || Math.abs(wheelDistance) < 48) return;
+    // A short wait lets a rapid follow-up packet cancel the step before the year changes.
+    wheelStepTimer = setTimeout(() => {
+      wheelStepTimer = undefined;
+      const current = historyPosition();
+      if (current.step !== step || current.offset < -1 || current.offset > current.travel + 1) return;
+      wheelDistance = 0;
+      const target = nextStep === scrollStops - 1 ? current.travel :
+        (nextStep + .5) * current.travel / scrollStops;
+      updateHistory(false);
+      scrollHistoryTo(target - current.offset, true);
+    }, 50);
+  }
+
   function update(now = performance.now()) {
     frame = 0;
     const distance = Math.abs(window.scrollY - lastScrollY);
@@ -251,6 +315,7 @@
   function requestUpdate() {
     if (!frame) frame = requestAnimationFrame(update);
   }
+  addEventListener('wheel', handleHistoryWheel, { passive: false });
   addEventListener('scroll', requestUpdate, { passive: true });
   addEventListener('resize', requestUpdate, { passive: true });
   document.addEventListener('visibilitychange', scheduleHistory);
