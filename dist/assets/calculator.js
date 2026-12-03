@@ -16,6 +16,7 @@ const form=document.querySelector('#investment-form');if(!form)return;
 const $=s=>document.querySelector(s),money=n=>Math.round(n).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ');
 const initial=$('#calc-initial'),monthly=$('#calc-monthly'),range=$('#calc-months'),number=$('#calc-months-number'),reinvest=$('#calc-reinvest'),error=$('#calc-error');
 const chartTicks=$('#calc-chart-ticks');
+const graphScale=$('#calc-graph-scale');
 
 function panelCurves(start, result, visualProfit, y) {
  // The light band is a magnified visual trend. The displayed profit amount
@@ -53,7 +54,10 @@ function render(){
  }
  const chart=$('#calc-chart');chart.replaceChildren();
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 520 190');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
- const visualProfit=result.profit*5.25;
+ const shortTermMagnification=5.25;
+ const progressToMaxTerm=Math.max(0,months-12)/(Number(number.max)-12);
+ const magnification=shortTermMagnification/(1+(shortTermMagnification-1)*progressToMaxTerm);
+ const visualProfit=result.profit*magnification;
  const top=chartTicks?result.invested+visualProfit:Math.max(result.total,1)*1.08;
  const bottom=chartTicks?0:Math.max(0,Math.min(start,result.invested)*.65),span=top-bottom;
  const left=chartTicks?0:8,right=chartTicks?520:512;
@@ -61,6 +65,9 @@ function render(){
  const path=key=>result.points.map((p,i)=>(i?'L':'M')+x(i).toFixed(2)+','+y(p[key]).toFixed(2)).join(' ');
  const add=(d,cls)=>{const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('class',cls);svg.append(p)};
  if(chartTicks){
+  graphScale.hidden=visualProfit===result.profit;
+  if(graphScale.hidden)chart.removeAttribute('aria-describedby');
+  else chart.setAttribute('aria-describedby',graphScale.id);
   // Use a whole-month step that divides the term exactly.
   let intervals = Math.min(4, months);
   while (months % intervals !== 0) intervals--;
