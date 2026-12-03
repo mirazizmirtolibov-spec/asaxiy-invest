@@ -237,9 +237,12 @@
 .calc-panel-reinvest input:focus-visible + .calc-panel-switch,
 .calc-panel-cta:focus-visible { outline: 3px solid var(--calc-capital); outline-offset: 4px; }
 
-.calc-panel-chart {
-  height: clamp(146px, 44cqi, 246px);
-  background: linear-gradient(to top, var(--calc-capital) 2px, transparent 2px);
+.calc-panel-plot {
+  --calc-axis-height: clamp(38px, 7.6cqi, 45px);
+  position: relative;
+}
+.calc-panel-plot .calc-panel-chart {
+  height: calc(clamp(146px, 44cqi, 246px) + var(--calc-axis-height));
 }
 .calc-panel-chart svg { display: block; width: 100%; height: 100%; }
 .calc-panel-chart .calc-gridline { stroke: #d4d9dc; vector-effect: non-scaling-stroke; }
@@ -247,11 +250,10 @@
 .calc-panel-chart .calc-profit-area { fill: var(--calc-profit); }
 
 #kalkulyator .calc-panel-ticks {
-  position: relative;
-  min-height: clamp(40px, 4.55cqi, 50px);
-  margin-block-start: -1px;
-  padding: 5px 3% 8px;
-  background: var(--calc-capital);
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--calc-axis-height);
+  pointer-events: none;
   color: #fff;
   font-size: .875rem;
   line-height: 1.25;
@@ -309,8 +311,9 @@
     .calc-panel-field-name { margin-bottom: 8px; }
     .calc-panel-input { min-height: clamp(44px, 6.5svh, 55px); }
     .calc-panel-results { gap: clamp(14px, 2.5svh, 22px); }
-    .calc-panel-chart { height: min(clamp(136px, 28svh, 226px), 44cqi); }
-    #kalkulyator .calc-panel-ticks { min-height: 42px; }
+    .calc-panel-plot .calc-panel-chart {
+      height: calc(min(clamp(136px, 28svh, 226px), 44cqi) + var(--calc-axis-height));
+    }
     .calc-panel-cta { min-height: clamp(50px, 8.25svh, 70px); }
   }
 }

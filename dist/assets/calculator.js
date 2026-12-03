@@ -17,17 +17,19 @@ const $=s=>document.querySelector(s),money=n=>Math.round(n).toLocaleString('fr-F
 const initial=$('#calc-initial'),monthly=$('#calc-monthly'),range=$('#calc-months'),number=$('#calc-months-number'),reinvest=$('#calc-reinvest'),error=$('#calc-error');
 const chartTicks=$('#calc-chart-ticks');
 
-function panelCurves(start, result, y) {
- // Equal additions keep the capital edge linear. Shape the band to match the
- // design's early separation while keeping the calculated amounts at both ends.
+function panelCurves(start, result, visualProfit, y) {
+ // The light band is a magnified visual trend. The displayed profit amount
+ // still comes from the calculator's projection.
  const capitalGrowth=result.invested-start;
- const closeArea=' L520 190 L0 190 Z';
- const startPoint='M0 '+y(start);
- const first=520/3+' '+y(start+capitalGrowth/3+result.profit/10);
- const second=1040/3+' '+y(start+2*capitalGrowth/3+result.profit*29/30);
+ const startY=y(start);
+ const startPoint='M-1 '+startY+' L0 '+startY;
+ const first=520/3+' '+y(start+capitalGrowth/3+visualProfit*.055);
+ const second=1040/3+' '+y(start+2*capitalGrowth/3+visualProfit*.23);
+ const closeArea=endY=>' L521 '+endY+' L521 191 L-1 191 Z';
+ const capitalY=y(result.invested),totalY=y(result.invested+visualProfit);
  return {
-  capital:startPoint+' L520 '+y(result.invested)+closeArea,
-  total:startPoint+' C'+first+' '+second+' 520 '+y(result.total)+closeArea
+  capital:startPoint+' L520 '+capitalY+closeArea(capitalY),
+  total:startPoint+' C'+first+' '+second+' 520 '+totalY+closeArea(totalY)
  };
 }
 
@@ -51,9 +53,11 @@ function render(){
  }
  const chart=$('#calc-chart');chart.replaceChildren();
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 520 190');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
- const top=Math.max(result.total,1)*(chartTicks?1.035:1.08),bottom=chartTicks?0:Math.max(0,Math.min(start,result.invested)*.65),span=top-bottom;
+ const visualProfit=result.profit*5.25;
+ const top=chartTicks?result.invested+visualProfit:Math.max(result.total,1)*1.08;
+ const bottom=chartTicks?0:Math.max(0,Math.min(start,result.invested)*.65),span=top-bottom;
  const left=chartTicks?0:8,right=chartTicks?520:512;
- const x=i=>left+i/months*(right-left),y=chartTicks?v=>185-v/span*181:v=>180-(v-bottom)/span*168;
+ const x=i=>left+i/months*(right-left),y=chartTicks?v=>165-v/span*154:v=>180-(v-bottom)/span*168;
  const path=key=>result.points.map((p,i)=>(i?'L':'M')+x(i).toFixed(2)+','+y(p[key]).toFixed(2)).join(' ');
  const add=(d,cls)=>{const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('class',cls);svg.append(p)};
  if(chartTicks){
@@ -61,8 +65,8 @@ function render(){
   let intervals = Math.min(4, months);
   while (months % intervals !== 0) intervals--;
   const monthStep = months / intervals;
-  for(let i=1;i<intervals;i++)add('M'+x(i*monthStep)+' 0V180','calc-gridline');
-  const areas=panelCurves(start,result,y);
+  for(let i=1;i<intervals;i++)add('M'+x(i*monthStep)+' 12V190','calc-gridline');
+  const areas=panelCurves(start,result,visualProfit,y);
   add(areas.total,'calc-profit-area');
   add(areas.capital,'calc-area');
   const ticks=Array.from({length:intervals+1},(_,i)=>{
