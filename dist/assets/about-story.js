@@ -22,8 +22,9 @@
   });
   const historyControls = history.querySelector('.ab-history-controls');
   const historyPause = history.querySelector('[data-history-pause]');
+  const historyPrevious = history.querySelector('[data-history-step="-1"]');
+  const historyNext = history.querySelector('[data-history-step="1"]');
   let currentYear = 0;
-  let historyWrapped = false;
   let scrollStep;
   let historyPaused = false;
   let historyVisible = false;
@@ -31,15 +32,10 @@
   let historyTimer;
   const scrollStops = years.length;
 
-  function yearIndex(index) {
-    return (index + years.length) % years.length;
-  }
-
-  function showYear(index, direction = 1) {
-    const next = yearIndex(index);
-    if (index >= years.length) historyWrapped = true;
-    const before = next === 0 && !historyWrapped ? -1 : yearIndex(next - 1);
-    const after = yearIndex(next + 1);
+  function showYear(next, direction = 1) {
+    if (next < 0 || next >= scrollStops) return;
+    const before = next - 1;
+    const after = next + 1;
     clearTimeout(leavingTimer);
     const oldSlots = years.flatMap((year, position) =>
       ['top', 'center', 'bottom'].includes(year.dataset.wheelSlot) ? [position] : []
@@ -47,6 +43,8 @@
     const backwards = direction < 0;
     history.dataset.wheelDirection = backwards ? 'backward' : 'forward';
     currentYear = next;
+    historyPrevious.disabled = next === 0;
+    historyNext.disabled = next === scrollStops - 1;
     years.forEach((year, position) => {
       delete year.dataset.wheelEntering;
       const entering = position === before || position === next || position === after;
@@ -101,7 +99,8 @@
 
   function scheduleHistory() {
     clearTimeout(historyTimer);
-    if (motion.matches || !historyVisible || historyPaused || document.hidden) return;
+    if (motion.matches || !historyVisible || historyPaused || document.hidden ||
+        currentYear === scrollStops - 1) return;
     historyTimer = setTimeout(() => {
       if (!historyControls.contains(document.activeElement)) showYear(currentYear + 1);
       scheduleHistory();
@@ -117,7 +116,7 @@
       button.setAttribute('aria-label', historyPaused ? 'Avtomatik almashishni davom ettirish' : 'Avtomatik almashishni to‘xtatish');
     } else {
       const offset = Number(button.dataset.historyStep);
-      if (currentYear > 0 || offset > 0 || historyWrapped) showYear(currentYear + offset, offset);
+      showYear(currentYear + offset, offset);
     }
     scheduleHistory();
   });
@@ -131,7 +130,7 @@
     const dx = end.clientX - touchStart.clientX;
     const dy = end.clientY - touchStart.clientY;
     touchStart = undefined;
-    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) && (dx < 0 || currentYear > 0 || historyWrapped)) {
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
       const direction = dx < 0 ? 1 : -1;
       showYear(currentYear + direction, direction);
       scheduleHistory();
