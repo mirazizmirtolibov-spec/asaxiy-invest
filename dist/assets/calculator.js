@@ -1,19 +1,38 @@
 (()=>{'use strict';
 // Effective annual scenario observed on the official calculator, paid quarterly.
-function projectInvestment(initial,monthly,months,reinvest){
+function projectInvestment(initial,monthly,months,reinvest,includePoints=true){
  const quarterlyRate=Math.pow(1.21,1/4)-1;
- let capital=initial,paidProfit=0;const points=[{invested:initial,total:initial}];
- for(let month=1;month<=months;month++){
-  if(month%3===0){const profit=capital*quarterlyRate;if(reinvest)capital+=profit;else paidProfit+=profit;}
-  capital+=monthly;points.push({invested:initial+monthly*month,total:capital+paidProfit});
+ const quarterlyFactor=1+quarterlyRate;
+ function at(month){
+  const quarters=Math.floor(month/3);
+  const invested=initial+monthly*month;
+  if(!quarters||!invested)return {invested,total:invested};
+  if(!reinvest){
+   const paidProfit=quarterlyRate*quarters*(initial+monthly*(3*quarters+1)/2);
+   return {invested,total:invested+paidProfit};
+  }
+  const growth=Math.expm1(quarters*Math.log1p(quarterlyRate));
+  if(!Number.isFinite(growth))return {invested,total:Infinity};
+  // Each quarter earns on the opening balance plus two payments. The third is added afterward.
+  const accumulatedPayments=monthly*(2*quarterlyFactor+1)*(growth/quarterlyRate);
+  const total=initial*(1+growth)+accumulatedPayments+monthly*(month%3);
+  return {invested,total};
  }
- const invested=initial+monthly*months,total=capital+paidProfit;
+ const {invested,total}=at(months);
+ const samples=Math.min(months,120);
+ const points=includePoints
+  ? Array.from({length:samples+1},(_,i)=>at(samples?Math.round(months*(i/samples)):0))
+  : [];
  return {invested,total,profit:total-invested,percentage:invested?(total-invested)/invested*100:0,points};
 }
 if(typeof module!=='undefined'&&module.exports)module.exports={projectInvestment};
 if(typeof document==='undefined')return;
 const form=document.querySelector('#investment-form');if(!form)return;
-const $=s=>document.querySelector(s),money=n=>Math.round(n).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ');
+const $=s=>document.querySelector(s);
+const scientific=new Intl.NumberFormat('uz-UZ',{notation:'scientific',maximumSignificantDigits:4});
+const money=n=>n>Number.MAX_SAFE_INTEGER
+ ? scientific.format(n)
+ : Math.round(n).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ');
 const initial=$('#calc-initial'),monthly=$('#calc-monthly'),range=$('#calc-months'),number=$('#calc-months-number'),reinvest=$('#calc-reinvest'),error=$('#calc-error');
 const chartTicks=$('#calc-chart-ticks');
 const graphScale=$('#calc-graph-scale');
@@ -41,10 +60,28 @@ function render(){
  const start=amount(initial),extra=amount(monthly),months=Number(number.value);
  if(!/^\d[\d\s]*$/.test(initial.value)||!Number.isSafeInteger(start)||start<200000||start>50000000000)return invalid(initial,'Boshlang‘ich sarmoyani 200 mingdan 50 milliard so‘mgacha kiriting.');
  if(!/^\d[\d\s]*$/.test(monthly.value)||!Number.isSafeInteger(extra)||extra<0||extra>50000000000)return invalid(monthly,'Oylik qo‘shimchani 0 dan 50 milliard so‘mgacha kiriting.');
- if(!Number.isInteger(months)||months<1||months>60)return invalid(number,'Muddatni 1 dan 60 oygacha kiriting.');
- range?.style.setProperty('--calc-range-progress',((months-1)/59*100)+'%');
- document.querySelectorAll('[data-month-step]').forEach(b=>b.disabled=(months===1&&Number(b.dataset.monthStep)<0)||(months===60&&Number(b.dataset.monthStep)>0));
- const result=projectInvestment(start,extra,months,reinvest.checked);
+ if(!Number.isSafeInteger(months)||months<1)return invalid(number,'Muddatni musbat butun oy sonida kiriting.');
+ if(range){
+  if(months>Number(range.max)){
+   range.max=months;
+   form.querySelector('.calc-range-labels span:last-child').textContent=months+' oy';
+  }
+  range.value=months;
+  range.style.setProperty('--calc-range-progress',((months-1)/(Number(range.max)-1)*100)+'%');
+ }
+ document.querySelectorAll('[data-month-step]').forEach(b=>b.disabled=months===1&&Number(b.dataset.monthStep)<0);
+ const result=projectInvestment(start,extra,months,reinvest.checked,!chartTicks);
+ const chart=$('#calc-chart');
+ if(!Number.isFinite(result.total)){
+  $('#calc-invested').textContent=money(result.invested)+' so‘m';
+  $('#calc-profit').textContent='—';
+  chart.replaceChildren();
+  chart.removeAttribute('aria-describedby');
+  chart.setAttribute('aria-label','Natija hisoblash diapazonidan oshdi.');
+  chartTicks?.replaceChildren();
+  if(graphScale)graphScale.hidden=true;
+  return invalid(number,'Bu muddat uchun natija hisoblash diapazonidan oshdi.');
+ }
  $('#calc-invested').textContent=money(result.invested)+' so‘m';
  $('#calc-profit').textContent='+'+money(result.profit)+' so‘m';
  if(!chartTicks){
@@ -52,24 +89,24 @@ function render(){
   $('#calc-yield').textContent=result.percentage.toLocaleString('uz-UZ',{maximumFractionDigits:2})+'%';
   $('#calc-status').textContent=months+' oy davomida · '+(reinvest.checked?'reinvestitsiya bilan':'foydani qayta kiritmasdan');$('#calc-chart-end').textContent=months+' oy';
  }
- const chart=$('#calc-chart');chart.replaceChildren();
+ chart.replaceChildren();
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 520 190');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
  const shortTermMagnification=5.25;
- const progressToMaxTerm=Math.max(0,months-12)/(Number(number.max)-12);
- const magnification=shortTermMagnification/(1+(shortTermMagnification-1)*progressToMaxTerm);
+ const progressToUnscaledTerm=Math.max(0,months-12)/(60-12);
+ const magnification=Math.max(1,shortTermMagnification/(1+(shortTermMagnification-1)*progressToUnscaledTerm));
  const visualProfit=result.profit*magnification;
  const top=chartTicks?result.invested+visualProfit:Math.max(result.total,1)*1.08;
  const bottom=chartTicks?0:Math.max(0,Math.min(start,result.invested)*.65),span=top-bottom;
  const left=chartTicks?0:8,right=chartTicks?520:512;
  const x=i=>left+i/months*(right-left),y=chartTicks?v=>165-v/span*154:v=>180-(v-bottom)/span*168;
- const path=key=>result.points.map((p,i)=>(i?'L':'M')+x(i).toFixed(2)+','+y(p[key]).toFixed(2)).join(' ');
+ const path=key=>result.points.map((p,i)=>(i?'L':'M')+x(Math.round(months*(i/(result.points.length-1)))).toFixed(2)+','+y(p[key]).toFixed(2)).join(' ');
  const add=(d,cls)=>{const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('class',cls);svg.append(p)};
  if(chartTicks){
   graphScale.hidden=visualProfit===result.profit;
   if(graphScale.hidden)chart.removeAttribute('aria-describedby');
   else chart.setAttribute('aria-describedby',graphScale.id);
   // Use a whole-month step that divides the term exactly.
-  let intervals = Math.min(4, months);
+  let intervals = Math.min(months>9999?2:4, months);
   while (months % intervals !== 0) intervals--;
   const monthStep = months / intervals;
   for(let i=1;i<intervals;i++)add('M'+x(i*monthStep)+' 12V190','calc-gridline');
@@ -80,7 +117,7 @@ function render(){
    const month = i * monthStep;
    const tick=document.createElement('span');
    tick.style.setProperty('--calc-tick-x',Math.min(89,Math.max(11,i/intervals*100))+'%');
-   tick.textContent=month?month+' oy':'Bugun';
+   tick.textContent=month?(month>9999?scientific.format(month):month)+' oy':'Bugun';
    return tick;
   });
   chartTicks.replaceChildren(...ticks);
@@ -97,9 +134,9 @@ function render(){
  return true;
 }
 [initial,monthly].forEach(el=>{el.addEventListener('input',()=>{el.setCustomValidity('');el.removeAttribute('aria-invalid');if(chartTicks&&el.value.trim())render()});el.addEventListener('blur',()=>{if(/^\d[\d\s]*$/.test(el.value)&&Number.isSafeInteger(amount(el)))el.value=money(amount(el));render()})});
-range?.addEventListener('input',()=>{number.value=range.value;render()});number.addEventListener('input',()=>{if(range&&Number(number.value)>=1&&Number(number.value)<=60)range.value=number.value;render()});reinvest.addEventListener('change',render);
+range?.addEventListener('input',()=>{number.value=range.value;render()});number.addEventListener('input',render);reinvest.addEventListener('change',render);
 document.querySelectorAll('[data-calc-preset]').forEach(b=>b.addEventListener('click',()=>{$('#'+b.dataset.calcTarget).value=money(Number(b.dataset.calcPreset));render()}));
-document.querySelectorAll('[data-month-step]').forEach(b=>b.addEventListener('click',()=>{const value=Math.max(1,Math.min(60,(Number(number.value)||1)+Number(b.dataset.monthStep)));number.value=value;range.value=value;render()}));
+document.querySelectorAll('[data-month-step]').forEach(b=>b.addEventListener('click',()=>{number.value=Math.max(1,(Number(number.value)||1)+Number(b.dataset.monthStep));render()}));
 form.addEventListener('submit',e=>{e.preventDefault();if(!render())form.reportValidity()});
 render();
 

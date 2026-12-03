@@ -87,7 +87,8 @@
 }
 
 .calc-panel-input input {
-  width: 12ch;
+  flex: 1;
+  width: 100%;
   min-width: 0;
   max-width: 100%;
   min-height: 44px;
@@ -100,22 +101,15 @@
 }
 
 .calc-panel-input input[type="number"] {
-  width: 3ch;
   appearance: textfield;
 }
 
 .calc-panel-input input[type="number"]::-webkit-inner-spin-button { appearance: none; }
 .calc-panel-input input::placeholder { color: #68747a; opacity: 1; }
-.calc-panel-input input:placeholder-shown + span { color: #68747a; }
 
-@supports (field-sizing: content) {
-  .calc-panel-input input {
-    width: auto;
-    min-width: 1ch;
-    field-sizing: content;
-  }
-
-  .calc-panel-input input[type="number"] { width: auto; }
+.calc-panel-input > span {
+  flex: none;
+  color: #68747a;
 }
 
 .calc-panel-input input[aria-invalid="true"] { color: #a42323; }
