@@ -18,26 +18,16 @@ const initial=$('#calc-initial'),monthly=$('#calc-monthly'),range=$('#calc-month
 const chartTicks=$('#calc-chart-ticks');
 
 function panelCurves(start, result, y) {
- // Capital tracks equal monthly additions. The profit band shows a normalized growth
- // trend up to the calculated estimate, with no change to the actual payout model.
+ // Equal additions keep the capital edge linear. Shape the band to match the
+ // design's early separation while keeping the calculated amounts at both ends.
  const capitalGrowth=result.invested-start;
- const curvature=5.5;
- const profitScale=result.profit/Math.expm1(curvature);
- const totalAt=time=>start+capitalGrowth*time+profitScale*Math.expm1(curvature*time);
- const totalSlope=time=>capitalGrowth+profitScale*curvature*Math.exp(curvature*time);
- const width=520,segments=8;
  const closeArea=' L520 190 L0 190 Z';
- const capital='M0 '+y(start)+' L520 '+y(result.invested)+closeArea;
- let total='M0 '+y(start);
- for(let i=1;i<=segments;i++){
-  const from=(i-1)/segments,to=i/segments,third=(to-from)/3;
-  const control1=(from+third)*width+' '+y(totalAt(from)+totalSlope(from)*third);
-  const control2=(to-third)*width+' '+y(totalAt(to)-totalSlope(to)*third);
-  total+=' C'+control1+' '+control2+' '+(to*width)+' '+y(totalAt(to));
- }
+ const startPoint='M0 '+y(start);
+ const first=520/3+' '+y(start+capitalGrowth/3+result.profit/10);
+ const second=1040/3+' '+y(start+2*capitalGrowth/3+result.profit*29/30);
  return {
-  capital,
-  total:total+closeArea
+  capital:startPoint+' L520 '+y(result.invested)+closeArea,
+  total:startPoint+' C'+first+' '+second+' 520 '+y(result.total)+closeArea
  };
 }
 

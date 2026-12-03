@@ -53,7 +53,9 @@
   gap: clamp(16px, 2.2cqi, 24px);
 }
 
-.calc-panel-inputs label {
+.calc-panel-field { display: block; cursor: text; }
+
+.calc-panel-field-name {
   display: block;
   margin-bottom: clamp(8px, 1cqi, 11px);
   font-size: clamp(1rem, 1.82cqi, 1.25rem);
@@ -304,7 +306,7 @@
       column-gap: clamp(24px, 5cqi, 60px);
     }
     .calc-panel-inputs { gap: clamp(12px, 2.35svh, 20px); }
-    .calc-panel-inputs label { margin-bottom: 8px; }
+    .calc-panel-field-name { margin-bottom: 8px; }
     .calc-panel-input { min-height: clamp(44px, 6.5svh, 55px); }
     .calc-panel-results { gap: clamp(14px, 2.5svh, 22px); }
     .calc-panel-chart { height: min(clamp(136px, 28svh, 226px), 44cqi); }

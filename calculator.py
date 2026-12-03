@@ -9,18 +9,18 @@ HOME_CALCULATOR = '''<section class="investment-calculator calc-panel" id="kalku
   <h2 class="calc-panel-heading" id="calculator-title">Sarmoyangizni hisoblab ko‘ring</h2>
   <div class="calc-panel-layout">
     <form class="calc-panel-inputs" id="investment-form">
-      <div>
-        <label for="calc-initial">Boshlang‘ich sarmoya</label>
-        <div class="calc-panel-input"><input id="calc-initial" name="initial" type="text" inputmode="numeric" autocomplete="off" value="5 000 000" placeholder="5 000 000" required aria-describedby="calc-error"><span>so‘m</span></div>
-      </div>
-      <div>
-        <label for="calc-monthly">Har oylik sarmoya</label>
-        <div class="calc-panel-input"><input id="calc-monthly" name="monthly" type="text" inputmode="numeric" autocomplete="off" value="5 000 000" placeholder="5 000 000" required aria-describedby="calc-error"><span>so‘m</span></div>
-      </div>
-      <div>
-        <label for="calc-months-number">Sarmoya muddati</label>
-        <div class="calc-panel-input"><input id="calc-months-number" name="months" type="number" min="1" max="60" step="1" value="12" placeholder="12" required aria-describedby="calc-period-unit calc-error"><span id="calc-period-unit">oy</span></div>
-      </div>
+      <label class="calc-panel-field" for="calc-initial">
+        <span class="calc-panel-field-name" id="calc-initial-label">Boshlang‘ich sarmoya</span>
+        <span class="calc-panel-input"><input id="calc-initial" name="initial" type="text" inputmode="numeric" autocomplete="off" value="5 000 000" placeholder="5 000 000" required aria-labelledby="calc-initial-label" aria-describedby="calc-initial-unit calc-error"><span id="calc-initial-unit">so‘m</span></span>
+      </label>
+      <label class="calc-panel-field" for="calc-monthly">
+        <span class="calc-panel-field-name" id="calc-monthly-label">Har oylik sarmoya</span>
+        <span class="calc-panel-input"><input id="calc-monthly" name="monthly" type="text" inputmode="numeric" autocomplete="off" value="5 000 000" placeholder="5 000 000" required aria-labelledby="calc-monthly-label" aria-describedby="calc-monthly-unit calc-error"><span id="calc-monthly-unit">so‘m</span></span>
+      </label>
+      <label class="calc-panel-field" for="calc-months-number">
+        <span class="calc-panel-field-name" id="calc-period-label">Sarmoya muddati</span>
+        <span class="calc-panel-input"><input id="calc-months-number" name="months" type="number" min="1" max="60" step="1" value="12" placeholder="12" required aria-labelledby="calc-period-label" aria-describedby="calc-period-unit calc-error"><span id="calc-period-unit">oy</span></span>
+      </label>
       <p id="calc-error" class="calc-panel-error" role="alert" hidden></p>
       <div class="calc-panel-numbers" aria-live="polite" aria-atomic="true">
         <div><span>Jami kiritilgan:</span><strong id="calc-invested">65 000 000 so‘m</strong></div>
