@@ -1,8 +1,14 @@
 from pathlib import Path
+import hashlib
 import json
 from calculator import HOME_CALCULATOR
 ROOT=Path(__file__).parent
 D=ROOT/'dist'
+FONT_HEAD = (
+ '<link rel="preload" href="/assets/fonts/AsaxiySans-v2.001.woff2" as="font" type="font/woff2" crossorigin>'
+ '<link rel="stylesheet" href="/assets/fonts/asaxiy-sans.css?v=2.001">'
+)
+style_version = hashlib.sha256((D/'assets/style.css').read_bytes()).hexdigest()[:12]
 MARK='<svg viewBox="0 0 2293 2486" fill="currentColor" aria-hidden="true"><path d="M1934.68 2462.62l357.66 -162.62 -844.25 -1836.12 -217.92 464.96 704.92 1533.78 -0.42 0zm-1777.49 -455.81c31.61,-13.72 148.9,-102.72 324.4,-173.42 68.61,-27.04 157.2,-56.15 225.82,-72.37l641.29 -1408.19 -428.36 0 -750.66 1626.95c-4.99,9.56 -9.99,18.3 -12.47,27.03l-0.02 0zm-157.2 309.01l367.64 169.68c155.55,-184.24 511.54,-275.74 730.3,-274.08 389.68,2.91 544.81,96.89 631.31,136.83l-220.41 -476.61c-507.8,-115.62 -999.79,-2.91 -1377,321.48 -22.87,18.71 -126.84,107.71 -131.83,122.27l-0.01 0.42zm899.97 -675.82c0,87.34 99.81,60.3 124.34,60.3 71.11,0 111.46,-7.9 195.05,3.74 64.47,8.32 147.23,34.51 182.57,-38.69 22.87,-53.23 -12.47,-98.56 -40.76,-160.96l-139.31 -301.09c-35.35,-47.83 -111.46,-48.24 -141.83,25.79 -24.96,57.8 -180.07,378.03 -180.07,410.48l0 0.42z"/></svg>'
 BRAND='<span class="brand" aria-label="Asaxiy Invest"><img class="brand-logo brand-logo-light" src="/assets/asaxiy-logo-white.svg" alt="" width="320" height="91"><img class="brand-logo brand-logo-dark" src="/assets/asaxiy-logo-dark.svg" alt="" width="320" height="91"></span>'
 AR='<span class="arrow" aria-hidden="true">↗</span>'
@@ -208,24 +214,23 @@ def save(route,title,body,home=False):
  desc='Asaxiy Invest: kompaniya hikoyasi, mablag‘ning ishlashi, real faoliyat va shar’iy nazorat bilan tanishing.'
  if route=='bizneslar-uchun': desc='Biznesingiz uchun tovar, xomashyo yoki uskunani moliyalashtirish imkoniyatini Asaxiy Invest bilan ko‘rib chiqing. Hamkorlik jarayoni va biznes arizasi.'
  if route=='tasir': desc='Asaxiy Investning jamiyatga ta’siri: moliyaviy odatlar, Islom moliyasi, aqlli sarmoyadorlar hamjamiyati va katta maqsadlar.'
- import hashlib
  motion_css=hashlib.sha256((D/'assets/revolut.css').read_bytes()).hexdigest()[:12]
  motion_js=hashlib.sha256((D/'assets/revolut.js').read_bytes()).hexdigest()[:12]
  has_investment_calculator = home or route not in ('biz-haqimizda', 'tasir', 'bizneslar-uchun', 'hujjatlar')
  footer = FOOTER
  if not home and has_investment_calculator:
   footer = CALCULATOR_PANEL.replace('href="#ilovani-yuklash"', 'href="/#ilovani-yuklash"') + footer
- html=f'''<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} — Asaxiy Invest</title><meta name="description" content="{desc}"><meta name="theme-color" content="#007c7c"><meta property="og:title" content="{title} — Asaxiy Invest"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:image" content="https://asaxiy-invest-hikoya.mirazizmirtolibov.chatgpt.site/assets/city-life.jpg"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="/assets/style.css?v=71"><link rel="stylesheet" href="/assets/revolut.css?v={motion_css}"><script src="/assets/app.js?v=mobile-3" defer></script><script src="/assets/revolut.js?v={motion_js}" defer></script></head><body id="top" class="{'home-page' if home else 'inner-page'}">{business_header(HEADER) if route=='bizneslar-uchun' else home_header(HEADER)}{body}{footer}</body></html>'''
+ html=f'''<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} — Asaxiy Invest</title><meta name="description" content="{desc}"><meta name="theme-color" content="#007c7c"><meta property="og:title" content="{title} — Asaxiy Invest"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:image" content="https://asaxiy-invest-hikoya.mirazizmirtolibov.chatgpt.site/assets/city-life.jpg"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">{FONT_HEAD}<link rel="stylesheet" href="/assets/style.css?v={style_version}"><link rel="stylesheet" href="/assets/revolut.css?v={motion_css}"><script src="/assets/app.js?v=mobile-3" defer></script><script src="/assets/revolut.js?v={motion_js}" defer></script></head><body id="top" class="{'home-page' if home else 'inner-page'}">{business_header(HEADER) if route=='bizneslar-uchun' else home_header(HEADER)}{body}{footer}</body></html>'''
  if route=='qanday-ishlaydi':
   import re
   html=re.sub(r'<section class="next-section">.*?</section>', '', html, count=1, flags=re.S)
-  html=html.replace('class="inner-page"','class="inner-page how-page"').replace('</head>','<link rel="stylesheet" href="/assets/how-story.css?v=58"></head>')
+  html=html.replace('class="inner-page"','class="inner-page how-page"').replace('</head>','<link rel="stylesheet" href="/assets/how-story.css?v=59"></head>')
  if route=='bizneslar-uchun':
-  html=html.replace('class="inner-page"','class="inner-page for-business-page"').replace('class="site-header"','class="site-header over-business-hero"').replace('</head>','<link rel="stylesheet" href="/assets/for-business.css?v=83"><link rel="stylesheet" href="/assets/business-official.css?v=85"><script src="/assets/for-business.js?v=74" defer></script><script src="/assets/business-scenes.js?v=67" defer></script><script src="/assets/business-murabaha.js?v=70" defer></script></head>')
+  html=html.replace('class="inner-page"','class="inner-page for-business-page"').replace('class="site-header"','class="site-header over-business-hero"').replace('</head>','<link rel="stylesheet" href="/assets/for-business.css?v=84"><link rel="stylesheet" href="/assets/business-official.css?v=86"><script src="/assets/for-business.js?v=74" defer></script><script src="/assets/business-scenes.js?v=67" defer></script><script src="/assets/business-murabaha.js?v=70" defer></script></head>')
  if route.startswith(('maqolalar/', 'hikoyalar/')):
-  html=html.replace('class="inner-page"','class="inner-page blog-article-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=66"></head>')
+  html=html.replace('class="inner-page"','class="inner-page blog-article-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=67"></head>')
  if route=='bizneslar':
-  html=html.replace('class="inner-page"','class="inner-page business-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=66"><script src="/assets/article-tags.js?v=1" defer></script></head>')
+  html=html.replace('class="inner-page"','class="inner-page business-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=67"><script src="/assets/article-tags.js?v=1" defer></script></head>')
  if route=='shariy-kengash':
   html=html.replace('class="inner-page"','class="inner-page sharia-page"').replace('</head>','<link rel="stylesheet" href="/assets/sharia.css?v=60"></head>')
  if route=='hujjatlar':
@@ -233,7 +238,7 @@ def save(route,title,body,home=False):
  if route=='xavflar':
   import re
   html=re.sub(r'<section class="next-section">.*?</section>', '', html, count=1, flags=re.S)
-  html=html.replace('class="inner-page"','class="inner-page risks-page"').replace('</head>','<link rel="stylesheet" href="/assets/risks.css?v=52"></head>')
+  html=html.replace('class="inner-page"','class="inner-page risks-page"').replace('</head>','<link rel="stylesheet" href="/assets/risks.css?v=53"></head>')
  if route=='tasir':
   html=html.replace('class="inner-page"', 'class="inner-page impact-page"').replace('class="site-header"', 'class="site-header over-impact-hero"')
   html=html.replace('/assets/city-life.jpg"', '/assets/impact-stock-family.jpg"')
@@ -291,11 +296,13 @@ def save(route,title,body,home=False):
 save('', 'Birga o‘sadigan kelajak',HOME,True)
 save('coin-preview', 'Coin animatsiyasi', HOME, True)
 for route,(title,body) in PAGES.items():save(route,title,body)
-(D/'404.html').write_text('<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/assets/style.css?v=71"><title>Sahifa topilmadi — Asaxiy Invest</title><main class="wrap section"><p class="eyebrow">404</p><h1 style="font-size:clamp(50px,8vw,100px);margin:40px 0">Bu sahifa<br>topilmadi.</h1><a class="btn" href="/">Bosh sahifaga qaytish ↗</a></main></html>')
+(D/'404.html').write_text(f'<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{FONT_HEAD}<link rel="stylesheet" href="/assets/style.css?v={style_version}"><title>Sahifa topilmadi — Asaxiy Invest</title><main class="wrap section"><p class="eyebrow">404</p><h1 style="font-size:clamp(50px,8vw,100px);margin:40px 0">Bu sahifa<br>topilmadi.</h1><a class="btn" href="/">Bosh sahifaga qaytish ↗</a></main></html>')
 (D/'assets/favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-250 -180 2793 2846"><rect x="-250" y="-180" width="2793" height="2846" rx="450" fill="#007c7c"/><path fill="white" d="M1934.68 2462.62l357.66 -162.62 -844.25 -1836.12 -217.92 464.96 704.92 1533.78 -0.42 0zm-1777.49 -455.81c31.61,-13.72 148.9,-102.72 324.4,-173.42 68.61,-27.04 157.2,-56.15 225.82,-72.37l641.29 -1408.19 -428.36 0 -750.66 1626.95c-4.99,9.56 -9.99,18.3 -12.47,27.03l-0.02 0zm-157.2 309.01l367.64 169.68c155.55,-184.24 511.54,-275.74 730.3,-274.08 389.68,2.91 544.81,96.89 631.31,136.83l-220.41 -476.61c-507.8,-115.62 -999.79,-2.91 -1377,321.48 -22.87,18.71 -126.84,107.71 -131.83,122.27l-0.01 0.42zm899.97 -675.82c0,87.34 99.81,60.3 124.34,60.3 71.11,0 111.46,-7.9 195.05,3.74 64.47,8.32 147.23,34.51 182.57,-38.69 22.87,-53.23 -12.47,-98.56 -40.76,-160.96l-139.31 -301.09c-35.35,-47.83 -111.46,-48.24 -141.83,25.79 -24.96,57.8 -180.07,378.03 -180.07,410.48l0 0.42z"/></svg>')
 (D/'robots.txt').write_text('User-agent: *\nDisallow: /\n')
 print(f'Built {len(PAGES)+1} pages')
 
 wheel_preview = D / 'coin-wheel-preview'
 wheel_preview.mkdir(exist_ok=True)
-(wheel_preview / 'index.html').write_bytes(Path('content/coin-wheel-preview.html').read_bytes())
+(wheel_preview / 'index.html').write_text(
+ Path('content/coin-wheel-preview.html').read_text().replace('<style>', FONT_HEAD+'<style>', 1)
+)

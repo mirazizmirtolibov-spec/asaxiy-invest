@@ -109,14 +109,15 @@ function render(){
   let intervals = Math.min(months>9999?2:4, months);
   while (months % intervals !== 0) intervals--;
   const monthStep = months / intervals;
-  for(let i=1;i<intervals;i++)add('M'+x(i*monthStep)+' 12V190','calc-gridline');
+  const tickPosition=i=>11+78*i/intervals;
+  for(let i=1;i<intervals;i++)add('M'+tickPosition(i)*520/100+' 12V190','calc-gridline');
   const areas=panelCurves(start,result,visualProfit,y);
   add(areas.total,'calc-profit-area');
   add(areas.capital,'calc-area');
   const ticks=Array.from({length:intervals+1},(_,i)=>{
    const month = i * monthStep;
    const tick=document.createElement('span');
-   tick.style.setProperty('--calc-tick-x',Math.min(89,Math.max(11,i/intervals*100))+'%');
+   tick.style.setProperty('--calc-tick-x',tickPosition(i)+'%');
    tick.textContent=month?(month>9999?scientific.format(month):month)+' oy':'Bugun';
    return tick;
   });

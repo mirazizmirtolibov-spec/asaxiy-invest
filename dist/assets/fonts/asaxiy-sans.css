@@ -1,0 +1,16 @@
+@font-face {
+  font-family: "Asaxiy Sans";
+  src: url("./AsaxiySans-v2.001.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --font-site: "Asaxiy Sans", Arial, sans-serif;
+}
+
+body,
+body * {
+  font-family: var(--font-site) !important;
+}

@@ -24,7 +24,7 @@ Run `python build.py` after changing content. The CSS and JS are edited directly
 - Company founding year and Shariah oversight information are based on the company's official website; source links appear on the corresponding detail pages.
 - No invented financial performance or social impact statistics are displayed.
 - `robots.txt` disallows indexing while this remains a concept.
-- Fonts: Manrope and DM Sans, loaded from Google Fonts with system fallbacks.
+- Typeface: self-hosted Asaxiy Sans 2.001, with Arial as the fallback.
 
 ## Verified
 
