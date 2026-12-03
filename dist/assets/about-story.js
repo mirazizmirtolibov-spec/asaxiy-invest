@@ -67,7 +67,7 @@
         if (year.dataset.wheelSlot?.startsWith('exit-')) delete year.dataset.wheelSlot;
         delete year.dataset.wheelEntering;
       });
-    }, 550);
+    }, 480);
   }
 
   history.style.setProperty('--history-scroll-stops', scrollStops);
@@ -223,6 +223,10 @@
   let fastScrollUntil = 0;
 
   let lastWheelTime = -Infinity;
+  let lastWheelDirection = 0;
+  let wheelBurstCount = 0;
+  let wheelBurstDistance = 0;
+  let wheelBypassUntil = 0;
   let wheelDistance = 0;
   let wheelStepTimer;
 
@@ -238,21 +242,30 @@
     const delta = event.deltaY * units;
     const now = performance.now();
     const gap = now - lastWheelTime;
+    const direction = Math.sign(delta);
+    const changedDirection = direction !== lastWheelDirection;
     lastWheelTime = now;
-    const speed = Math.abs(delta) / Math.max(gap, 12);
-    // A single mouse-wheel notch can move 100 pixels in one frame even at a slow cadence.
-    if (Math.abs(delta) > 160 || (gap < 50 && speed > 2.5)) fastScrollUntil = now + scrollMomentumMs;
-    const changedDirection = wheelDistance && Math.sign(wheelDistance) !== Math.sign(delta);
-    if (now < fastScrollUntil || changedDirection) {
+    lastWheelDirection = direction;
+    if (gap > 48 || changedDirection) {
+      wheelBurstCount = 0;
+      wheelBurstDistance = 0;
+    }
+    wheelBurstCount++;
+    wheelBurstDistance += Math.abs(delta);
+    // Hardware and OS settings can produce a large delta for one ordinary notch.
+    const largeFlick = Math.abs(delta) >= Math.max(640, innerHeight * .8);
+    const rapidBurst = wheelBurstCount >= 3 && wheelBurstDistance >= 280;
+    if (largeFlick || rapidBurst) wheelBypassUntil = now + scrollMomentumMs;
+    const bypass = now < wheelBypassUntil;
+    if (bypass || changedDirection) {
       clearTimeout(wheelStepTimer);
       wheelStepTimer = undefined;
       wheelDistance = 0;
-      if (now < fastScrollUntil) return;
+      if (bypass) return;
     }
     if (gap > 180) wheelDistance = 0;
 
     const { offset, travel, step } = historyPosition();
-    const direction = Math.sign(delta);
     if (offset < -1 || offset > travel + 1) {
       const edge = direction > 0 ? 0 : travel;
       if ((offset - edge) * direction < 0 && (offset + delta - edge) * direction >= 0) {
@@ -277,7 +290,7 @@
         (nextStep + .5) * current.travel / scrollStops;
       updateHistory(false);
       scrollHistoryTo(target - current.offset, true);
-    }, 50);
+    }, 85);
   }
 
   function update(now = performance.now()) {
@@ -287,7 +300,7 @@
     const elapsed = gap > 50 ? 16 : Math.max(12, gap);
     const speedLimit = touchViewport.matches ? 1.65 : fastScrollSpeed;
     if (distance / elapsed > speedLimit) fastScrollUntil = now + scrollMomentumMs;
-    const trackScroll = distance > 0 && now >= fastScrollUntil;
+    const trackScroll = distance > 0 && now >= Math.max(fastScrollUntil, wheelBypassUntil);
     lastScrollY = window.scrollY;
     lastFrameTime = now;
     if (header && hero) {
