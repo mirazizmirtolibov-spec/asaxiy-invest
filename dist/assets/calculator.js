@@ -37,31 +37,33 @@ function render(){
  const chart=$('#calc-chart');chart.replaceChildren();
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 520 190');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
  const top=Math.max(result.total,1)*1.08,bottom=chartTicks?0:Math.max(0,Math.min(start,result.invested)*.65),span=top-bottom;
- const x=i=>8+i/months*504,y=v=>180-(v-bottom)/span*168;
+ const left=chartTicks?0:8,right=chartTicks?520:512;
+ const x=i=>left+i/months*(right-left),y=v=>180-(v-bottom)/span*168;
  const path=key=>result.points.map((p,i)=>(i?'L':'M')+x(i).toFixed(2)+','+y(p[key]).toFixed(2)).join(' ');
  const add=(d,cls)=>{const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('class',cls);svg.append(p)};
- (chartTicks?[12,54,96,138,180]:[44,108,180]).forEach(v=>add('M8 '+v+'H512','calc-gridline'));
  if(chartTicks){
-  const reverseCapital=result.points.map((p,i)=>'L'+x(i)+','+y(p.invested)).reverse().join(' ');
-  add(path('invested')+' L512 180 L8 180 Z','calc-area');
-  add(path('total')+' '+reverseCapital+' Z','calc-profit-area');
   // Use a whole-month step that divides the term exactly.
   let intervals = Math.min(5, months);
   while (months % intervals !== 0) intervals--;
   const monthStep = months / intervals;
+  for(let i=1;i<intervals;i++)add('M'+x(i*monthStep)+' 0V180','calc-gridline');
+  const baseline=' L'+right+' 190 L'+left+' 190 Z';
+  add(path('total')+baseline,'calc-profit-area');
+  add(path('invested')+baseline,'calc-area');
   const ticks=Array.from({length:intervals+1},(_,i)=>{
    const month = i * monthStep;
    const tick=document.createElement('span');
-   tick.style.left=(x(month)/520*100)+'%';
    tick.textContent=month?month+' oy':'Bugun';
    return tick;
   });
   chartTicks.replaceChildren(...ticks);
  }else{
+  [44,108,180].forEach(v=>add('M8 '+v+'H512','calc-gridline'));
   add(path('total')+' L512 180 L8 180 Z','calc-area');
+  add(path('invested'),'calc-capital-line');add(path('total'),'calc-total-line');
+  const dot=document.createElementNS(ns,'circle');dot.setAttribute('cx','512');dot.setAttribute('cy',y(result.total));dot.setAttribute('r','4');dot.setAttribute('class','calc-endpoint');svg.append(dot);
  }
- add(path('invested'),'calc-capital-line');add(path('total'),'calc-total-line');
- const dot=document.createElementNS(ns,'circle');dot.setAttribute('cx','512');dot.setAttribute('cy',y(result.total));dot.setAttribute('r','4');dot.setAttribute('class','calc-endpoint');svg.append(dot);chart.append(svg);
+ chart.append(svg);
  document.querySelectorAll('[data-calc-preset]').forEach(b=>{const active=amount($('#'+b.dataset.calcTarget))===Number(b.dataset.calcPreset);b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active))});
  chart.setAttribute('aria-label',months+' oyda kiritilgan mablag‘ '+money(result.invested)+' so‘m, taxminiy foyda '+money(result.profit)+' so‘m.');
  return true;

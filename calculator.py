@@ -6,14 +6,7 @@ CALCULATOR = '''<section class="investment-calculator calc-compact" id="kalkulya
 <p id="calc-error" class="calc-error" role="alert" hidden></p>
 </form><div class="calc-result"><div class="calc-result-head"><span class="calc-result-label">Taxminiy yakuniy miqdor</span><div class="calc-total"><output id="calc-total" for="calc-initial calc-monthly calc-months calc-reinvest">6 050 000</output><span>so‘m</span></div><p id="calc-status" class="calc-status" role="status" aria-live="polite" aria-atomic="true">12 oy davomida · reinvestitsiya bilan</p></div><div class="calc-chart" id="calc-chart" role="img" aria-label="Kiritilgan mablag‘ va taxminiy natija grafigi"></div><div class="calc-chart-labels"><span>Bugun</span><span id="calc-chart-end">12 oy</span></div><div class="calc-breakdown"><div><span><i class="calc-dot calc-dot-capital"></i>Jami kiritilgan</span><strong id="calc-invested">5 000 000 so‘m</strong></div><div><span><i class="calc-dot calc-dot-profit"></i>Taxminiy foyda</span><strong id="calc-profit">+1 050 000 so‘m</strong></div></div><output id="calc-yield" hidden>21%</output><button class="btn rv-black calc-submit" type="submit" form="investment-form">Sarmoyani hisoblash <span aria-hidden="true">↗</span></button></div></div><p class="calc-method">Ko‘rsatilgan natija taxminiy hisoblanadi va kafolatlangan daromad emas. Haqiqiy foyda qiymati davr yakunlari bo‘yicha aniqlanadi.</p></section>'''
 HOME_CALCULATOR = '''<section class="investment-calculator calc-panel" id="kalkulyator" aria-labelledby="calculator-title">
-  <div class="calc-panel-heading">
-    <h2 id="calculator-title">Sarmoyangizni<br>hisoblab ko‘ring</h2>
-    <label class="calc-panel-reinvest">
-      <span>Qayta investitsiya qilish</span>
-      <input id="calc-reinvest" name="reinvest" form="investment-form" type="checkbox" role="switch" checked>
-      <span class="calc-panel-switch" aria-hidden="true"></span>
-    </label>
-  </div>
+  <h2 class="calc-panel-heading" id="calculator-title">Sarmoyangizni hisoblab ko‘ring</h2>
   <div class="calc-panel-layout">
     <form class="calc-panel-inputs" id="investment-form">
       <div>
@@ -25,24 +18,30 @@ HOME_CALCULATOR = '''<section class="investment-calculator calc-panel" id="kalku
         <div class="calc-panel-input"><input id="calc-monthly" name="monthly" type="text" inputmode="numeric" autocomplete="off" value="5 000 000" required aria-describedby="calc-error"><span>so‘m</span></div>
       </div>
       <div>
-        <label for="calc-months-number">Sarmoya muddati, oy</label>
-        <div class="calc-panel-input"><input id="calc-months-number" name="months" type="number" min="1" max="60" step="1" value="12" required aria-describedby="calc-error"></div>
+        <label for="calc-months-number">Sarmoya muddati</label>
+        <div class="calc-panel-input"><input id="calc-months-number" name="months" type="number" min="1" max="60" step="1" value="12" required aria-describedby="calc-period-unit calc-error"><span id="calc-period-unit">oy</span></div>
       </div>
       <p id="calc-error" class="calc-panel-error" role="alert" hidden></p>
       <div class="calc-panel-numbers" aria-live="polite" aria-atomic="true">
         <div><span>Jami kiritilgan:</span><strong id="calc-invested">65 000 000 so‘m</strong></div>
         <div><span>Taxminiy foyda:</span><strong id="calc-profit">—</strong></div>
       </div>
+      <p class="calc-panel-method">Ko‘rsatilgan natija taxminiy hisoblanadi va kafolatlangan daromad emas. Haqiqiy foyda qiymati davr yakunlari bo‘yicha aniqlanadi.</p>
     </form>
     <div class="calc-panel-results">
       <div class="calc-panel-graph">
-        <div class="calc-panel-graph-title"><strong>Sarmoya va foyda tarkibi</strong></div>
-        <div class="calc-panel-legend"><span>Kiritilgan mablag‘</span><span>Taxminiy foyda</span></div>
+        <div class="calc-panel-graph-head">
+          <div class="calc-panel-legend"><span>Kiritilgan mablag‘</span><span>Taxminiy foyda</span></div>
+          <label class="calc-panel-reinvest">
+            <span>Qayta investitsiya qilish</span>
+            <input id="calc-reinvest" name="reinvest" form="investment-form" type="checkbox" role="switch" checked>
+            <span class="calc-panel-switch" aria-hidden="true"></span>
+          </label>
+        </div>
         <div class="calc-panel-chart" id="calc-chart" role="img" aria-label="Kiritilgan mablag‘ va taxminiy natija grafigi"></div>
         <div class="calc-panel-ticks" id="calc-chart-ticks" aria-hidden="true"></div>
       </div>
       <a class="calc-panel-cta" href="#ilovani-yuklash">Sarmoya kiritish</a>
     </div>
   </div>
-  <p class="calc-panel-method">Ko‘rsatilgan natija taxminiy hisoblanadi va kafolatlangan daromad emas. Haqiqiy foyda qiymati davr yakunlari bo‘yicha aniqlanadi.</p>
 </section>'''
