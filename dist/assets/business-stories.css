@@ -6,7 +6,7 @@
 .business-page .story-card>div:not(.story-image){padding:clamp(32px,4.5vw,72px);display:flex;flex-direction:column;justify-content:center;min-width:0}
 .business-page .story-card:nth-child(even) .story-image{order:2}
 .business-page .story-meta{margin:0 0 26px;color:#007c7c;font-size:11px;gap:16px}
-.business-page .story-card h3{font-size:clamp(32px,3.5vw,56px);line-height:1.08;letter-spacing:-.045em;margin:0;max-width:none}
+.business-page .story-card h3{font-size:clamp(32px,3.5vw,56px);line-height:1.08;letter-spacing:calc(-.045em + var(--site-tracking-gain));margin:0;max-width:none}
 .business-page .story-card p{display:block;font-size:17px;line-height:1.7;padding:0;margin:26px 0 0;max-width:440px}
 .business-page .story-card>div .story-arrow{display:flex;float:none;order:4;margin-top:32px;color:#007c7c;border-color:#b8ceca;width:44px;height:44px}
 .business-page .story-card>.story-arrow{display:none}

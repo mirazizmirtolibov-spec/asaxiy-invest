@@ -104,7 +104,7 @@
   margin: 0 0 .38em;
   font-size: clamp(2rem, 3.65vw, 3.65rem);
   line-height: 1.04;
-  letter-spacing: -.04em;
+  letter-spacing: calc(-.04em + var(--site-tracking-gain));
 }
 .coin-journey__chapter p {
   margin: 0;

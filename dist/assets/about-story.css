@@ -23,7 +23,7 @@
   filter:blur(clamp(12px,2vw,30px));
   opacity:.82;
 }
-.ab-new-hero h1,.ab-mission h2,.ab-ecosystem h2,.ab-documents h2 {margin:0 0 24px;letter-spacing:-.04em}
+.ab-new-hero h1,.ab-mission h2,.ab-ecosystem h2,.ab-documents h2 {margin:0 0 24px;letter-spacing:calc(-.04em + var(--site-tracking-gain))}
 .ab-new-hero p,.ab-mission p,.ab-ecosystem p,.ab-documents p {max-width:58ch;font-size:var(--type-body);line-height:1.6;margin:0 0 24px}
 .ab-new-hero .btn {background:#fff;color:#131616;border-color:#fff}
 .about-story-page #header {
@@ -60,7 +60,7 @@
 .ab-new-stats .ab-wrap>div {background:#fff;border-radius:24px;padding:28px;min-height:180px}
 .ab-new-stats strong {display:block}
 .ab-stat-icon {display:block;width:30px;height:24px;fill:#000}
-.ab-new-stats strong {font-size:clamp(24px,2.65vw,40px);letter-spacing:-.04em;margin:12px 0 6px}
+.ab-new-stats strong {font-size:clamp(24px,2.65vw,40px);letter-spacing:calc(-.04em + var(--site-tracking-gain));margin:12px 0 6px}
 .ab-new-stats p {margin:0;font-size:var(--type-control);line-height:1.4}
 .ab-mission,.ab-documents {isolation:isolate;position:relative;overflow:hidden}
 .ab-mission {background:#818181;color:#fff;padding:clamp(80px,13vw,210px) 0 0}
@@ -71,7 +71,7 @@
 .ab-history-stage {min-height:var(--history-stage);display:grid;align-items:center;padding:64px 0}
 .ab-history-list {padding:0;list-style:none;margin:0;caret-color:transparent}
 .ab-history-list li {display:grid;grid-template-columns:minmax(114px, .52fr) 1fr;gap:clamp(16px,5vw,80px);align-items:center;width:min(100%,1100px);margin:auto;padding:16px 0}
-.ab-history-year {font-size:clamp(40px,8vw,116px);font-weight:700;line-height:1;letter-spacing:-.06em}
+.ab-history-year {font-size:clamp(40px,8vw,116px);font-weight:700;line-height:1;letter-spacing:calc(-.06em + var(--site-tracking-gain))}
 .ab-history-list h3 {margin:0 0 8px}
 .ab-history-list p {margin:0;color:#c5c5c5;font-size:var(--type-control);line-height:1.45}
 .ab-history.enhanced {height:calc(var(--history-stage) + var(--history-travel))}

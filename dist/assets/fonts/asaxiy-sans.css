@@ -8,7 +8,11 @@
 
 :root {
   --font-site: "Asaxiy Sans", Arial, sans-serif;
+  --site-tracking-gain: .01em;
 }
+
+body { letter-spacing: var(--site-tracking-gain); }
+body :where(button, input, textarea, select) { letter-spacing: inherit; }
 
 body,
 body * {

@@ -3,13 +3,13 @@
 .for-business-page .official-section{padding:80px 0;scroll-margin-top:95px;background:#fff}
 .for-business-page .official-muted{background:var(--site-muted-surface)}
 .for-business-page .official-intro{max-width:820px;margin:0 auto 48px;text-align:center}
-.for-business-page .official-intro h2{font-size:40px;font-weight:700;line-height:1.25;letter-spacing:-.035em;margin:0;text-wrap:balance;color:#191c1d}
+.for-business-page .official-intro h2{font-size:40px;font-weight:700;line-height:1.25;letter-spacing:calc(-.035em + var(--site-tracking-gain));margin:0;text-wrap:balance;color:#191c1d}
 .for-business-page .official-intro p{font-size:17px;line-height:1.8;color:#62676b;margin:20px 0 0}
 .for-business-page .official-grid{display:grid;gap:20px;align-items:stretch}
 .for-business-page .official-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .for-business-page .official-grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .for-business-page .official-card{background:white;border:1px solid #e5e5e5;border-radius:20px;padding:28px;min-width:0}
-.for-business-page .official-card h3{font-size:20px;font-weight:600;line-height:1.35;letter-spacing:-.025em;color:#191c1d;margin:0 0 12px}
+.for-business-page .official-card h3{font-size:20px;font-weight:600;line-height:1.35;letter-spacing:calc(-.025em + var(--site-tracking-gain));color:#191c1d;margin:0 0 12px}
 .for-business-page .official-card p{font-size:15px;line-height:1.8;color:#62676b;margin:0}
 .for-business-page .official-icon{color:#191c1d;width:46px;height:46px;margin-bottom:24px}.for-business-page .official-icon svg{width:100%;height:100%}
 .for-business-page .official-steps{padding:0;list-style:none;margin:0}
@@ -17,7 +17,7 @@
 .for-business-page .official-note{font-size:13px;line-height:1.8;color:#707579;text-align:center;margin:24px auto 0;max-width:850px}
 .for-business-page .official-application .biz-application-grid{max-width:1120px;grid-template-columns:340px minmax(0,1fr);gap:32px}
 .for-business-page .official-sidebar{background:#007c7c;color:#fff;border-radius:24px;padding:30px 28px}
-.for-business-page .official-sidebar h2{font-size:32px;line-height:1.25;letter-spacing:-.03em;margin:0 0 15px;color:#fff}
+.for-business-page .official-sidebar h2{font-size:32px;line-height:1.25;letter-spacing:calc(-.03em + var(--site-tracking-gain));margin:0 0 15px;color:#fff}
 .for-business-page .official-sidebar>p{color:#ffffffdc;font-size:15px;line-height:1.75;margin:0}
 .for-business-page .official-sidebar .biz-form-progress{display:grid;gap:12px;margin:28px 0}
 .for-business-page .official-sidebar .biz-form-progress li{padding:0;border:0}.for-business-page .official-sidebar .biz-form-progress button{border:0;background:transparent;text-align:start;font:inherit;min-height:44px;padding:10px 12px;display:flex;align-items:center;gap:12px;color:#ffffffbc;font-size:13px;line-height:1.5;border-radius:12px}
@@ -35,7 +35,7 @@
 .for-business-page .biz-sales input{width:17px;height:17px;flex:none;margin:3px 0 0;accent-color:#007c7c}
 .for-business-page .official-faq{padding:80px 0;background:#fff}
 .for-business-page .official-faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:65px;align-items:start}
-.for-business-page .official-faq h2{font-size:40px;line-height:1.15;letter-spacing:-.04em;color:#191c1d;margin:0 0 22px}
+.for-business-page .official-faq h2{font-size:40px;line-height:1.15;letter-spacing:calc(-.04em + var(--site-tracking-gain));color:#191c1d;margin:0 0 22px}
 .for-business-page .official-faq-grid>div>p{font-size:16px;line-height:1.8;color:#62676b;max-width:380px}
 .for-business-page .official-faq .faq-list details{border:1px solid #e5e5e5;border-radius:18px;margin-bottom:14px;padding:0 22px}
 .for-business-page .official-faq summary{font-size:17px;line-height:1.5;padding:22px 36px 22px 0}

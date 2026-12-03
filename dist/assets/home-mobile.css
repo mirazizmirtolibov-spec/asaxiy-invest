@@ -11,7 +11,7 @@
   .home-page main > section { min-width: 0; }
   .home-page :is(h1, h2, h3) { overflow-wrap: anywhere; }
   .home-page :is(.rv-business-top, .rv-sharia, .rv-center-heading, .contact-intro) h2 {
-    font-size: var(--home-heading); line-height: 1.12; letter-spacing: -.035em;
+    font-size: var(--home-heading); line-height: 1.12; letter-spacing: calc(-.035em + var(--site-tracking-gain));
   }
   .home-page :is(.rv-business-top, .rv-sharia, .rv-center-heading, .contact-intro) p {
     font-size: 1rem; line-height: 1.6;
@@ -42,7 +42,7 @@
   .home-page .rv-hero:has(.rv-triangle-light) .rv-hero-content h1 {
     margin: 0 auto; max-width: 19ch; width: 100%;
     font-size: clamp(1.875rem, 8.5vw, 3.75rem); line-height: 1.08;
-    letter-spacing: -.025em; text-wrap: balance;
+    letter-spacing: calc(-.025em + var(--site-tracking-gain)); text-wrap: balance;
   }
   .home-page .rv-hero:has(.rv-triangle-light) .rv-hero-copy { margin-top: 22px; max-width: 38ch; }
   .home-page .rv-hero:has(.rv-triangle-light) .rv-hero-copy p {
@@ -89,7 +89,6 @@
   .home-page .rv-sharia p { max-width: 60ch; margin-bottom: 18px; }
   .home-page .rv-sharia .btn { font-size: 1rem; max-width: 100%; }
   .home-page .rv-certificate { max-width: 420px; width: 100%; margin-inline: auto; }
-  .home-page .rv-faq { min-block-size: 0; padding-block: 56px; }
   .home-page .rv-faq .rv-center-heading h2 { font-size: var(--home-heading); margin-block: 14px; }
   .home-page .rv-faq .rv-center-heading p { font-size: 1rem; }
   .home-page .rv-faq .faq-list { margin-top: 28px; }

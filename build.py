@@ -4,9 +4,10 @@ import json
 from calculator import HOME_CALCULATOR
 ROOT=Path(__file__).parent
 D=ROOT/'dist'
+font_style_version = hashlib.sha256((D/'assets/fonts/asaxiy-sans.css').read_bytes()).hexdigest()[:12]
 FONT_HEAD = (
  '<link rel="preload" href="/assets/fonts/AsaxiySans-v2.001.woff2" as="font" type="font/woff2" crossorigin>'
- '<link rel="stylesheet" href="/assets/fonts/asaxiy-sans.css?v=2.001">'
+ f'<link rel="stylesheet" href="/assets/fonts/asaxiy-sans.css?v={font_style_version}">'
 )
 style_version = hashlib.sha256((D/'assets/style.css').read_bytes()).hexdigest()[:12]
 MARK='<svg viewBox="0 0 2293 2486" fill="currentColor" aria-hidden="true"><path d="M1934.68 2462.62l357.66 -162.62 -844.25 -1836.12 -217.92 464.96 704.92 1533.78 -0.42 0zm-1777.49 -455.81c31.61,-13.72 148.9,-102.72 324.4,-173.42 68.61,-27.04 157.2,-56.15 225.82,-72.37l641.29 -1408.19 -428.36 0 -750.66 1626.95c-4.99,9.56 -9.99,18.3 -12.47,27.03l-0.02 0zm-157.2 309.01l367.64 169.68c155.55,-184.24 511.54,-275.74 730.3,-274.08 389.68,2.91 544.81,96.89 631.31,136.83l-220.41 -476.61c-507.8,-115.62 -999.79,-2.91 -1377,321.48 -22.87,18.71 -126.84,107.71 -131.83,122.27l-0.01 0.42zm899.97 -675.82c0,87.34 99.81,60.3 124.34,60.3 71.11,0 111.46,-7.9 195.05,3.74 64.47,8.32 147.23,34.51 182.57,-38.69 22.87,-53.23 -12.47,-98.56 -40.76,-160.96l-139.31 -301.09c-35.35,-47.83 -111.46,-48.24 -141.83,25.79 -24.96,57.8 -180.07,378.03 -180.07,410.48l0 0.42z"/></svg>'
@@ -170,7 +171,7 @@ PAGES['hisobotlar']=('Natijalar va hisobotlar',article('Natijani mazmuni<br>bila
 from offer_page import make_offer
 PAGES['hujjatlar']=('Ommaviy oferta',make_offer(inner_intro))
 
-PAGES['savollar']=('Savol-javob',f'''<main id="main" class="inner-main">{inner_intro('Har bir savolga<br>vaqt ajratamiz.','Birinchi sarmoyadan oldin bilishingiz kerak bo‘lgan muhim jihatlar.','Savol-javob','Ongli qaror savoldan boshlanadi')}<section class="faq" style="padding-bottom:90px"><div class="wrap faq-grid"><div><p class="faq-intro">Javoblar umumiy tushuntirish uchun berilgan. Aniq shartlar ilova va amaldagi shartnomada ko‘rsatiladi.</p><a class="text-link" href="/aloqa/">O‘z savolingizni bering {AR}</a></div>{faq(True)}</div></section>{contact()}</main>''')
+PAGES['savollar']=('Savol-javob',f'''<main id="main" class="inner-main">{inner_intro('Har bir savolga<br>vaqt ajratamiz.','Birinchi sarmoyadan oldin bilishingiz kerak bo‘lgan muhim jihatlar.','Savol-javob','Ongli qaror savoldan boshlanadi')}<section class="faq faq-page-list"><div class="wrap faq-grid"><div><p class="faq-intro">Javoblar umumiy tushuntirish uchun berilgan. Aniq shartlar ilova va amaldagi shartnomada ko‘rsatiladi.</p><a class="text-link" href="/aloqa/">O‘z savolingizni bering {AR}</a></div>{faq(True)}</div></section>{contact()}</main>''')
 PAGES['aloqa']=('Biz bilan aloqa',f'''<main id="main" class="inner-main">{inner_intro('Gaplashib<br>tushunib olamiz.','Shartlar, faoliyat yoki birinchi qadamingiz haqida savolingiz bormi? Biz bilan bog‘laning.','Biz bilan aloqa','Ochiq muloqot')}<div class="wrap"><div class="data-rows" style="margin-bottom:70px"><div class="data-row"><span>Telefon</span><a href="tel:+998785550522">+998 78 555 05 22 ↗</a></div><div class="data-row"><span>Email</span><a href="mailto:support@asaxiyinvest.com">support@asaxiyinvest.com ↗</a></div><div class="data-row"><span>Rasmiy sayt</span><a href="https://asaxiyinvest.com/uz" target="_blank" rel="noopener">asaxiyinvest.com ↗</a></div></div></div>{contact()}</main>''')
 PAGES['bizneslar']=('Mablag‘ yo‘nalishlari',f'''<main id="main" class="inner-main">{inner_intro('Investitsiya, moliyaviy savodxonlik va islomiy moliya blogi','Investitsiya, shaxsiy moliya, moliyaviy savodxonlik, Islomiy moliya va Asaxiy Invest faoliyati haqida foydali maqolalar, tahlillar va yangiliklarni ulashib boramiz.','Mablag‘ yo‘nalishlari','')}<div class="wrap" style="padding-bottom:80px">{story_cards()}</div><div class="wrap"><section class="next-section"><h2>Faoliyatga qo‘yiladigan tamoyillar ham muhim.</h2><a href="/shariy-kengash/" class="btn outline">Shar’iy nazorat {AR}</a></section></div></main>''')
 PAGES['ilova']=('Ilovani yuklash',f'''<main id="main" class="inner-main">{inner_intro('Birinchi qadamingiz<br>shu yerdan.','Asaxiy Invest ilovasini rasmiy do‘kondan yuklang. Avval shartlar bilan tanishing, keyin o‘zingizga mos qaror qiling.','Ilovani yuklash','Ongli sarmoya sari')}<div class="wrap download-layout"><section class="download-panel"><div class="eyebrow light" style="margin-bottom:25px">Asaxiy Invest</div><h2>Kelajagingiz<br>qo‘lingizda.</h2>{stores()}<p>Tugmalar Asaxiy Investning rasmiy ilova sahifalariga olib boradi. iPhone uchun App Store, Android uchun Google Play’ni tanlang.</p></section><div class="download-info"><h2>Shoshilmasdan boshlang.</h2><div class="download-step"><span>01</span><div><h3>Ilovani yuklang</h3><p>Qurilmangizga mos rasmiy do‘konni tanlang.</p></div></div><div class="download-step"><span>02</span><div><h3>Shartlarni o‘rganing</h3><p>Jarayon, komissiyalar, xavflar va qaytarish tartibini tushunib oling.</p></div></div><div class="download-step"><span>03</span><div><h3>O‘z qaroringizni qabul qiling</h3><p>Maqsadingiz, imkoniyatingiz va xavfga munosabatingizni hisobga oling.</p></div></div><a class="text-link" href="/qanday-ishlaydi/">Avval jarayonni o‘rganaman {AR}</a></div></div></main>''')
@@ -224,25 +225,25 @@ def save(route,title,body,home=False):
  if route=='qanday-ishlaydi':
   import re
   html=re.sub(r'<section class="next-section">.*?</section>', '', html, count=1, flags=re.S)
-  html=html.replace('class="inner-page"','class="inner-page how-page"').replace('</head>','<link rel="stylesheet" href="/assets/how-story.css?v=59"></head>')
+  html=html.replace('class="inner-page"','class="inner-page how-page"').replace('</head>','<link rel="stylesheet" href="/assets/how-story.css?v=60"></head>')
  if route=='bizneslar-uchun':
-  html=html.replace('class="inner-page"','class="inner-page for-business-page"').replace('class="site-header"','class="site-header over-business-hero"').replace('</head>','<link rel="stylesheet" href="/assets/for-business.css?v=84"><link rel="stylesheet" href="/assets/business-official.css?v=86"><script src="/assets/for-business.js?v=74" defer></script><script src="/assets/business-scenes.js?v=67" defer></script><script src="/assets/business-murabaha.js?v=70" defer></script></head>')
+  html=html.replace('class="inner-page"','class="inner-page for-business-page"').replace('class="site-header"','class="site-header over-business-hero"').replace('</head>','<link rel="stylesheet" href="/assets/for-business.css?v=85"><link rel="stylesheet" href="/assets/business-official.css?v=87"><script src="/assets/for-business.js?v=74" defer></script><script src="/assets/business-scenes.js?v=67" defer></script><script src="/assets/business-murabaha.js?v=70" defer></script></head>')
  if route.startswith(('maqolalar/', 'hikoyalar/')):
-  html=html.replace('class="inner-page"','class="inner-page blog-article-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=67"></head>')
+  html=html.replace('class="inner-page"','class="inner-page blog-article-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=68"></head>')
  if route=='bizneslar':
-  html=html.replace('class="inner-page"','class="inner-page business-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=67"><script src="/assets/article-tags.js?v=1" defer></script></head>')
+  html=html.replace('class="inner-page"','class="inner-page business-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=68"><script src="/assets/article-tags.js?v=1" defer></script></head>')
  if route=='shariy-kengash':
-  html=html.replace('class="inner-page"','class="inner-page sharia-page"').replace('</head>','<link rel="stylesheet" href="/assets/sharia.css?v=60"></head>')
+  html=html.replace('class="inner-page"','class="inner-page sharia-page"').replace('</head>','<link rel="stylesheet" href="/assets/sharia.css?v=61"></head>')
  if route=='hujjatlar':
-  html=html.replace('class="inner-page"','class="inner-page offer-page"').replace('</head>','<link rel="stylesheet" href="/assets/offer.css?v=59"></head>')
+  html=html.replace('class="inner-page"','class="inner-page offer-page"').replace('</head>','<link rel="stylesheet" href="/assets/offer.css?v=60"></head>')
  if route=='xavflar':
   import re
   html=re.sub(r'<section class="next-section">.*?</section>', '', html, count=1, flags=re.S)
-  html=html.replace('class="inner-page"','class="inner-page risks-page"').replace('</head>','<link rel="stylesheet" href="/assets/risks.css?v=53"></head>')
+  html=html.replace('class="inner-page"','class="inner-page risks-page"').replace('</head>','<link rel="stylesheet" href="/assets/risks.css?v=54"></head>')
  if route=='tasir':
   html=html.replace('class="inner-page"', 'class="inner-page impact-page"').replace('class="site-header"', 'class="site-header over-impact-hero"')
   html=html.replace('/assets/city-life.jpg"', '/assets/impact-stock-family.jpg"')
-  html=html.replace('</head>', '<link rel="stylesheet" href="/assets/impact.css?v=40"><script src="/assets/impact.js?v=40" defer></script></head>')
+  html=html.replace('</head>', '<link rel="stylesheet" href="/assets/impact.css?v=41"><script src="/assets/impact.js?v=40" defer></script></head>')
   html=html.replace('Biznes hikoyalari va stock tasvirlar tushuntirish uchun tanlangan; ular haqiqiy hamkorlik yoki natijani tasdiqlamaydi.', 'Sarmoyadorlar fikri va stock suratlar manbalari sahifada keltirilgan.')
  if not has_investment_calculator:
   html = html.replace('href="#kalkulyator"', 'href="/#kalkulyator"')
@@ -252,7 +253,7 @@ def save(route,title,body,home=False):
   html=html.replace('/assets/city-life.jpg"', '/assets/about-forum-hero.webp"')
   story_css = hashlib.sha256((D/'assets/about-story.css').read_bytes()).hexdigest()[:12]
   story_js = hashlib.sha256((D/'assets/about-story.js').read_bytes()).hexdigest()[:12]
-  html=html.replace('</head>', f'<link rel="stylesheet" href="/assets/about.css?v=39"><link rel="stylesheet" href="/assets/about-story.css?v={story_css}"><script src="/assets/about-story.js?v={story_js}" defer></script></head>')
+  html=html.replace('</head>', f'<link rel="stylesheet" href="/assets/about.css?v=40"><link rel="stylesheet" href="/assets/about-story.css?v={story_css}"><script src="/assets/about-story.js?v={story_js}" defer></script></head>')
   html=html.replace('Biznes hikoyalari va stock tasvirlar tushuntirish uchun tanlangan; ular haqiqiy hamkorlik yoki natijani tasdiqlamaydi.', 'Ushbu sahifadagi Asaxiy do‘konlari suratlari va tarixiy raqamlar manbalari yuqorida keltirilgan.')
  html=html.replace('href="/ilova/"', 'href="/#ilovani-yuklash"')
  if 'id="kalkulyator"' in html:
@@ -280,7 +281,7 @@ def save(route,title,body,home=False):
  html=html.replace('↗','<svg class="arrow-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
  html=html.replace('</head>', '<link rel="stylesheet" href="/assets/site-navigation.css?v=4"></head>')
  if home:
-  html = html.replace('</head>', '<link rel="stylesheet" href="/assets/coin-journey.css?v=25"><script src="/assets/coin-journey.js?v=42" defer></script></head>')
+  html = html.replace('</head>', '<link rel="stylesheet" href="/assets/coin-journey.css?v=26"><script src="/assets/coin-journey.js?v=42" defer></script></head>')
  if has_investment_calculator:
   calculator_css = hashlib.sha256((D/'assets/calculator-panel.css').read_bytes()).hexdigest()[:12]
   html = html.replace('</head>', f'<link rel="stylesheet" href="/assets/calculator-panel.css?v={calculator_css}"></head>')
