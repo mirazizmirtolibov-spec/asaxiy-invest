@@ -63,7 +63,7 @@
     arcFrame = 0;
     if (!orbit || reducedMotion.matches || document.hidden) return;
     orbitStarted ??= now;
-    const {radius, docking, width, wheelCount, wheelSpeed} = orbit;
+    const {radius, docking, width, wheelCount, wheelSpeed, left, right, blurZone, maxBlur} = orbit;
     const wheelPitch = 2 * Math.PI / wheelCount;
     const phase = wheelPitch * .25 - (now - orbitStarted) / 1000 * wheelSpeed;
     if (gapSlot !== null && gapSlot >= wheelCount) gapSlot = null;
@@ -78,7 +78,13 @@
     function paintWheelCoin(piece, p) {
       piece.style.visibility = p.front ? 'visible' : 'hidden';
       if (!p.front) return;
-      piece.style.transform = `translate3d(${width / 2 + p.x}px,${p.y}px,0) translate(-50%,-50%) rotate(${p.tilt}deg)`;
+      const x = width / 2 + p.x;
+      piece.style.transform = `translate3d(${x}px,${p.y}px,0) translate(-50%,-50%) rotate(${p.tilt}deg)`;
+      if (maxBlur) {
+        const edgeDistance = Math.min(x - left, right - x);
+        const blur = Math.round(ease(1 - edgeDistance / blurZone) * maxBlur * 2) / 2;
+        writeStyle(piece, '--wheel-coin-filter', blur ? `blur(${blur}px)` : 'none', true);
+      }
       piece.style.zIndex = String(Math.round(100 - Math.abs(p.tilt)));
     }
     wheelCoins.forEach((piece, index) => {
@@ -194,13 +200,24 @@
     const arcX = bounds.width / 2;
     const arcY = bounds.top + arcOffset - stageTop;
     const arcTop = bounds.top + arcOffset;
+    const wheelCoinWidth = mobile ? Math.min(bounds.width * .41, 492) : Math.min(bounds.width * .175, 246);
     if (arcTop < innerHeight * 1.55 && arcTop > -coinWidth * 3) {
       const radius = bounds.width * .76;
-      orbit = {radius, docking, width: bounds.width, wheelCount: mobile ? mobileWheelCount : desktopWheelCount, wheelSpeed: mobile ? mobileWheelSpeed : desktopWheelSpeed};
       const first = !mobile && storyCards[0]?.getBoundingClientRect();
       const last = !mobile && storyCards.at(-1)?.getBoundingClientRect();
-      writeStyle(canvas, '--wheel-cut-left', (first ? first.left - bounds.left : 0) + 'px', true);
-      writeStyle(canvas, '--wheel-cut-right', (last ? bounds.right - last.right : 0) + 'px', true);
+      const left = first ? first.left - bounds.left : 0;
+      const right = last ? last.right - bounds.left : bounds.width;
+      const feather = Math.min(144, Math.max(44, bounds.width * .095));
+      orbit = {
+        radius, docking, width: bounds.width, left, right,
+        wheelCount: mobile ? mobileWheelCount : desktopWheelCount,
+        wheelSpeed: mobile ? mobileWheelSpeed : desktopWheelSpeed,
+        blurZone: wheelCoinWidth / 2 + feather * .7,
+        maxBlur: mobile ? 0 : 12
+      };
+      writeStyle(canvas, '--wheel-cut-left', left + 'px', true);
+      writeStyle(canvas, '--wheel-cut-right', (bounds.width - right) + 'px', true);
+      writeStyle(canvas, '--wheel-feather', feather + 'px', true);
       canvas.classList.add('is-wheeling');
       if (!arcFrame) arcFrame = requestAnimationFrame(drawArc);
     } else {
@@ -229,7 +246,7 @@
       mobileDockY = undefined;
     }
     const positionX = showcaseX + (arcX - showcaseX) * docking;
-    const positionScale = holding ? showcaseScale : scale + ((mobile ? Math.min(bounds.width * .205, 246) * 2 : Math.min(bounds.width * .175, 246)) / coinWidth - scale) * docking;
+    const positionScale = holding ? showcaseScale : scale + (wheelCoinWidth / coinWidth - scale) * docking;
     writeStyle(coin, '--coin-x', positionX + 'px', true);
     writeStyle(coin, '--coin-y', positionY + 'px', true);
     writeStyle(coin, '--coin-scale', positionScale, true);

@@ -281,7 +281,9 @@ def save(route,title,body,home=False):
  html=html.replace('↗','<svg class="arrow-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
  html=html.replace('</head>', '<link rel="stylesheet" href="/assets/site-navigation.css?v=4"></head>')
  if home:
-  html = html.replace('</head>', '<link rel="stylesheet" href="/assets/coin-journey.css?v=26"><script src="/assets/coin-journey.js?v=42" defer></script></head>')
+  coin_css = hashlib.sha256((D/'assets/coin-journey.css').read_bytes()).hexdigest()[:12]
+  coin_js = hashlib.sha256((D/'assets/coin-journey.js').read_bytes()).hexdigest()[:12]
+  html = html.replace('</head>', f'<link rel="stylesheet" href="/assets/coin-journey.css?v={coin_css}"><script src="/assets/coin-journey.js?v={coin_js}" defer></script></head>')
  if has_investment_calculator:
   calculator_css = hashlib.sha256((D/'assets/calculator-panel.css').read_bytes()).hexdigest()[:12]
   html = html.replace('</head>', f'<link rel="stylesheet" href="/assets/calculator-panel.css?v={calculator_css}"></head>')
