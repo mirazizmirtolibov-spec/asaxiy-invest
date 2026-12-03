@@ -17,33 +17,16 @@ const $=s=>document.querySelector(s),money=n=>Math.round(n).toLocaleString('fr-F
 const initial=$('#calc-initial'),monthly=$('#calc-monthly'),range=$('#calc-months'),number=$('#calc-months-number'),reinvest=$('#calc-reinvest'),error=$('#calc-error');
 const chartTicks=$('#calc-chart-ticks');
 
-function panelCurves(points, months, x, y) {
- // Quarterly samples show the overall trend while keeping payout dates and final values exact.
- const samples=points.flatMap((point, month)=>month%3===0||month===months?[{...point,month}]:[]);
- const capital=samples.map(point=>point.invested);
- const profit=samples.map(point=>point.total-point.invested);
- function slopes(values) {
-  const rates=values.slice(1).map((value,i)=>(value-values[i])/(samples[i+1].month-samples[i].month));
-  return values.map((_,i)=>{
-   if(i===0)return 0;
-   if(i===values.length-1)return rates[i-1];
-   const left=rates[i-1],right=rates[i];
-   return left>0&&right>0?2*left*right/(left+right):0;
-  });
- }
- const capitalSlopes=slopes(capital),profitSlopes=slopes(profit);
- function area(values,tangents) {
-  let path='M'+x(0)+','+y(values[0]);
-  for(let i=1;i<samples.length;i++){
-   const from=samples[i-1].month,to=samples[i].month,third=(to-from)/3;
-   path+=' C'+x(from+third)+','+y(values[i-1]+tangents[i-1]*third)+
-     ' '+x(to-third)+','+y(values[i]-tangents[i]*third)+' '+x(to)+','+y(values[i]);
-  }
-  return path+' L520 190 L0 190 Z';
- }
+function panelCurves(start, result, y) {
+ // The panel shows a smooth trend between the calculated starting and ending amounts.
+ const capitalGrowth=result.invested-start;
+ const firstControl=start+capitalGrowth*.055;
+ const secondControl=start+capitalGrowth*.59;
+ const area=(first,second,end)=>
+  'M0 '+y(start)+' C156 '+y(first)+' 343.2 '+y(second)+' 520 '+y(end)+' L520 190 L0 190 Z';
  return {
-  capital:area(capital,capitalSlopes),
-  total:area(samples.map(point=>point.total),capitalSlopes.map((rate,i)=>rate+profitSlopes[i]))
+  capital:area(firstControl,secondControl,result.invested),
+  total:area(firstControl,secondControl+result.profit*.4,result.total)
  };
 }
 
@@ -78,7 +61,7 @@ function render(){
   while (months % intervals !== 0) intervals--;
   const monthStep = months / intervals;
   for(let i=1;i<intervals;i++)add('M'+x(i*monthStep)+' 0V180','calc-gridline');
-  const areas=panelCurves(result.points,months,x,y);
+  const areas=panelCurves(start,result,y);
   add(areas.total,'calc-profit-area');
   add(areas.capital,'calc-area');
   const ticks=Array.from({length:intervals+1},(_,i)=>{
