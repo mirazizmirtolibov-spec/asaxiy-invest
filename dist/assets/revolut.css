@@ -1245,12 +1245,12 @@ html:has(.rv-download--qr:target) { scroll-padding-top: var(--download-nav-heigh
     linear-gradient(0deg, #061511e0, transparent 70%),
     linear-gradient(180deg, #061511d1, transparent 36%);
 }
-.home-page .rv-sharia:has(+ .rv-faq) { padding-bottom: clamp(36px, 4vw, 56px); }
+.home-page .rv-sharia:has(+ .rv-faq) { padding-bottom: clamp(46px, 4.8vw, 68px); }
 .home-page .rv-faq {
   background: #fff;
-  padding-block: clamp(34px, 3vw, 44px);
+  padding-block: clamp(42px, 3.6vw, 54px);
 }
-.home-page .rv-faq + .home-calculator { padding-block-start: clamp(40px, 3.6vw, 54px); }
+.home-page .rv-faq + .home-calculator { padding-block-start: clamp(46px, 4.5vw, 65px); }
 .inner-page .faq-page-list {
   background: #fff;
   padding-block-end: clamp(26px, 4vw, 44px);
