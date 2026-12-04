@@ -203,7 +203,6 @@
 
   function setupEcosystem() {
     const section = page.querySelector('.ab-ecosystem');
-    const toggle = section.querySelector('.ab-needs-toggle');
     const rows = [...section.querySelectorAll('.ab-needs')].map(paragraph => {
       const options = [...paragraph.querySelectorAll('.ab-need')];
       const typing = document.createElement('span');
@@ -220,7 +219,6 @@
     const fadeTime = 340;
     let index = 0;
     let visible = false;
-    let paused = false;
     let started = false;
     let timer;
     let typingFrame;
@@ -286,18 +284,12 @@
 
     function schedule() {
       clearAnimation();
-      if (!visible || paused || document.hidden) return;
+      if (!visible || document.hidden) return;
       if (!started && !motion.matches) typeCurrent();
       else hold();
       started = true;
     }
 
-    toggle.hidden = false;
-    toggle.addEventListener('click', () => {
-      paused = !paused;
-      toggle.textContent = paused ? 'Matn almashishini davom ettirish' : 'Matn almashishini to‘xtatish';
-      schedule();
-    });
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       schedule();

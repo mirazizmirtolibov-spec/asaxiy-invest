@@ -192,7 +192,6 @@ ABOUT = f'''<main id="main" class="inner-main about-story about-redesign">
 <div><h2>Bir nom ostida.<br>Turli <em>ehtiyojlar</em> uchun.</h2><p>Xarid qilish, o‘rganish, uyga qulaylik yaratish yoki kelajak uchun mablag‘ ajratish. Har bir loyihamizning ortida insonlarning muammolariga yechim mavjud.</p></div>
 <div class="ab-ecosystem-projects">
 <ul>{ecosystem_items()}</ul>
-<button class="ab-needs-toggle" type="button" hidden>Matn almashishini to‘xtatish</button>
 </div>
 </section>
 {TEAM}

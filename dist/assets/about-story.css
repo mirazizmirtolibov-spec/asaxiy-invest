@@ -164,22 +164,6 @@
 @keyframes ab-need-fade {
   to {opacity:0;filter:blur(5px)}
 }
-.ab-needs-toggle {
-  display:inline-flex;
-  align-items:center;
-  min-height:44px;
-  margin-top:8px;
-  padding:0;
-  border:0;
-  background:transparent;
-  color:var(--brand-primary);
-  font:inherit;
-  font-size:var(--type-caption);
-  text-align:left;
-  text-decoration:underline;
-  cursor:pointer;
-}
-.ab-needs-toggle[hidden] {display:none}
 .ab-documents {background:#adfff9;color:#122728}
 .ab-documents .ab-wrap {padding-block:clamp(60px,10vw,150px)}
 .ab-doc-carousel {min-width:0;text-align:center}
