@@ -119,6 +119,51 @@ DOCUMENT_SLIDES = "".join(
     for index, (image, label) in enumerate(DOCUMENTS)
 )
 
+ECOSYSTEM_NEEDS = (
+    ("Asaxiy Market", (
+        "Ishingizga mos noutbuk tanlayotganingizda.",
+        "Musiqa tinglashga qulay quloqchin izlaganingizda.",
+        "Uyda ishlash uchun ko‘zni toliqtirmaydigan monitor tanlayotganingizda.",
+        "Eski telefoningizning quvvati bir kunga ham yetmay qolganda.",
+        "Farzandingizga birinchi telefonini tanlayotganingizda.",
+        "Uyingizga qaysi turdagi changyutkich mos kelishini o‘ylaganingizda.",
+    )),
+    ("Asaxiy Books", (
+        "Hamma gapirayotgan kitobni o‘zbek tilida o‘qigingiz kelganda.",
+        "Kechqurun farzandingiz bilan birga o‘qishga ertak izlaganingizda.",
+        "Yaqin insoningizga uning didiga mos kitob sovg‘a qilgingiz kelganda.",
+        "Bolaligingizda o‘qigan asarni farzandingiz ham o‘qishini istaganingizda.",
+        "Sevimli yozuvchingizning yangi asarini o‘zbek tilida izlaganingizda.",
+        "Safarga qaysi kitobni olib ketishni o‘ylaganingizda.",
+    )),
+    ("Asaxiy Murobaha", (
+        "Muzlatkichni almashtirish kerak bo‘lib qolganda.",
+        "O‘quv yili yaqinlashib, farzandingizga dars uchun noutbuk kerak bo‘lganda.",
+        "Yozning eng issiq kunlarida konditsioner olishga to‘g‘ri kelganda.",
+        "Kir yuvish mashinasi buzilib, usta «yangisini olgan ma’qul» deganda.",
+        "Yangi uyga ko‘chib, bir nechta jihozni birdan olish kerak bo‘lganda.",
+        "Buyurtmalarni davom ettirish uchun eskirgan ish qurolingizni almashtirish kerak bo‘lganda.",
+    )),
+    ("Asaxiy Invest", (
+        "Farzandingiz universitetga kirishi uchun pul yig‘moqchi bo‘lganingizda.",
+        "Uy olish uchun boshlang‘ich to‘lovni oz-ozdan yig‘moqchi bo‘lganingizda.",
+        "Bir necha yildan keyin o‘z ishingizni boshlash uchun hozirdan pul ajratgingiz kelganda.",
+        "Farzandingiz ulg‘ayguncha unga atab pul yig‘ib bormoqchi bo‘lganingizda.",
+        "Nafaqada ham sevimli mashg‘ulotlaringizga pul ajrata olishni istaganingizda.",
+        "Birinchi mashinangiz uchun har oy pul ajratmoqchi bo‘lganingizda.",
+    )),
+)
+
+
+def ecosystem_items():
+    items = []
+    for name, needs in ECOSYSTEM_NEEDS:
+        lines = [f'<span class="ab-need ab-need-current">{escape(needs[0])}</span>']
+        lines.extend(f'<span class="ab-need" aria-hidden="true">{escape(need)}</span>' for need in needs[1:])
+        items.append(f'<li><h3>{escape(name)}</h3><p class="ab-needs">{"".join(lines)}</p></li>')
+    return "".join(items)
+
+
 ABOUT = f'''<main id="main" class="inner-main about-story about-redesign">
 <section class="ab-new-hero"><div class="ab-wrap">
 <h1>Hammasi bir piyola choy ustida boshlandi.</h1>
@@ -135,9 +180,12 @@ ABOUT = f'''<main id="main" class="inner-main about-story about-redesign">
 <div class="ab-history-controls" hidden><button type="button" data-history-step="-1" aria-label="Oldingi yil">↑</button><button type="button" data-history-step="1" aria-label="Keyingi yil">↓</button><button type="button" data-history-pause aria-label="Avtomatik almashishni to‘xtatish">Ⅱ</button></div>
 </div></div></section>
 <section class="ab-new-stats" aria-label="Asaxiy raqamlarda"><div class="ab-wrap">{STAT_ITEMS}</div></section>
-<section class="ab-wrap ab-ecosystem">
+<section class="ab-wrap ab-ecosystem" id="loyihalar">
 <div><h2>Bir nom ostida.<br>Turli <em>ehtiyojlar</em> uchun.</h2><p>Xarid qilish, o‘rganish, uyga qulaylik yaratish yoki kelajak uchun mablag‘ ajratish. Har bir loyihamizning ortida insonlarning muammolariga yechim mavjud.</p></div>
-<ul><li><h3>Asaxiy Market</h3><p>Texnika va kundalik xaridlar</p></li><li><h3>Asaxiy Books</h3><p>Kitoblar, tarjima va nashriyot</p></li><li><h3>Asaxiy Murobaha</h3><p>Mahsulotlarni bo‘lib to‘lash</p></li><li><h3>Asaxiy Invest</h3><p>Qadriyatlarga asoslangan sarmoya</p></li></ul>
+<div class="ab-ecosystem-projects">
+<ul>{ecosystem_items()}</ul>
+<button class="ab-needs-toggle" type="button" hidden>Matn almashishini to‘xtatish</button>
+</div>
 </section>
 {TEAM}
 <section class="ab-documents"><div class="ab-depth" aria-hidden="true"></div><div class="ab-wrap">

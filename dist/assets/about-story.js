@@ -182,6 +182,113 @@
   new IntersectionObserver(([entry]) => { docsVisible = entry.isIntersecting; }, { threshold: .3 }).observe(carousel);
   scheduleDocument();
 
+  function setupEcosystem() {
+    const section = page.querySelector('.ab-ecosystem');
+    const toggle = section.querySelector('.ab-needs-toggle');
+    const rows = [...section.querySelectorAll('.ab-needs')].map(paragraph => {
+      const options = [...paragraph.querySelectorAll('.ab-need')];
+      const typing = document.createElement('span');
+      typing.setAttribute('aria-hidden', 'true');
+      const prefix = document.createTextNode('');
+      const rest = document.createElement('span');
+      rest.className = 'ab-need-rest';
+      typing.append(prefix, rest);
+      paragraph.append(typing);
+      return { options, prefix, rest };
+    });
+    const optionCount = rows[0].options.length;
+    const readingTime = 8000;
+    const fadeTime = 340;
+    let index = 0;
+    let visible = false;
+    let paused = false;
+    let started = false;
+    let timer;
+    let typingFrame;
+
+    function clearAnimation() {
+      clearTimeout(timer);
+      cancelAnimationFrame(typingFrame);
+      section.classList.remove('is-typing', 'is-fading');
+      rows.forEach(({ prefix, rest }) => {
+        prefix.data = '';
+        rest.textContent = '';
+      });
+    }
+
+    function hold() {
+      timer = setTimeout(() => {
+        if (motion.matches) {
+          next();
+        } else {
+          section.classList.add('is-fading');
+          timer = setTimeout(next, fadeTime);
+        }
+      }, readingTime);
+    }
+
+    function typeCurrent() {
+      const texts = rows.map(({ options }) => Array.from(options[index].textContent));
+      const duration = Math.min(2100, Math.max(...texts.map(text => text.length)) * 26);
+      let start;
+      section.classList.add('is-typing');
+      function step(time) {
+        start ??= time;
+        const progress = Math.min((time - start) / duration, 1);
+        rows.forEach(({ prefix, rest }, row) => {
+          const text = texts[row];
+          const count = Math.floor(text.length * progress);
+          prefix.data = text.slice(0, count).join('');
+          rest.textContent = text.slice(count).join('');
+        });
+        if (progress < 1) {
+          typingFrame = requestAnimationFrame(step);
+        } else {
+          clearAnimation();
+          hold();
+        }
+      }
+      step(performance.now());
+    }
+
+    function next() {
+      clearAnimation();
+      const previous = index;
+      index = (index + 1) % optionCount;
+      rows.forEach(({ options }) => {
+        options[previous].classList.remove('ab-need-current');
+        options[previous].setAttribute('aria-hidden', 'true');
+        options[index].classList.add('ab-need-current');
+        options[index].removeAttribute('aria-hidden');
+      });
+      if (motion.matches) hold();
+      else typeCurrent();
+    }
+
+    function schedule() {
+      clearAnimation();
+      if (!visible || paused || document.hidden) return;
+      if (!started && !motion.matches) typeCurrent();
+      else hold();
+      started = true;
+    }
+
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      paused = !paused;
+      toggle.textContent = paused ? 'Matn almashishini davom ettirish' : 'Matn almashishini to‘xtatish';
+      schedule();
+    });
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      schedule();
+    });
+    observer.observe(section.querySelector('ul'));
+    document.addEventListener('visibilitychange', schedule);
+    motion.addEventListener('change', schedule);
+  }
+  setupEcosystem();
+
   if (!motion.matches) {
     const portraits = page.querySelectorAll('.ab-team .ab-team-photo');
     const portraitObserver = new IntersectionObserver(entries => {
