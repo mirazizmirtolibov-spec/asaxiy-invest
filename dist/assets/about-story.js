@@ -27,6 +27,7 @@
   let currentYear = 0;
   let scrollStep;
   let historyPaused = false;
+  let historyStarted = false;
   let historyVisible = false;
   let leavingTimer;
   let historyTimer;
@@ -85,6 +86,7 @@
 
       if (travel > 0 && offset >= 0 && offset <= travel) {
         const step = Math.min(scrollStops - 1, Math.floor(offset / travel * scrollStops));
+        historyStarted = step > 0;
         if (step !== scrollStep && step !== currentYear) {
           showYear(step, step > (scrollStep ?? currentYear) ? 1 : -1);
           changedYear = true;
@@ -99,7 +101,7 @@
 
   function scheduleHistory() {
     clearTimeout(historyTimer);
-    if (motion.matches || !historyVisible || historyPaused || document.hidden ||
+    if (motion.matches || !historyVisible || !historyStarted || historyPaused || document.hidden ||
         currentYear === scrollStops - 1) return;
     historyTimer = setTimeout(() => {
       if (!historyControls.contains(document.activeElement)) showYear(currentYear + 1);
@@ -332,7 +334,7 @@
   });
 
   let frame = 0;
-  let lastScrollY;
+  let lastScrollY = window.scrollY;
 
   function update() {
     frame = 0;
@@ -341,12 +343,12 @@
     if (header && hero) {
       const bar = header.getBoundingClientRect();
       const overHero = hero.getBoundingClientRect().bottom > bar.top;
-      const overlapsBar = bounds => bounds.height > 0 && bounds.width > 0 &&
-        bounds.top < bar.bottom && bounds.bottom > bar.top &&
+      const reachedBar = bounds => bounds.height > 0 && bounds.width > 0 &&
+        bounds.top < bar.bottom &&
         bounds.left < bar.right && bounds.right > bar.left;
       const overContent = overHero && (
-        heroText.some(contents => [...contents.getClientRects()].some(overlapsBar)) ||
-        heroMedia.some(element => overlapsBar(element.getBoundingClientRect()))
+        heroText.some(contents => [...contents.getClientRects()].some(reachedBar)) ||
+        heroMedia.some(element => reachedBar(element.getBoundingClientRect()))
       );
       header.classList.toggle('over-story-hero', overHero);
       header.classList.toggle('over-story-content', overContent);
