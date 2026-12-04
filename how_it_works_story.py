@@ -24,5 +24,5 @@ HOW_IT_WORKS = '''
 <p>Jarayonning yana bir muhim tomoni bor: savdo har doim ham kutilgandek kechmaydi. Foyda kamayishi, tushum kechikishi yoki zarar yuz berishi mumkin. Daromad ham, kiritgan mablag‘ingizning saqlanishi ham kafolatlanmaydi. Bunday holatlarga qanday tayyorlanishimiz, zaxira fondi va nazorat qanday ishlashi haqida <a href="/xavflar/">xavflar sahifasida</a> batafsil yozdik.</p>
 <p>Birinchi sarmoyangizni kiritayotganingizda, pulingizning yo‘lini tasavvur qila olishingizni istaymiz: u qanday ishlaydi, foyda qayerdan keladi va sizga qanday qaytadi. Biror joyi hali aniq bo‘lmasa, savolingizni qoldiring. Aynan o‘sha joyidan birga ko‘rib chiqamiz.</p>
 <p class="how-offer">Aniq shartlarni <a href="https://asaxiyinvest.com/uz/public-policy" target="_blank" rel="noopener">amaldagi ofertada</a> o‘qishingiz mumkin. Tushunarsiz joyi bo‘lsa, birga ko‘rib chiqamiz.</p>
-<div class="how-actions"><a class="btn" href="/#ilovani-yuklash">Ilovani yuklash <span aria-hidden="true">↗</span></a><a class="text-link" href="/#maslahat">Savolim bor ↗</a></div>
+<div class="how-actions"><a class="btn" href="/#ilovani-yuklash">Ilovani yuklash</a><a class="text-link" href="/#maslahat">Savolim bor ↗</a></div>
 '''
