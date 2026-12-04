@@ -97,11 +97,6 @@
   .inner-page #header.menu-open .home-mobile-menu a.home-menu-download {
     justify-content: center; margin-top: 24px; background: #fff; color: #0f2928; font-weight: 700;
   }
-  .inner-page .home-calculator > .wrap { padding-inline: var(--inner-gutter); }
-  .inner-page .calc-panel :is(.calc-panel-inputs,.calc-panel-results) { padding: clamp(16px, 4vw, 28px); }
-  .inner-page .calc-panel-graph-title, .inner-page .calc-panel-legend { font-size: .875rem; }
-  .inner-page .calc-panel-numbers strong { white-space: normal; overflow-wrap: anywhere; }
-  .inner-page .calc-panel-method { font-size: .875rem; }
   .for-business-page .official-application .biz-application-grid { grid-template-columns: minmax(0,1fr); }
   .for-business-page .biz-application-grid fieldset { min-inline-size: 0; }
   .impact-page .ic-gallery-controls button { min-width: 44px; min-height: 44px; }
