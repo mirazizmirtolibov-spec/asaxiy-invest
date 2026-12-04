@@ -109,14 +109,22 @@ STAT_ITEMS = "".join(
 )
 
 DOCUMENTS = (
-    ("mezon-certificate.webp", "Islom moliyasiga muvofiqlik sertifikati"),
-    ("about-state-registration.webp", "Davlat ro‘yxatidan o‘tganlik guvohnomasi"),
-    ("about-tax-registration.webp", "Soliq to‘lovchi guvohnomasi"),
+    ("mezon-certificate.webp", "mezon-certificate.webp", "Islom moliyasiga muvofiqlik sertifikati"),
+    ("about-state-registration.webp", "about-state-registration.pdf", "Davlat ro‘yxatidan o‘tganlik guvohnomasi"),
+    ("about-tax-registration.webp", "about-tax-registration.pdf", "Soliq to‘lovchi guvohnomasi"),
 )
 DOCUMENT_SLIDES = "".join(
-    ('<figure aria-hidden="true">' if index else '<figure class="is-active">') +
-    f'<img src="/assets/{image}" alt="{label}" decoding="async"></figure>'
-    for index, (image, label) in enumerate(DOCUMENTS)
+    ('<figure aria-hidden="true" inert>' if index else '<figure class="is-active">')
+    + f'<a href="/assets/{original}" target="_blank" rel="noopener" data-doc-preview aria-haspopup="dialog" '
+    + f'aria-label="{escape(label)}. Uch hujjatni ko‘rish">'
+    + f'<img src="/assets/{image}" alt="" decoding="async"></a></figure>'
+    for index, (image, original, label) in enumerate(DOCUMENTS)
+)
+DOCUMENT_GALLERY = "".join(
+    f'<figure><img src="/assets/{image}" alt="{escape(label)}" loading="lazy" decoding="async">'
+    f'<figcaption><a href="/assets/{original}" target="_blank" rel="noopener">'
+    f'{escape(label)}<span class="ab-doc-link-note">Yangi tabda ochish</span></a></figcaption></figure>'
+    for image, original, label in DOCUMENTS
 )
 
 ECOSYSTEM_NEEDS = (
@@ -193,6 +201,14 @@ ABOUT = f'''<main id="main" class="inner-main about-story about-redesign">
 <div class="ab-doc-carousel" aria-label="Sertifikat va kompaniya hujjatlari"><div class="ab-doc-slides">{DOCUMENT_SLIDES}</div>
 <div class="ab-doc-controls"><button type="button" data-doc-step="-1" aria-label="Oldingi hujjat">‹</button><button type="button" data-doc-pause aria-label="Slaydlarni to‘xtatish">Ⅱ</button><button type="button" data-doc-step="1" aria-label="Keyingi hujjat">›</button></div>
 </div></div></section>
+<dialog class="ab-doc-dialog" aria-label="Sertifikat va kompaniya hujjatlari">
+  <div class="ab-doc-dialog-content">
+    <form class="ab-doc-dialog-actions" method="dialog">
+      <button type="submit" aria-label="Hujjatlar oynasini yopish" autofocus>×</button>
+    </form>
+    <div class="ab-doc-gallery">{DOCUMENT_GALLERY}</div>
+  </div>
+</dialog>
 <section class="ab-wrap ab-awards" aria-label="Kompaniya yutuqlari">
 <figure><img src="/assets/about-award-cibe.png" alt="" loading="lazy"><figcaption>MDH davlatlari orasidagi eng yaxshi islomiy sarmoya platformasi 2026</figcaption></figure>
 <figure><img src="/assets/about-award-tahsin.png" alt="" loading="lazy"><figcaption>Tahsin-2019: Kitobxonlikni rivojlantirishdagi tashabbusi uchun</figcaption></figure>

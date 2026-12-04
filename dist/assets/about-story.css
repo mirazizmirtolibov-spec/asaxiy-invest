@@ -186,7 +186,80 @@
 .ab-doc-slides {display:grid;place-items:center;min-height:clamp(290px,35vw,515px);overflow:hidden}
 .ab-doc-slides figure {grid-area:1/1;margin:0;width:min(100%,365px);visibility:hidden;opacity:0}
 .ab-doc-slides img {display:block;width:100%;height:clamp(235px,30vw,450px);object-fit:contain}
+.ab-doc-slides [data-doc-preview] {display:block;cursor:zoom-in}
+.ab-doc-slides [data-doc-preview]:focus-visible {outline:2px solid var(--brand-primary);outline-offset:-2px}
 .ab-doc-slides figure.is-active {visibility:visible;opacity:1;z-index:1}
+.ab-doc-dialog {
+  width:min(1110px,100% - 32px);
+  max-width:none;
+  max-height:calc(100svh - 24px);
+  padding:0;
+  border:0;
+  overflow:hidden;
+  background:transparent;
+  color:var(--text-primary);
+}
+.ab-doc-dialog::backdrop {background:rgb(0 0 0 / 40%)}
+html:has(.ab-doc-dialog[open]) {overflow:hidden}
+.ab-doc-dialog-content {
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr);
+  max-height:calc(100svh - 24px);
+}
+.ab-doc-dialog-actions {
+  display:flex;
+  justify-content:flex-end;
+  margin:0;
+  padding:4px 4px 10px;
+}
+.ab-doc-dialog-actions button {
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:var(--surface);
+  color:var(--text-primary);
+  font-size:1.65rem;
+  line-height:1;
+  cursor:pointer;
+}
+.ab-doc-gallery {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(12px,3vw,42px);
+  padding:4px;
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+.ab-doc-gallery figure {min-width:0;margin:0;text-align:center}
+.ab-doc-gallery img {
+  display:block;
+  width:100%;
+  height:min(56svh,510px);
+  object-fit:contain;
+  object-position:center bottom;
+}
+.ab-doc-gallery a {
+  display:grid;
+  align-content:center;
+  min-height:44px;
+  padding:8px 12px;
+  margin-top:10px;
+  border-radius:12px;
+  background:var(--surface);
+  color:var(--text-primary);
+  overflow-wrap:anywhere;
+}
+.ab-doc-link-note {color:var(--brand-primary);text-decoration:underline}
+.ab-doc-dialog :is(button,a):focus-visible {outline:2px solid var(--brand-primary);outline-offset:2px}
+@media (max-width:680px) {
+  .ab-doc-gallery {grid-template-columns:minmax(0,1fr);gap:22px}
+  .ab-doc-gallery figure {width:min(100%,365px);margin-inline:auto}
+  .ab-doc-gallery img {height:auto;max-height:65svh}
+}
 .ab-doc-slides figure.is-entering {animation:ab-doc-in .74s cubic-bezier(.2,.65,.27,1) both}
 .ab-doc-slides figure.is-exiting {animation:ab-doc-out .62s cubic-bezier(.42,0,.62,1) both}
 @keyframes ab-doc-in {

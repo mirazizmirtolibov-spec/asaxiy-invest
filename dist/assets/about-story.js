@@ -140,6 +140,8 @@
   const carousel = page.querySelector('.ab-doc-carousel');
   const slides = [...carousel.querySelectorAll('figure')];
   const docPause = carousel.querySelector('[data-doc-pause]');
+  const docDialog = page.querySelector('.ab-doc-dialog');
+  let previewTrigger;
   let documentIndex = 0;
   let docsPaused = false;
   let docsVisible = false;
@@ -155,17 +157,27 @@
     outgoing.classList.remove('is-active');
     outgoing.classList.add('is-exiting');
     outgoing.setAttribute('aria-hidden', 'true');
+    outgoing.inert = true;
     incoming.removeAttribute('aria-hidden');
+    incoming.inert = false;
     incoming.classList.add('is-active', 'is-entering');
   }
   function scheduleDocument() {
     clearInterval(slideTimer);
     slideTimer = setInterval(() => {
       if (docsVisible && !docsPaused && !docsHovered && !document.hidden &&
-          !motion.matches && !carousel.contains(document.activeElement)) showDocument(1);
+          !motion.matches && !docDialog.open && !carousel.contains(document.activeElement)) showDocument(1);
     }, 4800);
   }
   carousel.addEventListener('click', event => {
+    const preview = event.target.closest('[data-doc-preview]');
+    if (preview && typeof docDialog.showModal === 'function' &&
+        !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      previewTrigger = preview;
+      docDialog.showModal();
+      return;
+    }
     const button = event.target.closest('button');
     if (!button) return;
     if (button === docPause) {
@@ -175,6 +187,13 @@
     } else {
       showDocument(Number(button.dataset.docStep));
     }
+    scheduleDocument();
+  });
+  docDialog.addEventListener('click', event => {
+    if (event.target === docDialog) docDialog.close();
+  });
+  docDialog.addEventListener('close', () => {
+    previewTrigger?.focus({ preventScroll: true });
     scheduleDocument();
   });
   carousel.addEventListener('pointerenter', event => { docsHovered = event.pointerType === 'mouse'; });
