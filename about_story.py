@@ -179,7 +179,7 @@ ABOUT = f'''<main id="main" class="inner-main about-story about-redesign">
 <section class="ab-new-hero"><div class="ab-wrap">
 <h1>Hammasi bir piyola choy ustida boshlandi.</h1>
 <p>O‘sha suhbatda tug‘ilgan g‘oya bugun onlayn xaridlar, kitoblar nashriyoti va sarmoyani birlashtirgan Asaxiy ekotizimiga aylandi.</p>
-<a class="btn" href="#maqsadimiz">Hikoyamiz bilan tanishing</a>
+<a class="btn" href="#boshlanish">Hikoyamiz bilan tanishing</a>
 </div></section>
 <section class="ab-mission" id="maqsadimiz"><div class="ab-wrap">
 <h2>Bugungi hayotni yengillashtirib,<br> ertangi imkoniyatlarni kengaytiramiz.</h2>
