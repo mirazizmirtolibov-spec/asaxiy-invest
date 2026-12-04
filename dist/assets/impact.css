@@ -31,11 +31,12 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, #17151385, #17151325 58%, transparent 82%);
+  background: linear-gradient(180deg, #120f0e36, #120f0e20),
+    linear-gradient(90deg, #17151385, #17151325 58%, transparent 82%);
 }
 .ic-hero-copy h1 { max-width: 12em; margin: 0; }
 .ic-hero-copy p { margin: 1.6rem 0; max-width: 36rem; }
-#top .ic-page .ic-hero .btn {
+#top .ic-page .ic-hero a.btn {
   --action-bg: var(--surface);
   --action-hover: var(--surface-subtle);
   --action-text: var(--text-primary);
@@ -140,7 +141,10 @@ html:has(body.impact-page) { scroll-behavior: auto; }
 @media (max-width: 760px) {
   .ic-hero { min-height: 88svh; }
   .ic-hero-image { object-position: 48% center; }
-  .ic-hero::before { background: linear-gradient(90deg, #171513d4, #17151375); }
+  .ic-hero::before {
+    background: linear-gradient(180deg, #120f0e36, #120f0e20),
+      linear-gradient(90deg, #171513d4, #17151375);
+  }
   .ic-proof, .ic-story-grid, .ic-voice-list { grid-template-columns: 1fr; }
   .ic-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .ic-figures dd { font-size: clamp(3.5rem, 16vw, 7rem); }
