@@ -22,8 +22,8 @@ IMPACT = f'''<main id="main" class="impact-story ic-page">
     <p>Odamlar ribosiz daromad olish niyatida o‘z jamg‘armasini ishga solib, Asaxiy Invest’ga sarmoya kiritadi. Shu mablag‘lar birlashib, islom moliyasi tamoyillari asosida iqtisodiy faoliyatga yo‘naltiriladi.</p>
     <p>Jalb qilingan sarmoya hamkor bizneslarimiz bilan olib boradigan savdoda ishlaydi. Tadbirkor o‘z faoliyatini kengaytirish imkoniga ega bo‘ladi, sarmoyador esa shu faoliyatdan foyda olinsa, undan ulush oladi. Shu tariqa odamlarning o‘z jamg‘armasini ko‘paytirish istagi mahalliy bizneslarning o‘sishiga ham xizmat qiladi.</p>
   </div>
-  <p class="ic-map-copy">Xaritada rang bilan ajratilgan hududlarda shu sarmoyalar ishlagan. Bir hududda yashovchi inson o‘z kelajagi uchun kiritgan mablag‘ O‘zbekistonning boshqa bir hududida savdo aylanmasiga qo‘shiladi. Sarmoyaning ta’siri shu tariqa hududdan hududga yetib boradi. Bizning maqsadimiz shunday bog‘liqliklarni ko‘paytirishdir.</p>
   <img class="ic-map" src="/assets/impact-map.svg" width="1410" height="940" loading="lazy" alt="Sarmoya ishlagan hududlar moviy-yashil bilan belgilangan O‘zbekiston xaritasi">
+  <p class="ic-map-copy">Xaritada rang bilan ajratilgan hududlarda shu sarmoyalar ishlagan. Bir hududda yashovchi inson o‘z kelajagi uchun kiritgan mablag‘ O‘zbekistonning boshqa bir hududida savdo aylanmasiga qo‘shiladi. Sarmoyaning ta’siri shu tariqa hududdan hududga yetib boradi. Bizning maqsadimiz shunday bog‘liqliklarni ko‘paytirishdir.</p>
 </section>
 <section class="ic-story ic-wrap" aria-labelledby="ic-story-title">
   <h2 id="ic-story-title">Bir tadbirkorning hikoyasi</h2>
