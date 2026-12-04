@@ -59,6 +59,9 @@
 }
 .ic-figures dt { margin-top: .7rem; font-size: var(--type-card); font-weight: 600; }
 .ic-map-copy { grid-column: 2; }
+@media (min-width: 1050px) {
+  .ic-map-copy { position: relative; top: clamp(3.75rem, 6.25vw, 5.625rem); }
+}
 .ic-map { grid-column: 1 / -1; width: 100%; height: auto; }
 .ic-story, .ic-voices {
   padding-block: var(--space-section);
