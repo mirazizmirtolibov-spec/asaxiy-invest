@@ -164,7 +164,20 @@
 @keyframes ab-need-fade {
   to {opacity:0;filter:blur(5px)}
 }
-.ab-documents {background:#adfff9;color:#122728}
+.ab-documents {
+  --documents-gradient-direction:to right;
+  background:#08C4B6;
+  color:#fff;
+}
+.ab-documents .ab-depth {
+  background:
+    radial-gradient(ellipse at 90% 10%,rgb(255 255 255 / .14),transparent 60%),
+    linear-gradient(var(--documents-gradient-direction),#00776F 0%,#00776F 45%,#08C4B6 88%);
+}
+.about-redesign .ab-documents :is(h2,p) {color:inherit}
+@media (max-width:800px) {
+  .ab-documents {--documents-gradient-direction:to bottom}
+}
 .ab-documents .ab-wrap {padding-block:clamp(60px,10vw,150px)}
 .ab-doc-carousel {min-width:0;text-align:center}
 .ab-doc-slides {display:grid;place-items:center;min-height:clamp(290px,35vw,515px);overflow:hidden}
