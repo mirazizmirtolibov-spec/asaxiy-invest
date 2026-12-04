@@ -15,8 +15,8 @@ IMPACT = f'''<main id="main" class="impact-story ic-page">
 </section>
 <section class="ic-proof ic-wrap" id="sarmoya-tasiri" aria-label="Sarmoya ta’siri raqamlarda">
   <dl class="ic-figures">
-    <div><dt>ta biznes</dt><dd>{PARTNER_COUNT}</dd></div>
-    <div><dt>mlrd so‘m</dt><dd>{INVESTMENT_BILLIONS}</dd></div>
+    <div><dt>ta biznes bilan ishlandi</dt><dd>{PARTNER_COUNT}</dd></div>
+    <div><dt>mlrd so‘m jalb qilindi</dt><dd>{INVESTMENT_BILLIONS}</dd></div>
   </dl>
   <div class="ic-proof-copy">
     <p>Odamlar ribosiz daromad olish niyatida o‘z jamg‘armasini ishga solib, Asaxiy Invest’ga sarmoya kiritadi. Shu mablag‘lar birlashib, islom moliyasi tamoyillari asosida iqtisodiy faoliyatga yo‘naltiriladi.</p>

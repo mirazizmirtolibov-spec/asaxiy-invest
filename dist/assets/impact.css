@@ -35,7 +35,7 @@
 }
 .ic-hero-copy h1 { max-width: 12em; margin: 0; }
 .ic-hero-copy p { margin: 1.6rem 0; max-width: 36rem; }
-#top .ic-hero .btn {
+#top .ic-page .ic-hero .btn {
   --action-bg: var(--surface);
   --action-hover: var(--surface-subtle);
   --action-text: var(--text-primary);
