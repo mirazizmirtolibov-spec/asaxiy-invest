@@ -44,6 +44,7 @@ TEAM_MEMBERS = (
 
 
 TEAM_PORTRAITS = {
+    "Shahlo Sarvarova": "team-shahlo-sarvarova-portrait.webp",
     "Tohirjon Mirzajonov": "team-tohirjon-mirzajonov-portrait.webp",
     "Firuz Allayev": "team-firuz-allayev-portrait.webp",
     "Eldor G‘afurov": "team-eldor-gafurov-portrait.webp",
