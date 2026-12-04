@@ -3,11 +3,43 @@ from html import escape
 
 
 TEAM_MEMBERS = (
-    ("Eldor G‘afurov", "Hammuassis", "Elektron tijorat, biznes boshqaruvi va moliyaviy texnologiyalar sohasida 10 yildan ortiq tajribaga ega tadbirkor. 2014-yilda Firuz Allayev bilan birgalikda Asaxiy kompaniyasiga asos solgan. 400 dollarlik boshlang‘ich sarmoya bilan tashkil etilgan internet-do‘kon bugungi kunda milliondan ortiq mijozga xizmat ko‘rsatuvchi biznes ekotizimiga aylangan. Asaxiy Invest orqali O‘zbekistonda islom moliyasi tamoyillariga asoslangan investitsiya xizmatlarini rivojlantirib kelmoqda. 2026-yilda Asaxiy Invest 10 million dollarlik kompaniya bahosiga erishdi."),
-    ("Firuz Allayev", "Hammuassis", "Tadbirkor, muallif va O‘zbekistonda elektron tijorat rivojiga hissa qo‘shgan biznes yetakchilaridan biri. O‘zbekiston davlat jahon tillari universiteti va Fransiyadagi Xalqaro siyosiy tadqiqotlar institutida tahsil olgan. 2014-yilda Asaxiy kompaniyasiga, 2018-yilda esa Asaxiy Books loyihasiga asos solgan. Jahon adabiyotining sara asarlarini o‘zbek tiliga tarjima qilish va kitobxonlikni rivojlantirishga hissa qo‘shib kelmoqda. 2022-yilda O‘zbekiston Respublikasi Prezidenti farmoni bilan «Shuhrat» medali bilan taqdirlangan."),
-    ("Tohirjon Mirzajonov", "Strategik direktor", "Kompaniyaning uzoq muddatli maqsadlarini shakllantirish, rivojlanish yo‘nalishlarini belgilash va jamoa ishini shu maqsadlar atrofida muvofiqlashtirish bilan shug‘ullanadi."),
-    ("Ibodulloh Abdugafforov", "Sotuv bo‘limi rahbari", "Sotuv jamoasiga rahbarlik qiladi. Jamoa sarmoya kiritish bo‘yicha savollarga javob beradi va platformadan foydalanishni boshlashda mijozlarga yordam beradi."),
-    ("Shahlo Sarvarova", "Bosh marketolog", "Asaxiy Invest marketingi va brend kommunikatsiyasini boshqaradi. Platforma qanday ishlashini tushuntiradigan materiallar va kampaniyalar ustida jamoa bilan ishlaydi."),
+    (
+        "Eldor G‘afurov",
+        "Hammuassis",
+        (
+            "Elektron tijorat, biznes boshqaruvi va moliyaviy texnologiyalar sohasida 10 yildan ortiq tajribaga ega tadbirkor. 2014-yilda Firuz Allayev bilan birgalikda Asaxiy kompaniyasiga asos solgan. 400 dollarlik boshlang‘ich sarmoya bilan tashkil etilgan internet-do‘kon bugungi kunda milliondan ortiq mijozga xizmat ko‘rsatuvchi biznes ekotizimiga aylangan.",
+            "Asaxiy Invest orqali O‘zbekistonda islom moliyasi tamoyillariga asoslangan investitsiya xizmatlarini rivojlantirib kelmoqda. 2026-yilda Asaxiy Invest 10 million dollarlik kompaniya bahosiga erishdi.",
+        ),
+    ),
+    (
+        "Firuz Allayev",
+        "Hammuassis",
+        (
+            "Tadbirkor, muallif va O‘zbekistonda elektron tijorat rivojiga hissa qo‘shgan biznes yetakchilaridan biri. O‘zbekiston davlat jahon tillari universiteti va Fransiyadagi Xalqaro siyosiy tadqiqotlar institutida tahsil olgan.",
+            "2014-yilda Asaxiy kompaniyasiga, 2018-yilda esa Asaxiy Books loyihasiga asos solgan. Jahon adabiyotining sara asarlarini o‘zbek tiliga tarjima qilish va kitobxonlikni rivojlantirishga hissa qo‘shib kelmoqda. 2022-yilda O‘zbekiston Respublikasi Prezidenti farmoni bilan «Shuhrat» medali bilan taqdirlangan.",
+        ),
+    ),
+    (
+        "Tohirjon Mirzajonov",
+        "Strategik direktor",
+        (
+            "Kompaniyaning uzoq muddatli maqsadlarini shakllantirish, rivojlanish yo‘nalishlarini belgilash va jamoa ishini shu maqsadlar atrofida muvofiqlashtirish bilan shug‘ullanadi.",
+        ),
+    ),
+    (
+        "Ibodulloh Abdugafforov",
+        "Sotuv bo‘limi rahbari",
+        (
+            "Sotuv jamoasiga rahbarlik qiladi. Jamoa sarmoya kiritish bo‘yicha savollarga javob beradi va platformadan foydalanishni boshlashda mijozlarga yordam beradi.",
+        ),
+    ),
+    (
+        "Shahlo Sarvarova",
+        "Bosh marketolog",
+        (
+            "Asaxiy Invest marketingi va brend kommunikatsiyasini boshqaradi. Platforma qanday ishlashini tushuntiradigan materiallar va kampaniyalar ustida jamoa bilan ishlaydi.",
+        ),
+    ),
 )
 
 
@@ -32,8 +64,10 @@ def team_profiles(people):
         f'<article class="ab-team-profile">'
         f'{team_portrait(name)}'
         f'<div class="ab-team-copy"><p class="ab-team-role">{escape(role)}</p>'
-        f'<h3>{escape(name)}</h3><p>{escape(bio)}</p></div></article>'
-        for name, role, bio in people
+        f'<h3>{escape(name)}</h3>'
+        + ''.join(f'<p>{escape(paragraph)}</p>' for paragraph in paragraphs)
+        + '</div></article>'
+        for name, role, paragraphs in people
     )
     return profiles
 
