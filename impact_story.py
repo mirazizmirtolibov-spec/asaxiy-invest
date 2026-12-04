@@ -1,13 +1,53 @@
-"""Cinematic impact story with full-size photographs and attributed voices."""
-IMPACT = '''<main id="main" class="impact-story ic-page">
-<section class="ic-hero" aria-labelledby="impact-title"><img src="/assets/impact-stock-family.jpg" width="2651" height="4110" fetchpriority="high" alt="Bog‘da birga sayr qilayotgan oila — stock fotosurat"><div class="ic-hero-shade"></div><div class="ic-hero-copy"><span class="ic-kicker">JAMIYATGA TA’SIR</span><h1 id="impact-title">Har bir sarmoyaning ortida<br>bir niyat bor.</h1><p>Farzandingiz yaxshi ta’lim olishini, oilangiz o‘z uyiga ega bo‘lishini istaysiz. Shu orzular uchun bugun biror narsa qilish mumkinligini bilishning o‘zi odamga kuch beradi.</p><a href="#yangi-qarash" class="ic-scroll" aria-label="Hikoyani davom ettirish">↓</a></div></section>
-<section class="ic-story ic-wrap" id="yangi-qarash"><span class="ic-kicker">01 / NIYATDAN REJAGA</span><h2>“Bir kun” degan rejalar<br><em>bugundan boshlansa.</em></h2><div class="ic-prose"><p>“Keyingi oydan yig‘aman”, deymiz. Keyingi oy esa yana bir xarajat chiqadi. Ro‘zg‘or, to‘lovlar, kutilmagan tashvishlar. O‘zimiz uchun muhim bo‘lgan rejalarni yana keyinga qoldiramiz.</p><p>Bu holat ko‘pchiligimizga tanish. Asaxiy Investni qurayotib, biz faqat sarmoya kiritish uchun ilova yaratishni o‘ylamayapmiz. Odam o‘z pulini boshqarishni o‘rgansin, topganining bir qismini ertangi kuni uchun ajrata olsin, deymiz.</p></div></section>
-<section class="ic-journey" aria-labelledby="journey-title"><div class="ic-wrap"><span class="ic-kicker">02 / HAR KUNGI QARORLARDA</span><h2 id="journey-title">Pulni boshqarish ham<br><em>o‘rganiladigan odat.</em></h2><div class="ic-graph reveal"><svg viewBox="0 0 1160 310" fill="none" aria-label="Tushunish, rejalash, sarmoya va erkinlik sari ramziy yo‘l" role="img"><path d="M20 265H1140M20 175H1140M20 85H1140" stroke="currentColor" opacity=".12" stroke-dasharray="3 12"/><path class="ic-graph-line" d="M25 264C210 264 190 224 365 224S548 139 725 139 931 35 1117 35" stroke="currentColor" stroke-width="3"/><path d="m1100 18 18 17-18 17" stroke="currentColor" stroke-width="3"/><circle cx="25" cy="264" r="7" fill="currentColor"/><circle cx="365" cy="224" r="7" fill="currentColor"/><circle cx="725" cy="139" r="7" fill="currentColor"/><circle cx="1117" cy="35" r="7" fill="currentColor"/></svg></div><ol class="ic-stages"><li><span>01</span><h3>Tushunish</h3><p>Daromad va xarajatni bilish.</p></li><li><span>02</span><h3>Rejalash</h3><p>Qarz va ehtiyojlarni tartibga solish.</p></li><li><span>03</span><h3>Sarmoya</h3><p>Shartlarni tushunib sarmoya kiritish.</p></li><li><span>04</span><h3>Erkinlik</h3><p>Muhim qarorlarda pulga kamroq qaram bo‘lish.</p></li></ol></div></section>
-<section class="ic-story ic-wrap"><span class="ic-kicker">03 / REJADAN QADRIYATLARGA</span><h2>Qarz tashvishi kamayib,<br><em>rejalarga joy ochilsin.</em></h2><div class="ic-prose"><p>Qarzingiz bor paytda uzoqni o‘ylash qiyin. Oylik tushmasidan qayerga ketishi ma’lum bo‘lsa, ko‘ngildagi rejalarga ham qo‘l bormaydi. Biz odamlarning shu tashvishdan chiqib, topgan puliga o‘zi egalik qilishini istaymiz.</p><p>Buning uchun pulni ko‘paytirishning o‘zi yetmaydi. Uni qanday topayotganimiz ham muhim. Asaxiy Investda Islom moliyasi tamoyillariga tayanishimizning sababi shu: sarmoya riboga emas, real savdo va biznes faoliyatiga bog‘liq bo‘lsin. Inson o‘z e’tiqodiga zid bormay, kelajagi uchun mablag‘ ajrata olsin.</p></div><a class="ic-link" href="/shariy-kengash/">Shar’iy nazorat haqida ↗</a></section>
-<section class="ic-gallery" aria-label="Reja, mehnat va bilim haqida suratlar" aria-roledescription="karusel"><div class="ic-gallery-stage"><figure class="ic-photo-slide is-active" data-impact-photo="0"><img src="/assets/impact-stock-plan.jpg" alt="Rejalarini daftarga yozayotgan inson qo‘llari — stock fotosurat" width="1977" height="3000" loading="lazy"><figcaption><span>REJANI QOG‘OZGA TUSHIRISH</span><strong>Avval hisob-kitob qilamiz.</strong></figcaption></figure><figure class="ic-photo-slide" data-impact-photo="1" aria-hidden="true"><img src="/assets/impact-stock-craft.jpg" alt="Ustaxonada mehnat qilayotgan hunarmand qo‘llari — stock fotosurat" width="2800" height="1867" loading="lazy"><figcaption><span>MEHNAT BILAN DAVOM ETISH</span><strong>Har ishning ortida mehnat bor.</strong></figcaption></figure><figure class="ic-photo-slide" data-impact-photo="2" aria-hidden="true"><img src="/assets/impact-stock-learn.jpg" alt="Birga o‘rganayotgan yoshlar — stock fotosurat" width="2800" height="1867" loading="lazy"><figcaption><span>TAJRIBANI BIRGA OSHIRISH</span><strong>Bilmaganimizni birga o‘rganamiz.</strong></figcaption></figure><div class="ic-gallery-controls"><span data-impact-photo-count aria-live="polite">01 / 03</span><button type="button" data-impact-photo-prev aria-label="Oldingi rasm">←</button><button type="button" data-impact-photo-next aria-label="Keyingi rasm">→</button><button type="button" data-impact-photo-pause aria-label="Slayd almashishini to‘xtatish" aria-pressed="false">Ⅱ</button></div></div></section>
-<section class="ic-story ic-wrap"><span class="ic-kicker">04 / AQLLI INSONLAR UCHUN</span><h2>Savol berishdan<br><em>tortinmaydigan jamiyat.</em></h2><div class="ic-prose"><p>Pul haqida maktabda kam gaplashganmiz. Ko‘p narsani o‘zimiz sinab, ba’zan xato qilib o‘rganganmiz. Sarmoya kiritish haqida o‘ylaganda ham savollar tug‘ilishi tabiiy: pulim qayerga ketadi, foyda nimadan keladi, qanday xavflar bor?</p><p>Shu savollar bemalol beriladigan, javobi birga izlanadigan jamiyat qurmoqchimiz. Asaxiy’ning “Aqlli insonlar uchun” g‘oyasini shu tarzda davom ettiramiz. Biz uchun aqlli sarmoyador — hammasini biladigan odam emas. U tushunmaganini so‘raydi, qarorini o‘ylab qabul qiladi va o‘rganganini boshqalar bilan bo‘lishadi.</p></div></section>
-<section class="ic-ambition"><div class="ic-wrap"><span class="ic-kicker">05 / O‘ZBEKISTONDA QURILADIGAN KELAJAK</span><div class="ic-big-number reveal"><span>$</span>1<small>mlrd</small></div><h2>O‘zbekistonda quramiz.<br><em>Birga ulg‘aytiramiz.</em></h2><p>Bunday jamiyat bilan katta ishlar qilish mumkinligiga ishonamiz. Maqsadimiz — O‘zbekistonda 1 milliard dollarlik platforma yaratish. Odamlar sarmoya kirita oladigan, bizneslar esa ishini kengaytirish uchun mablag‘ topadigan platforma. Shu yerda, o‘zimizning bozorda, o‘zimizning insonlar bilan.</p></div></section>
-<section class="ic-voices ic-wrap"><span class="ic-kicker">06 / ENDI ULARNING TILIDAN</span><h2>Bizni tanlaganlar<br><em>nima deydi?</em></h2><div class="ic-voice-list"><article class="ic-voice reveal"><div class="ic-person"><span>AH</span><strong>Abubakr Hamdamov</strong><small>Sarmoyador · haqiqiy fikrdan parcha</small></div><blockquote>“Islom moliyasi asosida faoliyat yuritadigan men ishonch bildirgan kompaniya.”</blockquote></article><article class="ic-voice reveal"><div class="ic-person"><span>FS</span><strong>Firdavs Sanayev</strong><small>Sarmoyador · haqiqiy fikrdan parcha</small></div><blockquote>“…orqasida real bir necha yillik onlayn savdo biznesi Asaxiy borligi, milliy brendligi…”</blockquote></article></div></section>
-<section class="ic-ending"><img src="/assets/impact-stock-family.jpg" width="2651" height="4110" alt="Oilaning bog‘dagi sayri — stock fotosurat" loading="lazy"><div class="ic-ending-shade"></div><div><span class="ic-kicker">BU HIKOYA HAMMAMIZNIKI</span><h2>Endi sizning niyatingiz<br>qanday davom etadi?</h2><p>Balki aniq rejangiz bordir, balki hali savollaringiz ko‘pdir. Biz bilan tanishing, o‘rganing, suhbatlashing. Bu hikoyaning keyingi sahifasida sizning ham o‘rningiz bor.</p><a class="btn" href="/#maslahat">Bog‘lanish uchun so‘rov qoldirish</a></div></section>
-<div class="ic-wrap ic-footnotes"><p>Sarmoya xavflar bilan bog‘liq. Daromad, mablag‘ning saqlanishi, qarzdan chiqish yoki moliyaviy erkinlik kafolatlanmaydi. <a href="/xavflar/">Xavflar bilan tanishing.</a></p></div>
+"""Public impact page, using the shared navigation and design system."""
+
+# Keep these figures independent from editorial copy for future updates.
+PARTNER_COUNT = 20
+INVESTMENT_BILLIONS = 62
+
+IMPACT = f'''<main id="main" class="impact-story ic-page">
+<section class="ic-hero" aria-labelledby="impact-title">
+  <img class="ic-hero-image" src="/assets/impact-crosswalk.webp" width="1672" height="941" fetchpriority="high" alt="">
+  <div class="ic-wrap ic-hero-copy">
+    <h1 id="impact-title">Har bir sarmoyaning ortida bir niyat bor.</h1>
+    <p>Kimdir jamg‘armasini ko‘paytirish uchun sarmoya kiritadi, kimdir o‘z biznesini kengaytirish uchun mablag‘ izlaydi. Asaxiy Invest shu ikki niyatni birlashtiradi.</p>
+    <a class="btn" href="#sarmoya-tasiri">Sarmoyangiz ta’siri</a>
+  </div>
+</section>
+<section class="ic-proof ic-wrap" id="sarmoya-tasiri" aria-label="Sarmoya ta’siri raqamlarda">
+  <dl class="ic-figures">
+    <div><dt>ta biznes</dt><dd>{PARTNER_COUNT}</dd></div>
+    <div><dt>mlrd so‘m</dt><dd>{INVESTMENT_BILLIONS}</dd></div>
+  </dl>
+  <div class="ic-proof-copy">
+    <p>Odamlar ribosiz daromad olish niyatida o‘z jamg‘armasini ishga solib, Asaxiy Invest’ga sarmoya kiritadi. Shu mablag‘lar birlashib, islom moliyasi tamoyillari asosida iqtisodiy faoliyatga yo‘naltiriladi.</p>
+    <p>Jalb qilingan sarmoya hamkor bizneslarimiz bilan olib boradigan savdoda ishlaydi. Tadbirkor o‘z faoliyatini kengaytirish imkoniga ega bo‘ladi, sarmoyador esa shu faoliyatdan foyda olinsa, undan ulush oladi. Shu tariqa odamlarning o‘z jamg‘armasini ko‘paytirish istagi mahalliy bizneslarning o‘sishiga ham xizmat qiladi.</p>
+  </div>
+  <p class="ic-map-copy">Xaritada rang bilan ajratilgan hududlarda shu sarmoyalar ishlagan. Bir hududda yashovchi inson o‘z kelajagi uchun kiritgan mablag‘ O‘zbekistonning boshqa bir hududida savdo aylanmasiga qo‘shiladi. Sarmoyaning ta’siri shu tariqa hududdan hududga yetib boradi. Bizning maqsadimiz shunday bog‘liqliklarni ko‘paytirishdir.</p>
+  <img class="ic-map" src="/assets/impact-map.svg" width="1410" height="940" loading="lazy" alt="Sarmoya ishlagan hududlar moviy-yashil bilan belgilangan O‘zbekiston xaritasi">
+</section>
+<section class="ic-story ic-wrap" aria-labelledby="ic-story-title">
+  <h2 id="ic-story-title">Bir tadbirkorning hikoyasi</h2>
+  <div class="ic-story-grid">
+    <img src="/assets/impact-stock-craft.jpg" width="2800" height="1867" loading="lazy" alt="Ustaxonadagi mehnat jarayoni">
+    <div>
+      <p class="ic-caption">Badiiy hikoya</p>
+      <p>Siz Asaxiy Invest’ga sarmoya kiritganingizda, u mablag‘ qayerda ishlashini darrov ko‘rmasligingiz mumkin. Men esa uning samarasini har kuni ishxonamda ko‘raman. Hamkorligimiz orqali savdoni kengaytirish uchun imkon paydo bo‘ldi. Ish yurishgani sari ertangi kunga ham boshqacha qaray boshladik. Endi jamoa bilan o‘tirib, keyingi oy nima qilamiz, ishimizni qanday kengaytiramiz, deb reja qilyapmiz.</p>
+      <p>Men uchun buning eng yaxshi tomoni oylik kuni bilinadi. Yonimda ishlayotgan odamlar bir oy qilgan mehnatining haqini olib, uyiga qaytadi. Kimdir ro‘zg‘orini butlaydi, kimdir bolasiga kerakli narsani olib beradi. Ishxonada biz buni bir oylik ishning natijasi deb ko‘ramiz. Ularning uyida esa shu mehnatning mevasi dasturxonga qo‘yilgan issiq nonda bilinadi.</p>
+      <p>Balki siz bilan hech qachon uchrashmagandirmiz. Lekin ishimizning oldinga siljishida sizning ham hissangiz bor. Bugun shu gapni sizga o‘zim aytgim keldi. O‘zim va jamoam nomidan rahmat.</p>
+    </div>
+  </div>
+</section>
+<section class="ic-voices ic-wrap" aria-labelledby="ic-voices-title">
+  <h2 id="ic-voices-title">Sarmoyadorlar nima deydi?</h2>
+  <div class="ic-voice-list">
+    <figure><blockquote>“Islom moliyasi asosida faoliyat yuritadigan men ishonch bildirgan kompaniya.”</blockquote><figcaption>Abubakr Hamdamov</figcaption></figure>
+    <figure><blockquote>“Oʻzbekiston uchun, musulmonlar uchun bank depositlariga juda yaxshi alternativ ishlab chiqilgan. Rahmat )”</blockquote><figcaption><a href="https://apps.apple.com/uz/app/asaxiy-invest/id6741020869?platform=iphone&amp;see-all=reviews">the_javer · App Store</a></figcaption></figure>
+    <figure><blockquote>“…orqasida real bir necha yillik onlayn savdo biznesi Asaxiy borligi, milliy brendligi…”</blockquote><figcaption>Firdavs Sanayev</figcaption></figure>
+  </div>
+</section>
+<section class="ic-final ic-wrap" aria-labelledby="ic-final-title">
+  <h2 id="ic-final-title">Endi sizning niyatingiz qanday davom etadi?</h2>
+  <p>Balki aniq rejangiz bordir, balki hali savollaringiz ko‘pdir. Biz bilan tanishing, o‘rganing, suhbatlashing. Bu hikoyaning keyingi sahifasida sizning ham o‘rningiz bor.</p>
+  <a class="btn" href="/#maslahat">Bog‘lanish uchun so‘rov qoldirish</a>
+</section>
 </main>'''

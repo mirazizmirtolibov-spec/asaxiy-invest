@@ -220,7 +220,7 @@ def save(route,title,body,home=False):
  path.parent.mkdir(parents=True,exist_ok=True)
  desc='Asaxiy Invest: kompaniya hikoyasi, mablag‘ning ishlashi, real faoliyat va shar’iy nazorat bilan tanishing.'
  if route=='bizneslar-uchun': desc='Biznesingiz uchun tovar, xomashyo yoki uskunani moliyalashtirish imkoniyatini Asaxiy Invest bilan ko‘rib chiqing. Hamkorlik jarayoni va biznes arizasi.'
- if route=='tasir': desc='Asaxiy Investning jamiyatga ta’siri: moliyaviy odatlar, Islom moliyasi, aqlli sarmoyadorlar hamjamiyati va katta maqsadlar.'
+ if route=='tasir': desc='Asaxiy Investning jamiyatga ta’siri: sarmoya ko‘lami, hamkorliklar, hududlar va sarmoyadorlar fikrlari.'
  motion_css=hashlib.sha256((D/'assets/revolut.css').read_bytes()).hexdigest()[:12]
  motion_js=hashlib.sha256((D/'assets/revolut.js').read_bytes()).hexdigest()[:12]
  app_js=hashlib.sha256((D/'assets/app.js').read_bytes()).hexdigest()[:12]
@@ -250,9 +250,8 @@ def save(route,title,body,home=False):
   html=html.replace('class="inner-page"','class="inner-page risks-page"').replace('</head>','<link rel="stylesheet" href="/assets/risks.css?v=54"></head>')
  if route=='tasir':
   html=html.replace('class="inner-page"', 'class="inner-page impact-page"').replace('class="site-header"', 'class="site-header over-impact-hero"')
-  html=html.replace('/assets/city-life.jpg"', '/assets/impact-stock-family.jpg"')
-  html=html.replace('</head>', '<link rel="stylesheet" href="/assets/impact.css?v=41"><script src="/assets/impact.js?v=40" defer></script></head>')
-  html=html.replace('Biznes hikoyalari va stock tasvirlar tushuntirish uchun tanlangan; ular haqiqiy hamkorlik yoki natijani tasdiqlamaydi.', 'Sarmoyadorlar fikri va stock suratlar manbalari sahifada keltirilgan.')
+  html=html.replace('</head>', stylesheet('impact.css') + f'<script src="/assets/impact.js?v={hashlib.sha256((D / "assets/impact.js").read_bytes()).hexdigest()[:12]}" defer></script></head>')
+  html=html.replace('Biznes hikoyalari va stock tasvirlar tushuntirish uchun tanlangan; ular haqiqiy hamkorlik yoki natijani tasdiqlamaydi.', 'Tadbirkor hikoyasi badiiy talqinda berilgan.')
  if not has_investment_calculator:
   html = html.replace('href="#kalkulyator"', 'href="/#kalkulyator"')
  if route=='biz-haqimizda':
