@@ -8,7 +8,7 @@
 
 :root {
   --font-site: "Asaxiy Sans", Arial, sans-serif;
-  --site-tracking-gain: .01em;
+  --site-tracking-gain: .02em;
 }
 
 body { letter-spacing: var(--site-tracking-gain); }

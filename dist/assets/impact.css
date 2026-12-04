@@ -56,7 +56,7 @@
   font-size: clamp(5rem, 16vw, 15rem);
   font-weight: 700;
   line-height: .88;
-  letter-spacing: -.055em;
+  letter-spacing: calc(-.055em + var(--site-tracking-gain));
 }
 .ic-figures dt { margin-top: .7rem; font-size: var(--type-card); font-weight: 600; }
 .ic-map-copy { grid-column: 2; }
