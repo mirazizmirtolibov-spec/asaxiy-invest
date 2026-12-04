@@ -133,3 +133,66 @@ body {
   outline-offset: 2px;
   box-shadow: 0 0 0 5px var(--brand-primary);
 }
+
+@media (max-width: 800px) {
+  #top .site-footer { padding-top: 2.25rem; }
+  #top .site-footer .footer-top {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-bottom: 1.25rem;
+  }
+  #top .site-footer .footer-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem clamp(.75rem, 4vw, 2rem);
+    align-items: start;
+  }
+  #top .site-footer .footer-col { min-width: 0; }
+  #top .site-footer .footer-col h3 {
+    margin: 0 0 .25rem;
+    padding-bottom: .5rem;
+    font-size: .8125rem;
+    letter-spacing: .04em;
+    line-height: 1.35;
+  }
+  #top .site-footer .footer-col a,
+  #top .site-footer .footer-line a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0;
+    padding-block: .375rem;
+    font-size: .875rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #top .site-footer .footer-line {
+    align-items: center;
+    gap: .5rem 1rem;
+    padding-top: .5rem;
+    font-size: .8125rem;
+  }
+  #top .site-footer .footer-risk {
+    margin-top: .5rem;
+    font-size: .8125rem;
+    line-height: 1.55;
+  }
+}
+
+@media (max-width: 560px) {
+  #top .site-footer .footer-columns {
+    grid-template-areas: "company investors" "business investors" "contact contact";
+  }
+  #top .site-footer .footer-col:nth-child(1) { grid-area: company; }
+  #top .site-footer .footer-col:nth-child(2) { grid-area: investors; }
+  #top .site-footer .footer-col:nth-child(3) { grid-area: business; }
+  #top .site-footer .footer-col:nth-child(4) { grid-area: contact; }
+  #top .site-footer .footer-wordmark-window {
+    margin-top: 1.5rem;
+    padding-inline: var(--site-nav-gutter);
+    height: auto;
+    font-size: 14vw;
+    text-align: center;
+  }
+  #top .site-footer .footer-wordmark { transform: none; }
+}

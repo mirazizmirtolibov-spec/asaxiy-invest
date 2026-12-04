@@ -124,11 +124,6 @@
   .home-page .contact-box.lead-form .contact-icon { display: flex; }
   .home-page .contact .consent { align-items: flex-start; font-size: .875rem; line-height: 1.6; min-height: 44px; }
   .home-page .contact .consent input { min-width: 20px; width: 20px; height: 20px; }
-  .home-page .site-footer .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
-  .home-page .site-footer .footer-col h3 { font-size: .875rem; line-height: 1.5; }
-  .home-page .site-footer .footer-col a { min-height: 44px; display: flex; align-items: center; font-size: .875rem; }
-  .home-page .site-footer .footer-line { font-size: .875rem; }
-  .home-page .site-footer .footer-risk { font-size: .8125rem; line-height: 1.7; }
 }
 @media (max-width: 374px) {
   .home-page .nav-inner { gap: 6px; }
