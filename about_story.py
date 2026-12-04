@@ -88,7 +88,7 @@ DOCUMENT_SLIDES = "".join(
 ABOUT = f'''<main id="main" class="inner-main about-story about-redesign">
 <section class="ab-new-hero"><div class="ab-wrap">
 <h1>Hammasi bir piyola choy ustida boshlandi.</h1>
-<p>O‘sha suhbatda tug‘ilgan g‘oya bugun savdo, kitob va sarmoyani birlashtirgan Asaxiy ekotizimiga aylandi.</p>
+<p>O‘sha suhbatda tug‘ilgan g‘oya bugun onlayn xaridlar, kitoblar nashriyoti va sarmoyani birlashtirgan Asaxiy ekotizimiga aylandi.</p>
 <a class="btn" href="#maqsadimiz">Hikoyamiz bilan tanishing</a>
 </div></section>
 <section class="ab-mission" id="maqsadimiz"><div class="ab-depth" aria-hidden="true"></div><div class="ab-wrap">
