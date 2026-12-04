@@ -116,5 +116,5 @@ ABOUT = f'''<main id="main" class="inner-main about-story about-redesign">
 <figure><img src="/assets/about-award-tahsin.png" alt="" loading="lazy"><figcaption>Tahsin-2019: Kitobxonlikni rivojlantirishdagi tashabbusi uchun</figcaption></figure>
 <figure><img src="/assets/about-award-shuhrat.png" alt="" loading="lazy"><figcaption>Asaxiy hammuassisi Firuz Allayev Shuhrat medali bilan taqdirlandi.</figcaption></figure>
 </section>
-''' + '''<section class="ab-wrap ab-final"><span class="ab-kicker">HAR BIR REJANING KEYINGI QADAMI BOR</span><h2>Hikoyamiz davom etadi.<br>Unda <em>sizning rolingiz katta.</em></h2><p>Kimdir bizdan ilk kitobini oldi. Kimdir birinchi sarmoyasini kiritdi. Sizning rejangiz qanday? Keling, uning keyingi qadamini birga boshlaymiz.</p><div><a class="btn" href="/#ilovani-yuklash">Ilovani yuklash ↗</a><a class="btn outline" href="/aloqa/">Biz bilan bog‘lanish</a></div></section>
+''' + '''<section class="ab-wrap ab-final"><h2>Hikoyamiz davom etadi.<br>Unda <em>sizning rolingiz katta.</em></h2><p>Kimdir bizdan ilk kitobini oldi. Kimdir birinchi sarmoyasini kiritdi. Sizning rejangiz qanday? Keling, uning keyingi qadamini birga boshlaymiz.</p><div><a class="btn" href="/#ilovani-yuklash">Ilovani yuklash ↗</a><a class="btn outline" href="/aloqa/">Biz bilan bog‘lanish</a></div></section>
 </main>'''

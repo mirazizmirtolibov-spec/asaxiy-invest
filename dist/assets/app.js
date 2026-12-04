@@ -3,6 +3,11 @@
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const header=$('#header'), menu=$('.menu-toggle');
+function closeMenu() {
+  header?.classList.remove('menu-open');
+  menu?.setAttribute('aria-expanded', 'false');
+  menu?.setAttribute('aria-label', 'Menyuni ochish');
+}
 menu?.addEventListener('click', () => {
   const open = menu.getAttribute('aria-expanded') !== 'true';
   menu.setAttribute('aria-expanded', String(open));
@@ -14,8 +19,8 @@ menu?.addEventListener('click', () => {
     $('#main-nav', header).scrollTop = 0;
   }
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&header?.classList.contains('menu-open')){header.classList.remove('menu-open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Menyuni ochish');menu.focus()}});
-$$('.nav-links a').forEach(a=>a.addEventListener('click',()=>{header.classList.remove('menu-open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Menyuni ochish')}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&header?.classList.contains('menu-open')){closeMenu();menu.focus()}});
+$$('.nav-links a').forEach(link => link.addEventListener('click', closeMenu));
 const reveals=$$('.reveal');
 if('IntersectionObserver' in window&&!reduced){const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.08});reveals.forEach(el=>obs.observe(el))}else reveals.forEach(el=>el.classList.add('visible'));
 const reading=$('[data-reading]');let words=[];
@@ -32,11 +37,29 @@ function update(){ticking=false;updateFooterWordmark();const y=scrollY;header?.c
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});addEventListener('resize',update);update();
 addEventListener('pageshow',update);document.fonts?.ready.then(update);
 $$('.faq details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('.faq details').forEach(other=>{if(other!==d)other.open=false})}));
-$$('[data-download]').forEach(b=>b.addEventListener('click',()=>location.href='/#ilovani-yuklash'));
+function mobileStoreUrl() {
+  const { appStore, googlePlay } = document.body.dataset;
+  const { userAgent, userAgentData, platform, maxTouchPoints } = navigator;
+  if (userAgentData?.platform === 'Android' || /Android/i.test(userAgent)) {
+    return googlePlay;
+  }
+  // iPad can present a desktop Safari user agent.
+  if (/iPhone|iPad|iPod/i.test(userAgent) || (platform === 'MacIntel' && maxTouchPoints > 1)) {
+    return appStore;
+  }
+}
+
+const storeUrl = mobileStoreUrl();
+const downloadLinks = $$('a[href="#ilovani-yuklash"], a[href="/#ilovani-yuklash"]');
+downloadLinks.forEach(link => {
+  if (storeUrl) link.href = storeUrl;
+  link.addEventListener('click', closeMenu);
+});
+$$('[data-download]').forEach(button => button.addEventListener('click', () => {
+  location.href = storeUrl || '/#ilovani-yuklash';
+}));
 $$('.lead-form').forEach(form=>{
 const phone=$('[name="phone"]',form);phone.addEventListener('blur',()=>{const val=phone.value.replace(/\D/g,'');if(val.length===9)phone.value='+998 '+val.slice(0,2)+' '+val.slice(2,5)+' '+val.slice(5,7)+' '+val.slice(7);else if(val.length===12&&val.startsWith('998'))phone.value='+'+val.slice(0,3)+' '+val.slice(3,5)+' '+val.slice(5,8)+' '+val.slice(8,10)+' '+val.slice(10)});
 form.addEventListener('submit',e=>{e.preventDefault();const result=$('.form-result',form);result.hidden=true;phone.setCustomValidity('');const digits=phone.value.replace(/\D/g,'');if(!((digits.length===12&&digits.startsWith('998'))||digits.length===9)){phone.setCustomValidity('O‘zbekiston telefon raqamini to‘liq kiriting: +998 90 123 45 67.');phone.reportValidity();return}if(!form.reportValidity())return;const data=new FormData(form);let drafts=[];try{drafts=JSON.parse(localStorage.getItem('asaxiy-demo-leads')||'[]');if(!Array.isArray(drafts))drafts=[];drafts.push({name:String(data.get('name')).trim(),phone:phone.value,question:String(data.get('question')||'').trim(),consent:true,created:new Date().toISOString()});localStorage.setItem('asaxiy-demo-leads',JSON.stringify(drafts.slice(-20)));result.textContent='So‘rov shu qurilmada saqlandi. Jamoa bilan bog‘lanish: +998 78 555 05 22.';form.reset()}catch{result.textContent='Brauzer so‘rovni saqlashga ruxsat bermadi. Bevosita bog‘lanish: +998 78 555 05 22.'}result.hidden=false;result.scrollIntoView({behavior:reduced?'instant':'smooth',block:'nearest'})})});
 $('[data-clear-leads]')?.addEventListener('click',()=>{try{localStorage.removeItem('asaxiy-demo-leads');$('#clear-status').textContent='Ushbu brauzerdagi so‘rovlar o‘chirildi.'}catch{$('#clear-status').textContent='Brauzer xotirasiga kirish cheklangan.'}});
 })();
-// A download CTA always leads to the home-page store section.
-document.querySelectorAll('a[href="#ilovani-yuklash"]').forEach(link=>link.addEventListener('click',()=>{const header=document.querySelector('#header'),menu=document.querySelector('.menu-toggle');header?.classList.remove('menu-open');menu?.setAttribute('aria-expanded','false');menu?.setAttribute('aria-label','Menyuni ochish')}));
