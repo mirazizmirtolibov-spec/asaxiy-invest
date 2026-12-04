@@ -156,3 +156,15 @@ html:has(body.impact-page) { scroll-behavior: auto; }
   .ic-story-grid > img { max-width: 18rem; }
   .ic-voice-list { gap: 2.75rem; }
 }
+
+.ic-figures dd { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: no-preference) {
+  #top .ic-page :is(.ic-proof-copy, .ic-map-copy) {
+    transition: opacity .64s ease-out, transform .72s cubic-bezier(.22, .65, .3, 1);
+  }
+  #top .ic-page .ic-copy-pending {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
