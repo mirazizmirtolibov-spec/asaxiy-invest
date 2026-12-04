@@ -99,7 +99,7 @@
   padding: var(--space-panel);
   border-radius: var(--radius-panel);
   background: #08c4b6;
-  color: var(--text-primary);
+  color: #fff;
 }
 .ic-voice-list figure::after {
   content: "";
@@ -113,7 +113,7 @@
 }
 .ic-voice-list blockquote { margin: 0; }
 .ic-voice-list figcaption { font-size: var(--type-control); font-weight: 600; }
-.ic-voice-list figcaption a { text-decoration: underline; }
+.ic-voice-list figcaption a { color: inherit; text-decoration: underline; }
 .ic-final { text-align: center; padding-block: var(--space-section); }
 .ic-final h2 { max-width: 16em; margin-inline: auto; }
 .ic-final p { max-width: 40rem; margin: 1.5rem auto; color: var(--text-secondary); }
