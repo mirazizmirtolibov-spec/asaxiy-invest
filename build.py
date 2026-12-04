@@ -77,7 +77,7 @@ def faq(all=False):
 def contact():
  return f'''<section class="contact" id="maslahat"><div class="wrap">
   <form class="contact-box lead-form">
-    <div class="contact-intro"><h2>Birinchi qadamdan<br>oldin gaplashamiz.</h2><p class="desc">Mablag‘ qanday ishlaydi? Qanday xavflar bor? Savollaringizni qoldiring — shoshilmasdan, tushunib qaror qiling.</p></div>
+    <div class="contact-intro"><h2>Birinchi qadamdan<br> oldin gaplashamiz.</h2><p class="desc">Mablag‘ qanday ishlaydi? Qanday xavflar bor? Savollaringizni qoldiring — shoshilmasdan, tushunib qaror qiling.</p></div>
     <div class="lead-fields">
       <div class="field"><label for="lead-name">Ismingiz</label><input id="lead-name" name="name" placeholder="Sizga qanday murojaat qilaylik?" autocomplete="given-name" required minlength="2" maxlength="80"></div>
       <div class="field"><label for="lead-phone">Telefon raqamingiz</label><input id="lead-phone" name="phone" type="tel" inputmode="tel" placeholder="+998 90 123 45 67" autocomplete="tel" required pattern="[+0-9 ()-]{{9,22}}" maxlength="22"></div>
