@@ -37,11 +37,11 @@ HOME_CALCULATOR = '''<section class="investment-calculator calc-panel" id="kalku
         </label>
       </div>
       <div class="calc-panel-plot">
-        <div class="calc-panel-chart" id="calc-chart" role="img" aria-label="Kiritilgan mablag‘ va taxminiy natija grafigi" aria-describedby="calc-graph-scale"></div>
+        <div class="calc-panel-chart" id="calc-chart" role="img" aria-label="Kiritilgan mablag‘ va taxminiy natija grafigi"></div>
         <div class="calc-panel-ticks" id="calc-chart-ticks" aria-hidden="true"></div>
       </div>
     </div>
-    <p class="calc-panel-method">Ko‘rsatilgan natija taxminiy hisoblanadi va kafolatlangan daromad emas. Haqiqiy foyda qiymati davr yakunlari bo‘yicha aniqlanadi. <span id="calc-graph-scale">Grafikda foyda qatlami kattalashtirilgan.</span></p>
+    <p class="calc-panel-method">Ko‘rsatilgan natija taxminiy hisoblanadi va kafolatlangan daromad emas. Haqiqiy foyda qiymati davr yakunlari bo‘yicha aniqlanadi.</p>
     <a class="calc-panel-cta" href="#ilovani-yuklash">Sarmoya kiritish</a>
   </div>
 </section>'''

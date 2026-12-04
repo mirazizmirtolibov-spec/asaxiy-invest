@@ -35,7 +35,6 @@ const money=n=>n>Number.MAX_SAFE_INTEGER
  : Math.round(n).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ');
 const initial=$('#calc-initial'),monthly=$('#calc-monthly'),range=$('#calc-months'),number=$('#calc-months-number'),reinvest=$('#calc-reinvest'),error=$('#calc-error');
 const chartTicks=$('#calc-chart-ticks');
-const graphScale=$('#calc-graph-scale');
 
 function panelCurves(start, result, visualProfit, y) {
  // The light band is a magnified visual trend. The displayed profit amount
@@ -76,10 +75,8 @@ function render(){
   $('#calc-invested').textContent=money(result.invested)+' so‘m';
   $('#calc-profit').textContent='—';
   chart.replaceChildren();
-  chart.removeAttribute('aria-describedby');
   chart.setAttribute('aria-label','Natija hisoblash diapazonidan oshdi.');
   chartTicks?.replaceChildren();
-  if(graphScale)graphScale.hidden=true;
   return invalid(number,'Bu muddat uchun natija hisoblash diapazonidan oshdi.');
  }
  $('#calc-invested').textContent=money(result.invested)+' so‘m';
@@ -102,9 +99,6 @@ function render(){
  const path=key=>result.points.map((p,i)=>(i?'L':'M')+x(Math.round(months*(i/(result.points.length-1)))).toFixed(2)+','+y(p[key]).toFixed(2)).join(' ');
  const add=(d,cls)=>{const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('class',cls);svg.append(p)};
  if(chartTicks){
-  graphScale.hidden=visualProfit===result.profit;
-  if(graphScale.hidden)chart.removeAttribute('aria-describedby');
-  else chart.setAttribute('aria-describedby',graphScale.id);
   // Use a whole-month step that divides the term exactly.
   let intervals = Math.min(months>9999?2:4, months);
   while (months % intervals !== 0) intervals--;
