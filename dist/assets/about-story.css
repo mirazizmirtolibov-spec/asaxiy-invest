@@ -205,6 +205,14 @@
 .ab-doc-carousel {position:relative}
 .ab-doc-slides {min-height:0}
 .ab-doc-slides img {height:clamp(240px,33.5vw,510px);margin-inline:auto}
+#ab-team-title {
+  margin:0;
+  color:#000;
+  text-align:left;
+}
+@media (min-width:801px) {
+  #ab-team-title + .ab-team-profile {margin-top:clamp(56px,8vw,96px)}
+}
 .ab-awards {padding-top:clamp(48px,10vw,151px);border-bottom:1px solid rgb(25 28 29 / .12)}
 @media (max-width:1100px) {
   .ab-mission h2 br {display:none}
