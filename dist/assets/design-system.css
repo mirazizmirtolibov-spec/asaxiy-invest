@@ -144,12 +144,12 @@ body {
   #top .site-footer .footer-columns {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem clamp(.75rem, 4vw, 2rem);
+    gap: 1.5rem clamp(1rem, 5vw, 2.25rem);
     align-items: start;
   }
   #top .site-footer .footer-col { min-width: 0; }
   #top .site-footer .footer-col h3 {
-    margin: 0 0 .25rem;
+    margin: 0 0 .5rem;
     padding-bottom: .5rem;
     font-size: .8125rem;
     letter-spacing: .04em;
@@ -159,7 +159,7 @@ body {
   #top .site-footer .footer-line a {
     display: flex;
     align-items: center;
-    min-height: 44px;
+    min-height: 48px;
     margin: 0;
     padding-block: .375rem;
     font-size: .875rem;
