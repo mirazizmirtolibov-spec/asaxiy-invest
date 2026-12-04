@@ -91,10 +91,10 @@ ABOUT = f'''<main id="main" class="inner-main about-story about-redesign">
 <p>O‘sha suhbatda tug‘ilgan g‘oya bugun onlayn xaridlar, kitoblar nashriyoti va sarmoyani birlashtirgan Asaxiy ekotizimiga aylandi.</p>
 <a class="btn" href="#maqsadimiz">Hikoyamiz bilan tanishing</a>
 </div></section>
-<section class="ab-mission" id="maqsadimiz"><div class="ab-depth" aria-hidden="true"></div><div class="ab-wrap">
-<h2>Bugungi hayotni yengillashtirib,<br>ertangi imkoniyatlarni kengaytiramiz.</h2>
+<section class="ab-mission" id="maqsadimiz"><div class="ab-wrap">
+<h2>Bugungi hayotni yengillashtirib,<br> ertangi imkoniyatlarni kengaytiramiz.</h2>
 <p>Bizning maqsadimiz — har bir odam zamonaviy texnologiya va bilimdan bemalol foydalanishi, shu orqali kundalik ishlarini yengillashtirishi va oldiga qo‘ygan maqsadlariga yaqinlashishi uchun sharoit yaratish.</p>
-</div><img src="/assets/about-mission-portraits.webp" alt="" loading="lazy"></section>
+</div></section>
 <section class="ab-history" id="boshlanish" aria-label="Asaxiy tarixi">
 <div class="ab-history-stage"><div class="ab-wrap">
 <ol class="ab-history-list">{TIMELINE_ITEMS}</ol>
