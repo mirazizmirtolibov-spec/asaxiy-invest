@@ -30,10 +30,9 @@ IMPACT = f'''<main id="main" class="impact-story ic-page">
   <div class="ic-story-grid">
     <img src="/assets/impact-stock-craft.jpg" width="2800" height="1867" loading="lazy" alt="Ustaxonadagi mehnat jarayoni">
     <div>
-      <p class="ic-caption">Badiiy hikoya</p>
-      <p>Siz Asaxiy Invest’ga sarmoya kiritganingizda, u mablag‘ qayerda ishlashini darrov ko‘rmasligingiz mumkin. Men esa uning samarasini har kuni ishxonamda ko‘raman. Hamkorligimiz orqali savdoni kengaytirish uchun imkon paydo bo‘ldi. Ish yurishgani sari ertangi kunga ham boshqacha qaray boshladik. Endi jamoa bilan o‘tirib, keyingi oy nima qilamiz, ishimizni qanday kengaytiramiz, deb reja qilyapmiz.</p>
+      <p>“Siz Asaxiy Invest’ga sarmoya kiritganingizda, u mablag‘ qayerda ishlashini darrov ko‘rmasligingiz mumkin. Men esa uning samarasini har kuni ishxonamda ko‘raman. Hamkorligimiz orqali savdoni kengaytirish uchun imkon paydo bo‘ldi. Ish yurishgani sari ertangi kunga ham boshqacha qaray boshladik. Endi jamoa bilan o‘tirib, keyingi oy nima qilamiz, ishimizni qanday kengaytiramiz, deb reja qilyapmiz.</p>
       <p>Men uchun buning eng yaxshi tomoni oylik kuni bilinadi. Yonimda ishlayotgan odamlar bir oy qilgan mehnatining haqini olib, uyiga qaytadi. Kimdir ro‘zg‘orini butlaydi, kimdir bolasiga kerakli narsani olib beradi. Ishxonada biz buni bir oylik ishning natijasi deb ko‘ramiz. Ularning uyida esa shu mehnatning mevasi dasturxonga qo‘yilgan issiq nonda bilinadi.</p>
-      <p>Balki siz bilan hech qachon uchrashmagandirmiz. Lekin ishimizning oldinga siljishida sizning ham hissangiz bor. Bugun shu gapni sizga o‘zim aytgim keldi. O‘zim va jamoam nomidan rahmat.</p>
+      <p>Balki siz bilan hech qachon uchrashmagandirmiz. Lekin ishimizning oldinga siljishida sizning ham hissangiz bor. Bugun shu gapni sizga o‘zim aytgim keldi. O‘zim va jamoam nomidan rahmat.”</p>
     </div>
   </div>
 </section>

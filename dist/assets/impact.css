@@ -78,10 +78,6 @@
   object-fit: cover;
   border-radius: var(--radius-panel);
 }
-.ic-story-grid .ic-caption {
-  color: var(--text-secondary);
-  font-size: var(--type-control);
-}
 .ic-voice-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
