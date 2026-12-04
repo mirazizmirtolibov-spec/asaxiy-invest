@@ -82,6 +82,11 @@
   object-fit: cover;
   border-radius: var(--radius-panel);
 }
+.ic-story-grid .ic-story-credit {
+  font-size: var(--type-control);
+  font-weight: 600;
+  text-align: end;
+}
 .ic-voice-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -113,7 +118,6 @@
 }
 .ic-voice-list blockquote { margin: 0; }
 .ic-voice-list figcaption { font-size: var(--type-control); font-weight: 600; }
-.ic-voice-list figcaption a { color: inherit; text-decoration: underline; }
 .ic-final { text-align: center; padding-block: var(--space-section); }
 .ic-final h2 { max-width: 16em; margin-inline: auto; }
 .ic-final p { max-width: 40rem; margin: 1.5rem auto; color: var(--text-secondary); }

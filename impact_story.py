@@ -33,6 +33,7 @@ IMPACT = f'''<main id="main" class="impact-story ic-page">
       <p>“Siz Asaxiy Invest’ga sarmoya kiritganingizda, u mablag‘ qayerda ishlashini darrov ko‘rmasligingiz mumkin. Men esa uning samarasini har kuni ishxonamda ko‘raman. Hamkorligimiz orqali savdoni kengaytirish uchun imkon paydo bo‘ldi. Ish yurishgani sari ertangi kunga ham boshqacha qaray boshladik. Endi jamoa bilan o‘tirib, keyingi oy nima qilamiz, ishimizni qanday kengaytiramiz, deb reja qilyapmiz.</p>
       <p>Men uchun buning eng yaxshi tomoni oylik kuni bilinadi. Yonimda ishlayotgan odamlar bir oy qilgan mehnatining haqini olib, uyiga qaytadi. Kimdir ro‘zg‘orini butlaydi, kimdir bolasiga kerakli narsani olib beradi. Ishxonada biz buni bir oylik ishning natijasi deb ko‘ramiz. Ularning uyida esa shu mehnatning mevasi dasturxonga qo‘yilgan issiq nonda bilinadi.</p>
       <p>Balki siz bilan hech qachon uchrashmagandirmiz. Lekin ishimizning oldinga siljishida sizning ham hissangiz bor. Bugun shu gapni sizga o‘zim aytgim keldi. O‘zim va jamoam nomidan rahmat.”</p>
+      <p class="ic-story-credit">Hikoya qahramoni — O‘ktam Hatamov, “Milliy” brendi asoschisi.</p>
     </div>
   </div>
 </section>
@@ -40,7 +41,7 @@ IMPACT = f'''<main id="main" class="impact-story ic-page">
   <h2 id="ic-voices-title">Sarmoyadorlar nima deydi?</h2>
   <div class="ic-voice-list">
     <figure><blockquote>“Islom moliyasi asosida faoliyat yuritadigan men ishonch bildirgan kompaniya.”</blockquote><figcaption>Abubakr Hamdamov</figcaption></figure>
-    <figure><blockquote>“Oʻzbekiston uchun, musulmonlar uchun bank depositlariga juda yaxshi alternativ ishlab chiqilgan. Rahmat )”</blockquote><figcaption><a href="https://apps.apple.com/uz/app/asaxiy-invest/id6741020869?platform=iphone&amp;see-all=reviews">the_javer · App Store</a></figcaption></figure>
+    <figure><blockquote>“Oʻzbekiston uchun, musulmonlar uchun bank depositlariga juda yaxshi alternativ ishlab chiqilgan. Rahmat )”</blockquote><figcaption>the_javer · App Store</figcaption></figure>
     <figure><blockquote>“…orqasida real bir necha yillik onlayn savdo biznesi Asaxiy borligi, milliy brendligi…”</blockquote><figcaption>Firdavs Sanayev</figcaption></figure>
   </div>
 </section>
