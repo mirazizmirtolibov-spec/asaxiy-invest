@@ -251,7 +251,7 @@ def save(route,title,body,home=False):
  if route=='tasir':
   html=html.replace('class="inner-page"', 'class="inner-page impact-page"').replace('class="site-header"', 'class="site-header over-impact-hero"')
   html=html.replace('</head>', stylesheet('impact.css') + f'<script src="/assets/impact.js?v={hashlib.sha256((D / "assets/impact.js").read_bytes()).hexdigest()[:12]}" defer></script></head>')
-  html=html.replace('Biznes hikoyalari va stock tasvirlar tushuntirish uchun tanlangan; ular haqiqiy hamkorlik yoki natijani tasdiqlamaydi.', 'Tadbirkor hikoyasi badiiy talqinda berilgan.')
+  html=html.replace('<p class="footer-risk">', '<p class="footer-risk">Tadbirkor hikoyasi badiiy talqinda berilgan.</p><p class="footer-risk">', 1)
  if not has_investment_calculator:
   html = html.replace('href="#kalkulyator"', 'href="/#kalkulyator"')
  if route=='biz-haqimizda':
