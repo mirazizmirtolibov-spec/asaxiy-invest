@@ -226,7 +226,7 @@ def save(route,title,body,home=False):
  motion_js=hashlib.sha256((D/'assets/revolut.js').read_bytes()).hexdigest()[:12]
  app_js=hashlib.sha256((D/'assets/app.js').read_bytes()).hexdigest()[:12]
  download_options = '' if home else f' data-app-store="{APP}" data-google-play="{PLAY}"'
- has_investment_calculator = home or route not in ('biz-haqimizda', 'tasir', 'bizneslar-uchun', 'hujjatlar')
+ has_investment_calculator = home or route == 'qanday-ishlaydi'
  footer = FOOTER
  if not home and has_investment_calculator:
   footer = CALCULATOR_PANEL.replace('href="#ilovani-yuklash"', 'href="/#ilovani-yuklash"') + footer
