@@ -303,17 +303,17 @@
   setupEcosystem();
 
   if (!motion.matches) {
-    const portraits = page.querySelectorAll('.ab-team .ab-team-photo');
-    const portraitObserver = new IntersectionObserver(entries => {
+    const revealItems = page.querySelectorAll('.ab-mission-card, .ab-team .ab-team-photo');
+    const revealObserver = new IntersectionObserver(entries => {
       entries.forEach(({ target, isIntersecting }) => {
         if (!isIntersecting) return;
-        target.classList.remove('ab-portrait-pending');
-        portraitObserver.unobserve(target);
+        target.classList.remove('ab-reveal-pending');
+        revealObserver.unobserve(target);
       });
     }, { threshold: .12 });
-    portraits.forEach(portrait => {
-      portrait.classList.add('ab-portrait-pending');
-      portraitObserver.observe(portrait);
+    revealItems.forEach(item => {
+      item.classList.add('ab-reveal-pending');
+      revealObserver.observe(item);
     });
   }
 

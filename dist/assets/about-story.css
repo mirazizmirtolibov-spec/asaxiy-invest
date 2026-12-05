@@ -413,10 +413,10 @@ html:has(.ab-doc-dialog[open]) {overflow:hidden}
 }
 
 @media (prefers-reduced-motion:no-preference) {
-  .about-redesign .ab-team-photo {
+  .about-redesign :is(.ab-mission-card,.ab-team-photo) {
     transition:opacity .64s ease-out,transform .72s cubic-bezier(.22,.65,.3,1);
   }
-  .about-redesign .ab-team-photo.ab-portrait-pending {
+  .about-redesign .ab-reveal-pending {
     opacity:0;
     transform:translateY(24px);
   }
