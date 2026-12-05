@@ -181,7 +181,7 @@ ABOUT = f'''<main id="main" class="inner-main about-story about-redesign">
 <p>O‘sha suhbatda tug‘ilgan g‘oya bugun onlayn xaridlar, kitoblar nashriyoti va sarmoyani birlashtirgan Asaxiy ekotizimiga aylandi.</p>
 <a class="btn" href="#boshlanish">Hikoyamiz bilan tanishing</a>
 </div></section>
-<section class="ab-mission" id="maqsadimiz"><div class="ab-wrap">
+<section class="ab-mission" id="maqsadimiz"><div class="ab-mission-card">
 <h2>Bugungi hayotni yengillashtirib,<br> ertangi imkoniyatlarni kengaytiramiz.</h2>
 <p>Bizning maqsadimiz — har bir odam zamonaviy texnologiya va bilimdan bemalol foydalanishi, shu orqali kundalik ishlarini yengillashtirishi va oldiga qo‘ygan maqsadlariga yaqinlashishi uchun sharoit yaratish.</p>
 </div></section>

@@ -87,15 +87,32 @@
 .ab-new-stats p {margin:0;font-size:var(--type-control);line-height:1.25}
 .ab-new-stats + .ab-ecosystem {padding-block-start:clamp(52px,6vw,100px)}
 .ab-mission {
-  display:grid;
-  align-items:center;
-  min-height:min(100svh,800px);
-  padding-block:clamp(80px,10vw,144px) clamp(64px,8vw,112px);
-  background:var(--surface);
-  color:#000;
+  position:relative;
+  margin-top:calc(-1 * clamp(18px,2vw,30px));
+  padding:clamp(64px,9vw,132px) var(--site-nav-gutter) clamp(28px,4vw,58px);
+  border-radius:clamp(18px,2vw,30px) clamp(18px,2vw,30px) 0 0;
+  background:#000;
+  color:#fff;
 }
-.ab-mission .ab-wrap {margin-block:0}
-.ab-mission p {margin:0;font-size:var(--type-control);line-height:1.35}
+.ab-mission-card {
+  width:min(100%,clamp(560px,55.5vw,880px));
+  margin-inline:auto;
+  padding:clamp(24px,3vw,48px);
+  border-radius:clamp(22px,3vw,42px);
+  background:#1b1b1b;
+}
+#top #maqsadimiz h2 {
+  margin:0 0 clamp(20px,3.5vw,52px);
+  font-size:clamp(1.5rem,2.45vw,2.5rem);
+  line-height:1.2;
+}
+.ab-mission-card p {
+  max-width:61ch;
+  margin:0;
+  color:#d6d6d6;
+  font-size:clamp(.875rem,1.15vw,1rem);
+  line-height:1.45;
+}
 .ab-documents {isolation:isolate;position:relative;overflow:hidden}
 .ab-depth {position:absolute;z-index:-1;inset:-7%;pointer-events:none;transform:perspective(1100px) translate3d(var(--depth-x,0px),var(--depth-y,0px),0) rotateX(var(--depth-rx,0deg)) rotateY(var(--depth-ry,0deg)) scale(1.07);background:radial-gradient(ellipse at 78% 30%,#fff2,transparent 62%),linear-gradient(145deg,#0002,transparent 55%,#fff1)}
 .ab-history {
@@ -284,7 +301,7 @@ html:has(.ab-doc-dialog[open]) {overflow:hidden}
 }
 
 /* Story mockup proportions. Team and the final CTA use their existing layout. */
-.about-redesign :is(.ab-new-hero,.ab-new-stats,.ab-mission,.ab-documents)>.ab-wrap {
+.about-redesign :is(.ab-new-hero,.ab-new-stats,.ab-documents)>.ab-wrap {
   width:min(1200px,79%);
 }
 #top .about-redesign .ab-new-hero h1 {
@@ -315,12 +332,9 @@ html:has(.ab-doc-dialog[open]) {overflow:hidden}
 }
 .ab-team-copy p + p {margin-block-start:1em}
 .ab-awards {padding-top:clamp(48px,10vw,151px);border-bottom:1px solid rgb(25 28 29 / .12)}
-@media (max-width:1100px) {
-  .ab-mission h2 br {display:none}
-}
 @media (max-width:800px) {
   .about-redesign {--story-gutter:clamp(16px,5vw,32px)}
-  .about-redesign :is(.ab-new-hero,.ab-new-stats,.ab-mission,.ab-documents)>.ab-wrap,
+  .about-redesign :is(.ab-new-hero,.ab-new-stats,.ab-documents)>.ab-wrap,
   .ab-history.enhanced .ab-history-stage>.ab-wrap,
   .about-redesign :is(.ab-ecosystem,.ab-awards,.ab-team,.ab-final).ab-wrap {
     width:calc(100% - 2 * var(--story-gutter));
@@ -342,7 +356,8 @@ html:has(.ab-doc-dialog[open]) {overflow:hidden}
   .ab-new-stats .ab-wrap {grid-template-columns:repeat(2,minmax(0,1fr))}
   .ab-new-stats .ab-wrap > div {min-height:0;padding:18px clamp(12px,4vw,26px)}
   .ab-new-stats p {font-size:.875rem}
-  .ab-mission {min-height:0;padding-block:clamp(72px,16vw,128px)}
+  .ab-mission {padding-block:52px 20px}
+  .ab-mission h2 br {display:none}
   .ab-history {
     --history-sticky-top:76px;
     scroll-margin-top:76px;
