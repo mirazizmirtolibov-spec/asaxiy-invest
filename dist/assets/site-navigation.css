@@ -34,19 +34,17 @@
   font-size: 18px;
 }
 
-:is(.home-page, .impact-page, .for-business-page) .site-header.scrolled:is(
-  .over-frosted-scene, .over-photo-section, .over-impact-hero, .over-business-hero
-):not(.menu-open) {
-  background: rgb(255 255 255 / 10%);
+/* Page text can reach the fixed header before the navigation switches scroll states. */
+#top.inner-page > #header:not(.menu-open):not(:where(.over-story-hero, .over-impact-hero, .over-business-hero)),
+#top > #header.has-page-scroll:not(.menu-open) {
+  background: var(--nav-blur-surface, rgb(255 255 255 / 76%));
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
 
-/* The FAQ intro can pass under the navbar before the shared scroll threshold. */
-.inner-page:has(> .faq-main) .site-header:not(.menu-open) {
-  background: rgb(255 255 255 / 76%);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+#top > #header:where(.over-story-hero, .over-impact-hero, .over-business-hero,
+  .over-phone-reveal, .over-frosted-scene, .over-photo-section) {
+  --nav-blur-surface: rgb(8 20 20 / 52%);
 }
 
 @media (min-width: 801px) {

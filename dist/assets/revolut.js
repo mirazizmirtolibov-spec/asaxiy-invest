@@ -177,51 +177,6 @@
 })();
 
 (() => {
-  const header = document.querySelector('.home-page .site-header');
-  const main = document.querySelector('.home-page main');
-  if (!header || !main) return;
-
-  const targets = [...main.querySelectorAll('img, h1, h2, h3, p, .rv-kicker, .btn')];
-  const compact = matchMedia('(max-width: 800px)');
-  const textRange = document.createRange();
-  let frame = 0;
-  const intersects = (a, b) => a.width > 0 && a.height > 0 &&
-    a.top < b.bottom && a.bottom > b.top && a.left < b.right && a.right > b.left;
-
-  function visible(element) {
-    for (let node = element; node && node !== main; node = node.parentElement) {
-      const style = getComputedStyle(node);
-      if (style.display === 'none' || style.visibility !== 'visible' || Number(style.opacity) < .05) return false;
-    }
-    return true;
-  }
-
-  function update() {
-    frame = 0;
-    if (compact.matches) {
-      header.classList.remove('over-page-content');
-      return;
-    }
-    const bounds = header.getBoundingClientRect();
-    const overlaps = targets.some(element => {
-      const box = element.closest('.rv-download-phone') ?? element;
-      if (!intersects(box.getBoundingClientRect(), bounds) || !visible(element)) return false;
-      if (element.tagName === 'IMG') return true;
-      textRange.selectNodeContents(element);
-      return [...textRange.getClientRects()].some(rect => intersects(rect, bounds));
-    });
-    header.classList.toggle('over-page-content', overlaps);
-  }
-
-  function request() {
-    if (!frame) frame = requestAnimationFrame(update);
-  }
-  addEventListener('scroll', request, { passive: true });
-  addEventListener('resize', request);
-  request();
-})();
-
-(() => {
   const sections = [...document.querySelectorAll('.home-page main > section, .home-page footer')];
   if (!sections.length) return;
   const header = document.querySelector('.home-page .site-header');
