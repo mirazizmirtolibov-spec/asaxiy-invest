@@ -48,3 +48,27 @@
     font-size: 16px;
   }
 }
+
+/* Scroll states change the surface while the navigation stays anchored. */
+#top .site-header {
+  position:fixed;
+  inset:0 0 auto;
+  z-index:100;
+  animation:none;
+}
+
+#top .site-header:not(.menu-open) > .nav-inner {
+  height:86px;
+}
+#top.home-page .site-header:not(.menu-open) > .nav-inner {
+  height:72px;
+}
+
+@media (max-width:800px) {
+  #top .site-header:not(.menu-open) > .nav-inner,
+  #top.home-page .site-header:not(.menu-open) > .nav-inner { height:64px; }
+  #top.about-story-page .site-header:not(.menu-open) > .nav-inner { height:76px; }
+}
+@media (max-width:600px) {
+  #top.about-story-page .site-header:not(.menu-open) > .nav-inner { height:64px; }
+}
