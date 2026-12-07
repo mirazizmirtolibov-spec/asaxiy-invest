@@ -181,9 +181,7 @@
   const main = document.querySelector('.home-page main');
   if (!header || !main) return;
 
-  const targets = [...main.querySelectorAll(
-    'img, h1, h2, h3, h4, p, summary, label, legend, li, button, .rv-kicker, .btn'
-  )];
+  const targets = [...main.querySelectorAll('img, h1, h2, h3, p, .rv-kicker, .btn')];
   const compact = matchMedia('(max-width: 800px)');
   const textRange = document.createRange();
   let frame = 0;
@@ -200,10 +198,12 @@
 
   function update() {
     frame = 0;
+    if (compact.matches) {
+      header.classList.remove('over-page-content');
+      return;
+    }
     const bounds = header.getBoundingClientRect();
     const overlaps = targets.some(element => {
-      // Full-bleed images do not trigger the compact header's text treatment.
-      if (compact.matches && element.tagName === 'IMG') return false;
       const box = element.closest('.rv-download-phone') ?? element;
       if (!intersects(box.getBoundingClientRect(), bounds) || !visible(element)) return false;
       if (element.tagName === 'IMG') return true;
