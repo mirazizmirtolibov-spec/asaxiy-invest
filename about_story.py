@@ -112,7 +112,7 @@ STAT_ITEMS = "".join(
 )
 
 DOCUMENTS = (
-    ("mezon-certificate.webp", "mezon-certificate.webp", "Islom moliyasiga muvofiqlik sertifikati"),
+    ("mezon-certificate.svg", "mezon-certificate.svg", "Islom moliyasiga muvofiqlik sertifikati"),
     ("about-state-registration.webp", "about-state-registration.pdf", "Davlat ro‘yxatidan o‘tganlik guvohnomasi"),
     ("about-tax-registration.webp", "about-tax-registration.pdf", "Soliq to‘lovchi guvohnomasi"),
 )

@@ -156,15 +156,15 @@ def article(title,lead,crumb,content,image=None,eyebrow='Bilib, tushunib, keyin 
  cover=f'<div class="inner-cover"><img src="/assets/{image}" alt="{crumb} uchun muqova" width="1500" height="800"></div>' if image else ''
  return f'''<main id="main" class="inner-main">{inner_intro(title,lead,crumb,eyebrow)}{cover}<div class="wrap"><div class="article-layout"><aside class="article-aside"><div><div class="eyebrow">Asaxiy Invest</div><p>{note}</p></div><a href="/ilova/" class="btn">Ilovani yuklash</a></aside><article class="article-content">{content}</article></div><section class="next-section"><h2>{nexttitle}</h2><a href="{nextlink}" class="btn outline">{nextlabel}</a></section></div></main>'''
 PAGES={}
-from how_it_works_story import HOW_IT_WORKS
-PAGES['qanday-ishlaydi']=('Qanday ishlaydi',article('Sarmoyangizning yo‘lini<br>tushunib oling.','Birinchi qadamingizdan savdo, foyda va mablag‘ni qaytarishgacha. Hammasini boshidan, oddiy qilib tushuntiramiz.','Qanday ishlaydi',HOW_IT_WORKS,eyebrow='Sizning rejangizdan boshlanadi',note='Ilk savoldan tushunib qabul qilingan qarorgacha.'))
+from how_it_works_story import render_how_story
+PAGES['qanday-ishlaydi'] = None
 
 from about_story import ABOUT
 PAGES['biz-haqimizda']=('Biz haqimizda',ABOUT)
 from impact_story import IMPACT
 PAGES['tasir']=('Jamiyatga ta’sir',IMPACT)
-from sharia_story import SHARIA_CONTENT as SHARIA
-PAGES['shariy-kengash']=('Shar’iy kengash',article('Tamoyillar faqat so‘zda<br>qolmasligi uchun.','Shartnomadan amaliy operatsiyagacha — islomiy moliya tamoyillariga muvofiqlik qanday ko‘rib chiqilishini bilib oling.','Shar’iy kengash',SHARIA,eyebrow='Tamoyildan amaliyotgacha',nexttitle='Ishonch bilan birga xavflarni ham tushuning.',nextlink='/xavflar/',nextlabel='Xavflar haqida'))
+from sharia_story import SHARIA
+PAGES['shariy-kengash']=('Shar’iy kengash',SHARIA)
 from risk_story import RISK_CONTENT
 PAGES['xavflar']=('Investitsiya xavflari',article('Imkoniyatni ham,<br>xavfni ham ko‘ring.','Sarmoyada xavflar bor. Ular qayerdan kelishi, Asaxiy Invest ularni qanday kamaytirishi va qaysi noaniqliklar saqlanib qolishini ochiq tushuntiramiz.','Xavflarni tushunish',RISK_CONTENT,note='Xavfni tushunishdan ongli qarorgacha.',nexttitle='Jarayonning o‘zini ham o‘rganing.',nextlink='/qanday-ishlaydi/',nextlabel='Platforma qanday ishlaydi?'))
 
@@ -202,6 +202,7 @@ for entry in STORIES:
 from revolut_home import make_home
 from coin_journey import render_coin_journey
 CALCULATOR_PANEL = f'<section class="home-calculator" aria-label="Sarmoya kalkulyatori"><div class="wrap">{HOME_CALCULATOR}</div></section>'
+PAGES['qanday-ishlaydi'] = ('Qanday ishlaydi?', render_how_story(CALCULATOR_PANEL.replace('href="#ilovani-yuklash"', 'href="/#ilovani-yuklash"')))
 PHONE_REVEAL = '''<section class="rv-phone-reveal" aria-label="Sarmoya real bizneslar bilan bog‘lanadi"><div class="rv-phone-reveal-stage"><div class="rv-phone-reveal-copy rv-phone-reveal-copy-left"><p>Real<br> bizneslarga<br> <em>sarmoya<br> kiriting</em></p></div><div class="rv-phone-reveal-device"><img src="/assets/hero-phone.png" alt="Asaxiy Invest ilovasidagi hisob va sarmoya holati" width="1039" height="2048" loading="eager"></div><div class="rv-phone-reveal-copy rv-phone-reveal-copy-right"><p>Sarmoyangiz ortida real mahsulotlar va savdo jarayonlari turadi. Asaxiy Invest bu faoliyatni tashkil etadi, siz esa sarmoyangiz holatini ilovada kuzatib borasiz.</p><a class="btn rv-phone-reveal-cta" href="#ilovani-yuklash">Ilovani yuklash</a></div></div></section>'''
 HOME = make_home(
  MARK, BRAND, AR, ICONS, DOWNLOAD_BADGES, faq, contact,
@@ -221,6 +222,7 @@ def save(route,title,body,home=False):
  path.parent.mkdir(parents=True,exist_ok=True)
  desc='Asaxiy Invest: kompaniya hikoyasi, mablag‘ning ishlashi, real faoliyat va shar’iy nazorat bilan tanishing.'
  if route=='bizneslar-uchun': desc='Biznesingiz uchun tovar, xomashyo yoki uskunani moliyalashtirish imkoniyatini Asaxiy Invest bilan ko‘rib chiqing. Hamkorlik jarayoni va biznes arizasi.'
+ if route=='shariy-kengash': desc='Mezon Kengashi Asaxiy Invest faoliyatini qanday nazorat qiladi? Muvofiqlik sertifikati, mutaxassislar va ko‘p beriladigan savollar.'
  if route=='tasir': desc='Asaxiy Investning jamiyatga ta’siri: sarmoya ko‘lami, hamkorliklar, hududlar va sarmoyadorlar fikrlari.'
  motion_css=hashlib.sha256((D/'assets/revolut.css').read_bytes()).hexdigest()[:12]
  motion_js=hashlib.sha256((D/'assets/revolut.js').read_bytes()).hexdigest()[:12]
@@ -228,13 +230,11 @@ def save(route,title,body,home=False):
  download_options = '' if home else f' data-app-store="{APP}" data-google-play="{PLAY}"'
  has_investment_calculator = home or route == 'qanday-ishlaydi'
  footer = FOOTER
- if not home and has_investment_calculator:
-  footer = CALCULATOR_PANEL.replace('href="#ilovani-yuklash"', 'href="/#ilovani-yuklash"') + footer
  html=f'''<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} — Asaxiy Invest</title><meta name="description" content="{desc}"><meta name="theme-color" content="#007c7c"><meta property="og:title" content="{title} — Asaxiy Invest"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:image" content="https://asaxiy-invest-hikoya.mirazizmirtolibov.chatgpt.site/assets/city-life.jpg"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">{FONT_HEAD}<link rel="stylesheet" href="/assets/style.css?v={style_version}"><link rel="stylesheet" href="/assets/revolut.css?v={motion_css}"><script src="/assets/app.js?v={app_js}" defer></script><script src="/assets/revolut.js?v={motion_js}" defer></script></head><body id="top" class="{'home-page' if home else 'inner-page'}"{download_options}>{business_header(HEADER) if route=='bizneslar-uchun' else home_header(HEADER)}{body}{footer}</body></html>'''
  if route=='qanday-ishlaydi':
-  import re
-  html=re.sub(r'<section class="next-section">.*?</section>', '', html, count=1, flags=re.S)
-  html=html.replace('class="inner-page"','class="inner-page how-page"').replace('</head>','<link rel="stylesheet" href="/assets/how-story.css?v=60"></head>')
+  story_js = hashlib.sha256((D/'assets/how-story.js').read_bytes()).hexdigest()[:12]
+  html=html.replace('class="inner-page"','class="inner-page how-page"')
+  html=html.replace('</head>', stylesheet('how-story.css') + f'<script src="/assets/how-story.js?v={story_js}" defer></script></head>')
  if route=='bizneslar-uchun':
   html=html.replace('class="inner-page"','class="inner-page for-business-page"').replace('class="site-header"','class="site-header over-business-hero"').replace('</head>','<link rel="stylesheet" href="/assets/for-business.css?v=85"><link rel="stylesheet" href="/assets/business-official.css?v=87"><script src="/assets/for-business.js?v=74" defer></script><script src="/assets/business-scenes.js?v=67" defer></script><script src="/assets/business-murabaha.js?v=70" defer></script></head>')
  if route.startswith(('maqolalar/', 'hikoyalar/')):
@@ -242,7 +242,7 @@ def save(route,title,body,home=False):
  if route=='bizneslar':
   html=html.replace('class="inner-page"','class="inner-page business-page"').replace('</head>','<link rel="stylesheet" href="/assets/business-stories.css?v=68"><script src="/assets/article-tags.js?v=1" defer></script></head>')
  if route=='shariy-kengash':
-  html=html.replace('class="inner-page"','class="inner-page sharia-page"').replace('</head>','<link rel="stylesheet" href="/assets/sharia.css?v=61"></head>')
+  html=html.replace('class="inner-page"','class="inner-page sharia-page"').replace('</head>', stylesheet('team-profile.css') + stylesheet('sharia.css') + f'<script src="/assets/sharia.js?v={hashlib.sha256((D / "assets/sharia.js").read_bytes()).hexdigest()[:12]}" defer></script></head>')
  if route=='hujjatlar':
   html=html.replace('class="inner-page"','class="inner-page offer-page"').replace('</head>','<link rel="stylesheet" href="/assets/offer.css?v=60"></head>')
  if route=='xavflar':
@@ -258,9 +258,10 @@ def save(route,title,body,home=False):
   html=html.replace('class="inner-page"', 'class="inner-page about-story-page"')
   html=html.replace('class="site-header" id="header"', 'class="site-header over-story-hero" id="header"')
   html=html.replace('/assets/city-life.jpg"', '/assets/about-forum-hero.webp"')
+  html=html.replace('</head>', stylesheet('team-profile.css') + '</head>')
   story_css = hashlib.sha256((D/'assets/about-story.css').read_bytes()).hexdigest()[:12]
   story_js = hashlib.sha256((D/'assets/about-story.js').read_bytes()).hexdigest()[:12]
-  html=html.replace('</head>', f'<link rel="stylesheet" href="/assets/about.css?v=40"><link rel="stylesheet" href="/assets/about-story.css?v={story_css}"><script src="/assets/about-story.js?v={story_js}" defer></script></head>')
+  html=html.replace('</head>', f'<link rel="stylesheet" href="/assets/about.css?v=41"><link rel="stylesheet" href="/assets/about-story.css?v={story_css}"><script src="/assets/about-story.js?v={story_js}" defer></script></head>')
   html=html.replace('Biznes hikoyalari va stock tasvirlar tushuntirish uchun tanlangan; ular haqiqiy hamkorlik yoki natijani tasdiqlamaydi.', 'Ushbu sahifadagi Asaxiy do‘konlari suratlari va tarixiy raqamlar manbalari yuqorida keltirilgan.')
  html=html.replace('href="/ilova/"', 'href="/#ilovani-yuklash"')
  if 'id="kalkulyator"' in html:

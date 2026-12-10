@@ -1,28 +1,62 @@
-"""One continuous account of the investment journey, grounded in the public offer."""
-HOW_IT_WORKS = '''
-<p>Balki o‘z uyingiz uchun pul yig‘ayotgandirsiz. Balki farzandingizning o‘qishi yoki hali hech kimga aytmagan rejangiz bordir. Bir kuni ajratib qo‘ygan mablag‘ingizga qarab, “uni qanday ko‘paytirsam bo‘ladi?” deb o‘ylaysiz. Asaxiy Invest bilan tanishuv ko‘pincha shu savoldan boshlanadi.</p>
-<p>Avval o‘sha pul sizga qachon kerak bo‘lishini o‘ylab ko‘ring. Kundalik xarajatlaringiz va kutilmagan vaziyatlar uchun zaxirangiz alohida tursa, sarmoya haqidagi qarorni ham xotirjamroq qabul qilasiz. Keyin ilovani ochib, shartlarni o‘rganasiz: pul qayerda ishlaydi, foyda qanday bo‘linadi, mablag‘ni qachon qaytarib olish mumkin? Savolingiz qolsa, biz bilan gaplashasiz. Shoshilishning hojati yo‘q.</p>
-<figure id="how-goal-photo" class="how-photo how-photo-plan"><img src="/assets/how-goal-stock.jpg" alt="Uy kalitini ushlab turgan qo‘l — shaxsiy maqsadni ifodalovchi stock surat" width="2400" height="1802" loading="lazy" decoding="async"></figure>
-<p>Boshlash uchun ilovada ro‘yxatdan o‘tib, pasport yoki ID-karta bilan shaxsingizni tasdiqlaysiz. Shartlarni qabul qilib, o‘z nomingizdagi karta yoki hisobdan mablag‘ kiritasiz. Sizga tegishli hissa rasmiylashtirilib, ishtirokingizni tasdiqlovchi guvohnoma yuboriladi. Unga qarab qancha hissa va ulush sizga tegishli ekanini bilasiz.</p>
-<p>Shundan keyin ekrandagi summaning ortida haqiqiy faoliyat boshlanadi. Siz biznesning kundalik ishini o‘zingiz yuritmaysiz — uni boshqarish kompaniyaning vazifasi. Siz esa bu faoliyat natijasida shakllanadigan foydadan ulush olasiz.</p>
-<div class="how-journey" role="img" aria-label="Sarmoya mahsulot xaridiga, undan savdoga va yakuniy natijaga bog‘lanadi."><span>Sarmoya</span><b aria-hidden="true">→</b><span>Mahsulot</span><b aria-hidden="true">→</b><span>Savdo</span><b aria-hidden="true">→</b><span>Natija</span></div>
-<p>Buni oddiy savdo misolida tasavvur qilaylik. Sotuvga mahsulot olib kelish uchun mablag‘ kerak. Mahsulot xarid qilinadi, xaridorga yetib boradi, uning to‘lovi kelib tushadi. Tushumdan mahsulot tannarxi va savdoga ketgan xarajatlar hisoblangach, faoliyatning natijasi ko‘rinadi. Demak, kassaga kelgan pulning hammasi foyda emas.</p>
-<figure class="how-photo how-photo-trade"><img src="/assets/how-trade-stock.jpg" alt="Savdoga tayyorlanayotgan mahsulotlar va ombor faoliyati — stock surat" width="2400" height="1600" loading="lazy" decoding="async"></figure>
-<p>Siz kiritgan mablag‘ ham boshqa sarmoyadorlarning mablag‘i bilan birga shu kabi real savdo faoliyatiga bog‘lanadi. Qaysi yo‘nalishlar haqida gap ketayotganini <a href="/bizneslar/">mablag‘ yo‘nalishlari sahifasida</a> ko‘rishingiz mumkin. Muhimi, ilovadagi raqam o‘z-o‘zidan o‘sib qolmaydi: uning ortida mahsulot, xaridor va bajarilgan ish turadi.</p>
-<p>Shu yerda tabiiy savol tug‘iladi: foydaning qancha qismi sizniki bo‘ladi? U har chorakda hisoblanadi. Sizning summangiz va uning aylanmada ishlagan kunlari inobatga olinadi. Odatdagi nisbat — sarmoyadorga 60%, kompaniyaga 40%; alohida kelishuvda boshqacha bo‘lishi mumkin.</p>
-<p>Masalan, aynan sizning kapitalingizga tegishli foyda 1 million so‘m bo‘ldi, deb olaylik. 60/40 nisbatida quyidagicha bo‘linadi:</p>
-<figure class="how-profit"><div><strong>600 000<span>so‘m</span></strong><p>Sizning foyda ulushingiz</p></div><div><strong>400 000<span>so‘m</span></strong><p>Kompaniyaning foyda ulushi</p></div><figcaption>Shartli misol. Soliq va zaxira ajratmalari hisobga olinmagan. Bu sarmoya summasi yoki daromadlilik va’dasi emas.</figcaption></figure>
-<p>So‘ng soliq va belgilangan zaxira ajratmalari hisobga olinadi. Zaxira sarmoyadorning choraklik sof foydasidan 7% gacha shakllantiriladi. Hisobingizga tegishli yakuniy natijani ilovada kuzatasiz.</p>
-<p>Foyda chiqqach, uni olishingiz yoki yana sarmoyaga qo‘shishingiz mumkin. Olish uchun foyda e’lon qilingan oyning oxirigacha ariza berasiz; ariza bo‘lmasa, foyda qayta sarmoyaga qo‘shiladi. Qayta kiritilgan foyda ham keyingi faoliyat natijasiga bog‘liq bo‘ladi.</p>
-<p>Masalan, uy uchun uzoqroq muddat yig‘ayotgan bo‘lsangiz, foydani qayta yo‘naltirish sizga mos kelishi mumkin. Joriy ehtiyojingiz bo‘lsa, uni olishni tanlaysiz. Har ikkala holatda ham tanlovingizni kelajakdagi xarajatlaringiz bilan solishtirib ko‘ring. Faqat eng yaxshi ssenariyga suyanib reja tuzmang.</p>
-<figure id="how-planning-photo" class="how-photo how-photo-phone"><img src="/assets/how-planning-stock.jpg" alt="Kalkulyator yordamida moliyaviy rejasini hisoblayotgan inson qo‘llari — stock surat" width="2400" height="1601" loading="lazy" decoding="async"></figure>
-<p>Muntazam mablag‘ qo‘shmoqchi bo‘lsangiz, “Avtoinvest”ni sozlashingiz mumkin: summa va kunni o‘zingiz tanlaysiz, keyin ularni o‘zgartirishingiz yoki xizmatni to‘xtatishingiz mumkin. Qo‘shimcha sarmoya bilan foydani qayta kiritish boshqa-boshqa amallar: birida yangi pul qo‘shasiz, ikkinchisida esa olingan foyda ishlashda davom etadi.</p>
-<p>Vaqt o‘tib, rejangiz o‘zgarishi ham mumkin. Mablag‘ni qaytarish uchun ilovada ariza berasiz. Hozirgi shartlarga ko‘ra, sarmoya kiritganingizdan olti oy o‘tgach chiqishingiz mumkin. Buning uchun kamida 30 kun oldin xabar berasiz. Chiqishingiz rasmiylashtirilgach, to‘lov muddati shu sanadan hisoblanadi:</p>
-<div class="how-table-wrap"><table class="how-table"><caption>Mablag‘ni qaytarish muddatlari</caption><thead><tr><th scope="col">Summa</th><th scope="col">Kalendar kun</th></tr></thead><tbody><tr><td>50 mln so‘mgacha</td><td>30 kun ichida</td></tr><tr><td>50–200 mln so‘m</td><td>45 kun ichida</td></tr><tr><td>200 mln so‘mdan ortiq</td><td>60 kun ichida</td></tr></tbody></table></div>
-<p>Kompaniyaning to‘lov uchun tayyor mablag‘lari belgilangan eng kam darajadan pasaysa yoki rasman tasdiqlangan favqulodda holat yuz bersa, kutish 90 kungacha cho‘zilishi mumkin. Sababi sizga yozma tushuntiriladi. Pulning bir qismini olmoqchi bo‘lsangiz ham, shu tartib amal qiladi.</p>
-<p>Bu kutish davrini sarmoya kiritishdan avval hisobga olganingiz yaxshi. Pul ayni paytda savdoda ishlayotgan bo‘lishi mumkin. Shu sababli yaqin kunlarda zarur bo‘ladigan mablag‘ni sarmoyaga qo‘shish sizni ortiqcha tashvishga solishi mumkin.</p>
-<p>Jarayonning yana bir muhim tomoni bor: savdo har doim ham kutilgandek kechmaydi. Foyda kamayishi, tushum kechikishi yoki zarar yuz berishi mumkin. Daromad ham, kiritgan mablag‘ingizning saqlanishi ham kafolatlanmaydi. Bunday holatlarga qanday tayyorlanishimiz, zaxira fondi va nazorat qanday ishlashi haqida <a href="/xavflar/">xavflar sahifasida</a> batafsil yozdik.</p>
-<p>Birinchi sarmoyangizni kiritayotganingizda, pulingizning yo‘lini tasavvur qila olishingizni istaymiz: u qanday ishlaydi, foyda qayerdan keladi va sizga qanday qaytadi. Biror joyi hali aniq bo‘lmasa, savolingizni qoldiring. Aynan o‘sha joyidan birga ko‘rib chiqamiz.</p>
-<p class="how-offer">Aniq shartlarni <a href="https://asaxiyinvest.com/uz/public-policy" target="_blank" rel="noopener">amaldagi ofertada</a> o‘qishingiz mumkin. Tushunarsiz joyi bo‘lsa, birga ko‘rib chiqamiz.</p>
-<div class="how-actions"><a class="btn" href="/#ilovani-yuklash">Ilovani yuklash</a><a class="text-link" href="/#maslahat">Savolim bor ↗</a></div>
-'''
+"""The illustrated story shown on the “Qanday ishlaydi?” page."""
+
+def story_copy(text):
+    return f'<p class="how-copy">{text}</p>'
+
+
+def story_image(name, description):
+    return f'<img class="how-illustration" src="/assets/how-{name}.webp" alt="{description}" width="1831" height="859" loading="lazy" decoding="async">'
+
+
+def render_how_story(calculator):
+    banknotes = ''.join('<img src="/assets/how-note.webp" alt="" width="1590" height="720" decoding="async">' for _ in range(4))
+    return f'''<main id="main" class="how-story">
+<section class="how-opening">
+  <h1>Sarmoyangiz<br>savdoda qanday<br>ishlaydi? <a class="how-jump" href="#sarmoya-hikoyasi" aria-label="Hikoyaga o‘tish">↓</a></h1>
+  <div class="how-notes" aria-hidden="true"><div class="how-note-track"><div>{banknotes}</div><div>{banknotes}</div></div></div>
+</section>
+<section class="how-phone-intro" id="sarmoya-hikoyasi">
+  <div class="how-phone" aria-label="Asaxiy Invest ilovasi namoyishi">
+    <img src="/assets/how-dashboard.webp" alt="" width="893" height="1760" decoding="async">
+    <button type="button" class="how-phone-tap" aria-label="Investitsiya kiritish oynasini ko‘rish"></button>
+    <img class="how-phone-next" src="/assets/how-deposit.webp" alt="" width="893" height="1760" decoding="async">
+  </div>
+  <div class="how-intro-copy">
+    {story_copy("Siz ilova orqali sarmoya kiritasiz. Shundan keyin ekrandagi summaning ortida haqiqiy faoliyat boshlanadi. Buni oddiy savdo misolida tasavvur qilaylik.")}
+    {story_copy("Siz kiritgan mablag‘ boshqa sarmoyadorlarning mablag‘lari bilan birlashadi. Asaxiy shu mablag‘ hisobidan savdo uchun mahsulotlar xarid qiladi. Masalan, bir partiya smartfon sotib olib, omborga joylaydi.")}
+  </div>
+</section>
+<section class="how-scene">
+  <div class="how-motion how-motion-warehouse" data-how-motion>
+    {story_image("warehouse", "Smartfonlar Asaxiy omboriga kelib, javonlarga joylanmoqda")}
+    <img class="how-warehouse-plate" src="/assets/how-warehouse-plate.webp" alt="" width="1831" height="859" loading="lazy" decoding="async">
+    <div class="how-warehouse-worker" aria-hidden="true"></div>
+  </div>
+</section>
+<section class="how-scene">
+  {story_copy("Xaridor shu smartfonlardan birini muddatli to‘lovga tanlaydi. Asaxiy telefonni xarid narxiga ustama qo‘shib sotadi. Yakuniy narx boshida kelishib olinadi va xaridor uni oyma-oy to‘lab boradi.")}
+  <div class="how-motion how-motion-smartphone" data-how-motion>
+    {story_image("smartphone", "Smartfon yonidagi muddatli to‘lov yorlig‘i: 650 000 × 12 oy")}
+    <span class="how-flash-dark" aria-hidden="true"></span>
+    <span class="how-flash-glow" aria-hidden="true"></span>
+  </div>
+</section>
+<section class="how-scene how-payments">
+  {story_copy("Xaridorning to‘lovlari kelib tushgani sari, telefonning xarid narxiga to‘g‘ri keladigan qismi keyingi savdolarga yo‘naltiriladi. Shu mablag‘ hisobidan yangi mahsulotlar xarid qilinadi va savdo davom etadi.")}
+  {story_copy("Ustamadan xarajatlar va soliqlar chegiriladi. Shundan keyin foyda qolsa, u kelishilgan tartibda kompaniya va sarmoyadorlar o‘rtasida taqsimlanadi.")}
+  {story_image("mezon", "Tranzaksiyalar hujjati va Mezon Kengashi muhri tasviri")}
+</section>
+<section class="how-scene how-closing">
+  {story_copy("Mahsulotni xarid qilishdan foydani taqsimlashgacha bo‘lgan jarayon Islom moliyasi tamoyillari asosida yuritiladi. Mezon Kengashi jarayonning shu tamoyillarga muvofiqligini nazorat qilib boradi.")}
+  {story_copy("Hisoblangan foydadagi ulushingiz Asaxiy Invest ilovasida ko‘rinadi. Uni belgilangan tartib va muddatlarda yechib olishingiz yoki sarmoyangizga qo‘shishingiz mumkin.")}
+  {story_copy("Qayta sarmoya qilsangiz, keyingi savdolarda kattaroq mablag‘ bilan ishtirok etasiz. Bu kelgusida ko‘proq foyda olish imkonini beradi. Foyda savdo natijalariga bog‘liq.")}
+  <div class="how-links"><a href="/shariy-kengash/">Shar’iy nazorat haqida ↗</a><a href="/xavflar/">Mavjud risklar haqida ↗</a></div>
+  <a class="btn" href="/hisobotlar/">Hisobotlarni ko‘rish</a>
+</section>
+{calculator}
+<section class="how-cta">
+  <h2><span>Sarmoyangiz</span> qanday<br>ishlashini endi bilasiz.</h2>
+  <p>Mablag‘ingiz mahsulot xaridiga yo‘naltiriladi, xaridorning to‘lovlari esa savdoga qaytadi. Sarmoya kiritishga tayyor bo‘lsangiz, Asaxiy Invest ilovasidan boshlashingiz mumkin.</p>
+  <a class="btn" href="/#ilovani-yuklash">Ilovani yuklash</a>
+</section>
+</main>'''
